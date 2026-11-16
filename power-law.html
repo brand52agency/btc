@@ -24,6 +24,19 @@
 .bar .track{height:14px;border-radius:7px;background:var(--raised);overflow:hidden}
 .bar .fill{height:100%;border-radius:7px}
 .bar b{color:var(--ink);font-weight:500;text-align:right}
+.card.chart{position:relative}
+.mkr{cursor:pointer;outline:none}
+.mkr .dotv{transition:r .15s}
+.mkr:hover .dotv,.mkr:focus-visible .dotv,.mkr.on .dotv{r:7}
+.mkr:focus-visible .ring{stroke:var(--ink);stroke-width:2}
+.pop{position:absolute;z-index:5;pointer-events:none;min-width:170px;max-width:230px;padding:10px 12px;border-radius:12px;background:var(--raised);border:1px solid var(--border);box-shadow:0 14px 34px -12px rgba(0,0,0,.8);font-size:13px;color:var(--ink2);line-height:1.45;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
+.pop.show{opacity:1;transform:none}
+.pop b{display:flex;align-items:center;gap:6px;color:var(--ink);font-size:13.5px;margin-bottom:2px}
+.pop b i{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.pop .v{font:500 17px var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.pop .row{display:flex;justify-content:space-between;gap:10px;font-size:12.5px}
+.pop .row span:last-child{font-family:var(--mono);color:var(--ink)}
+@media (max-width:640px){.pop{font-size:14px}.pop .row{font-size:13.5px}}
 .halo{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
 .tag{display:inline-block;padding:2px 8px;border-radius:999px;font:600 12px var(--sans)}
 @media (max-width:640px){.bar{font-size:14px}}
@@ -66,8 +79,10 @@
     <div class="chead"><h3>The power law chart</h3><div class="zbar" id="z-pl"></div></div>
     <div class="modes" role="group" aria-label="Chart style"><button type="button" id="m-time" aria-pressed="true">Over time</button><button type="button" id="m-log" aria-pressed="false">Log–log (classic)</button></div>
     <div class="legend"><span><i style="background:var(--ink)"></i>BTC price</span><span><i style="background:var(--accent);height:3px"></i>Fair value</span><span><i style="background:var(--buy-value)"></i>Floor</span><span><i style="background:var(--accent);opacity:.5;border-top:1px dashed var(--accent);height:0"></i>Projection to 2030</span><span><i class="ci" style="background:var(--sell)"></i>Cycle top</span><span><i class="ci" style="background:var(--buy-value)"></i>Cycle bottom</span></div>
+    <div class="pop" id="pl-pop" role="status" aria-live="polite"></div>
     <svg id="c-pl" class="zoomable" viewBox="0 0 900 380" role="img" aria-label="Bitcoin price with its power-law fair value and floor lines"></svg>
     <p class="note" id="pl-note" style="margin-top:8px">Loading full price history…</p>
+    <p class="note" style="margin-top:4px">Tap or hover a red or teal dot for that cycle's details.</p>
   </div>
 </section>
 
@@ -143,6 +158,40 @@
   // ---------- main chart ----------
   let mode="time";
   const SL=1000, ZPL=makeZoom($("c-pl"),$("z-pl"),drawPL,40);
+  // ---- marker details
+  let popFor=null; const pop=$("pl-pop"), DAY=864e5;
+  function markInfo(c,kind){
+    const yr=H.d[c.iTop].slice(0,4), i=kind==="top"?c.iTop:c.iBot, t=H.t[i], p=H.p[i];
+    const rows=[["vs fair value",x(p/f(t))]];
+    if(kind==="top") rows.push(["After halving",Math.round((t-Date.parse(c.h+"T00:00:00Z"))/DAY)+" days"]);
+    else rows.push(["From the top",pct(p/H.p[c.iTop]-1)],["Days after top",Math.round((t-H.t[c.iTop])/DAY)+" days"]);
+    const title=kind==="top"?yr+" cycle top"+(c.topDone?"":" (so far)"):H.d[i].slice(0,4)+" cycle bottom"+(c.botDone?"":" (lowest so far)");
+    return {title,date:fmtDate(t),price:usd(p),rows};
+  }
+  function markLabel(c,kind){ const m=markInfo(c,kind); return `${m.title}: ${m.date}, ${m.price}, `+m.rows.map(r=>r[0]+" "+r[1]).join(", "); }
+  function showPop(g,c,kind,col){
+    const m=markInfo(c,kind); pop.textContent="";
+    const b=document.createElement("b"), dot=document.createElement("i"); dot.style.background=col; b.append(dot,m.title);
+    const v=document.createElement("div"); v.className="v"; v.textContent=m.price;
+    const dt=document.createElement("div"); dt.textContent=m.date; pop.append(b,v,dt);
+    m.rows.forEach(([k,val])=>{ const r=document.createElement("div"); r.className="row"; const a=document.createElement("span"), z=document.createElement("span"); a.textContent=k; z.textContent=val; r.append(a,z); pop.appendChild(r); });
+    if(popFor) popFor.classList.remove("on"); popFor=g; g.classList.add("on");
+    const card=pop.parentElement.getBoundingClientRect(), dotR=g.lastChild.getBoundingClientRect(), cx=dotR.left+dotR.width/2-card.left, cy=dotR.top-card.top;
+    pop.classList.add("show"); const pw=pop.offsetWidth, ph=pop.offsetHeight;
+    const left=Math.max(8,Math.min(card.width-pw-8,cx-pw/2)), above=cy-ph-12, top=above>8?above:cy+dotR.height+12;
+    pop.style.left=left+"px"; pop.style.top=top+"px";
+  }
+  function hidePop(){ pop.classList.remove("show"); if(popFor) popFor.classList.remove("on"); popFor=null; }
+  // nearest dot to the pointer wins, so dots that sit close together are still easy to pick
+  let MK=[]; const svgPL=$("c-pl");
+  const nearest=(e,maxD)=>{ const r=svgPL.getBoundingClientRect(), x0=e.clientX-r.left, y0=e.clientY-r.top; let best=null, bd=maxD;
+    MK.forEach(m=>{ const dd=Math.hypot(m.cx-x0,m.cy-y0); if(dd<bd){ bd=dd; best=m; } }); return best; };
+  svgPL.addEventListener("pointerdown",e=>{ const m=nearest(e,e.pointerType==="mouse"?12:24); if(!m){ hidePop(); return; }
+    e.stopPropagation(); popFor===m.g?hidePop():m.show(); },{capture:true});                      // tap toggles; doesn't start a chart drag
+  svgPL.addEventListener("pointermove",e=>{ if(e.pointerType!=="mouse"||e.buttons) return; const m=nearest(e,12);
+    svgPL.style.cursor=m?"pointer":""; if(m){ if(popFor!==m.g) m.show(); } else if(popFor&&document.activeElement!==popFor) hidePop(); });
+  svgPL.addEventListener("pointerleave",e=>{ if(e.pointerType==="mouse"&&popFor&&document.activeElement!==popFor) hidePop(); });
+  document.addEventListener("pointerdown",e=>{ if(popFor&&!svgPL.contains(e.target)) hidePop(); });
   function drawPL(){
     const s=$("c-pl"); s.textContent=""; const {W,H:Hh,L,R}=fitSvg(s,380,300), T=12, B=Hh-28;
     const logx=mode==="log", d0=daysSince(H.t[0]), d1=daysSince(END), xv=d=>logx?Math.log10(d):d;   // x in "days since genesis"
@@ -170,8 +219,14 @@
     const pts=idx.filter((_,k)=>k%step===0||k===idx.length-1);
     el("path",{d:path(pts.map(i=>X(daysSince(H.t[i]))),pts.map(i=>Y(H.p[i]))),fill:"none",stroke:"var(--ink)","stroke-width":1.4,"stroke-linejoin":"round"},s);
     // cycle tops / bottoms
-    C.forEach(c=>{ [[c.iTop,"var(--sell)"],[c.iBot,"var(--buy-value)"]].forEach(([i,col])=>{ if(i<0) return; const d=daysSince(H.t[i]); if(!vis(d)) return;
-      el("circle",{cx:X(d),cy:Y(H.p[i]),r:5,fill:col,stroke:"var(--surface)","stroke-width":1.5},s); }); });
+    hidePop(); MK=[];
+    C.forEach(c=>{ [["top",c.iTop,"var(--sell)"],["bot",c.iBot,"var(--buy-value)"]].forEach(([kind,i,col])=>{ if(i<0) return; const d=daysSince(H.t[i]); if(!vis(d)) return;
+      const g=el("g",{class:"mkr",tabindex:0,role:"button","aria-label":markLabel(c,kind)},s), cx=X(d), cy=Y(H.p[i]);
+      el("circle",{class:"dotv ring",cx,cy,r:5,fill:col,stroke:"var(--surface)","stroke-width":1.5},g);
+      const show=()=>showPop(g,c,kind,col); MK.push({cx,cy,g,show});
+      g.addEventListener("focus",show); g.addEventListener("blur",()=>{ if(popFor===g) hidePop(); });
+      g.addEventListener("keydown",e=>{ if(e.key==="Escape") hidePop(); });
+    }); });
     // today
     if(vis(daysSince(now))){ const cx=X(daysSince(now)), cy=Y(px), left=cx>R-90; el("circle",{cx,cy,r:4.5,fill:"var(--ink)",stroke:"var(--surface)","stroke-width":1.5},s);
       el("text",{x:left?cx-8:cx+8,y:cy+18,"text-anchor":left?"end":"start",class:"tick halo",style:"fill:var(--ink)"},s).textContent="Today "+big(px); }
