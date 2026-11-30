@@ -113,9 +113,10 @@
 
 <footer class="foot">
   <div class="legal"><h3>Not financial advice</h3><p>Past cycles don't guarantee future ones. Nothing here is a recommendation to buy or sell. See the full disclaimer on the <a href="/#disclaimer" style="color:var(--ink2)">main page</a>.</p></div>
-  <p>Tops = highest daily close within 2 years after each halving. Bottoms = lowest daily close within 550 days after that top. Halving dates: Nov 28, 2012 · Jul 9, 2016 · May 11, 2020 · Apr 20, 2024. Next halving estimated from the current block height at 10 minutes per block. Data: <span id="f-src">blockchain.com</span> daily BTC/USD, <span id="f-blk">mempool.space</span> block height.</p>
+  <p>Tops = highest daily close within 2 years after each halving. Bottoms = lowest daily close within 550 days after that top. Halving dates: Nov 28, 2012 · Jul 9, 2016 · May 11, 2020 · Apr 20, 2024. Next halving estimated from the current block height at 10 minutes per block. Data: blockchain.com daily BTC/USD before mid-2015, then <span id="f-src">Coinbase</span> daily closes; <span id="f-blk">mempool.space</span> block height.</p>
 </footer>
 </div>
+<script src="/assets/bbs.js"></script>
 <script src="/assets/common.js"></script>
 <script>
 const COL={2012:"var(--c2012)",2016:"var(--c2016)",2020:"var(--c2020)",2024:"var(--c2024)"};
@@ -131,7 +132,7 @@ async function blockHeight(){
   const yrOf=c=>+c.h.slice(0,4), cur=C[C.length-1], done=C.filter(c=>c.botDone);
   // next halving: blocks left × 10 min (fallback: last halving + average gap)
   const nextHt = BH ? Date.now()+(1050000-BH.h)*600e3 : cur.ht+avg(C.slice(1).map((c,i)=>c.ht-C[i].ht));
-  $("f-src").textContent=H.src==="saved copy"?"saved copy of blockchain.com":"blockchain.com"; $("f-blk").textContent=BH?BH.src:"(unavailable, estimated)";
+  $("f-src").textContent=H.src; $("f-blk").textContent=BH?BH.src:"(unavailable, estimated)";
   const mon=t=>new Date(t).toLocaleDateString("en-US",{month:"short",year:"numeric",timeZone:"UTC"});
 
   // ---- stats
@@ -205,6 +206,10 @@ async function blockHeight(){
       el("circle",{cx:X(d),cy:Y(H.p[i]/H.p[c.i0]),r:4.5,fill:col,stroke:"var(--surface)","stroke-width":1.5},s); }); });
     const dn=dd(cur.ht,now); if(dn>=xa&&dn<=xb){ const x=X(dn); el("line",{x1:x,x2:x,y1:T,y2:B,stroke:"var(--accent)","stroke-width":1,"stroke-dasharray":"4 4"},s);
       el("text",{x:x>Rr-130?x-6:x+6,y:T+12,"text-anchor":x>Rr-130?"end":"start",class:"tick halo",style:"fill:var(--accent)"},s).textContent="Today · day "+dn; }
+    BBS.setHover(s,{ top:T, bottom:B, pick:sx=>(sx<L-12||sx>Rr+12)?-1:Math.max(xa,Math.min(xb,Math.round(xa+(sx-L)/(Rr-L)*(xb-xa)))), x:X,
+      title:d=>"Day "+d.toLocaleString()+" after the halving",
+      rows:d=>series.filter(S=>d<S.ys.length).map(S=>[yrOf(S.c)+" cycle",COL[yrOf(S.c)],S.ys[d].toFixed(S.ys[d]<10?2:1)+"× · "+exact(H.p[S.c.i0+d])]),
+      dots:d=>series.filter(S=>d<S.ys.length).map(S=>[Y(S.ys[d]),COL[yrOf(S.c)]]) });
   }
 
   // ---- drawdown from top
@@ -220,6 +225,10 @@ async function blockHeight(){
     dseries.forEach(S=>{ const k=S.xs.map((d,i)=>i).filter(i=>S.xs[i]>=xa&&S.xs[i]<=xb);
       el("path",{d:path(k.map(i=>X(S.xs[i])),k.map(i=>Y(S.ys[i]))),fill:"none",stroke:COL[yrOf(S.c)],"stroke-width":S.c===cur?2.6:1.5,opacity:S.c===cur?1:.85},s);
       const c=S.c; if(c.iBot>=0){ const d=dd(H.t[c.iTop],H.t[c.iBot]); if(d>=xa&&d<=xb){ const y=Y(H.p[c.iBot]/H.p[c.iTop]-1); el("circle",{cx:X(d),cy:y,r:4.5,fill:COL[yrOf(c)],stroke:"var(--surface)","stroke-width":1.5},s); } } });
+    BBS.setHover(s,{ top:T, bottom:B, pick:sx=>(sx<L-12||sx>Rr+12)?-1:Math.max(xa,Math.min(xb,Math.round(xa+(sx-L)/(Rr-L)*(xb-xa)))), x:X,
+      title:d=>"Day "+d+" after the cycle top",
+      rows:d=>dseries.filter(S=>d<S.ys.length).map(S=>[yrOf(S.c)+" cycle",COL[yrOf(S.c)],pct(S.ys[d])+" · "+exact(H.p[S.c.iTop+d])]),
+      dots:d=>dseries.filter(S=>d<S.ys.length).map(S=>[Y(S.ys[d]),COL[yrOf(S.c)]]) });
   }
   drawOv(); drawDd();
   let lw=innerWidth; addEventListener("resize",()=>{ if(innerWidth!==lw){ lw=innerWidth; drawOv(); drawDd(); } });

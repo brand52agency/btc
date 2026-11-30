@@ -120,9 +120,10 @@
 
 <footer class="foot">
   <div class="legal"><h3>Not financial advice</h3><p>The power law is a curve fitted to past prices, not a law of nature, and it can stop working at any time. Nothing here is a recommendation to buy or sell. See the full disclaimer on the <a href="/#disclaimer" style="color:var(--ink2)">main page</a>.</p></div>
-  <p>Fit: log<sub>10</sub>(price) = a + b·log<sub>10</sub>(days since Jan 3, 2009), least squares over every daily close since <span id="f-start">2010</span>. <span id="f-eq"></span> Floor = lowest confirmed bear-market bottom ÷ fair value (<span id="f-floor"></span>). The sharpest single-day dip since 2015 was <span id="f-low"></span>. Data: <span id="f-src">blockchain.com</span> daily BTC/USD.</p>
+  <p>Fit: log<sub>10</sub>(price) = a + b·log<sub>10</sub>(days since Jan 3, 2009), least squares over every daily close since <span id="f-start">2010</span>. <span id="f-eq"></span> Floor = lowest confirmed bear-market bottom ÷ fair value (<span id="f-floor"></span>). The sharpest single-day dip since 2015 was <span id="f-low"></span>. Data: blockchain.com daily BTC/USD before mid-2015, then <span id="f-src">Coinbase</span> daily closes.</p>
 </footer>
 </div>
+<script src="/assets/bbs.js"></script>
 <script src="/assets/common.js"></script>
 <script>
 (async()=>{
@@ -138,7 +139,7 @@
     : mult<1?"That's below the line: historically the cheaper half of the range."
     : mult<2?"That's above the line, but well short of where past tops peaked."
     : "That's well above the line, the zone where past cycles topped.";
-  $("f-start").textContent=H.d[0].slice(0,4); $("f-src").textContent=H.src==="saved copy"?"saved copy of blockchain.com":"blockchain.com (live)";
+  $("f-start").textContent=H.d[0].slice(0,4); $("f-src").textContent=H.src;
   $("f-floor").textContent=fmtDate(PL.floorT)+", "+x(PL.floor); $("f-low").textContent=x(PL.low)+" on "+fmtDate(PL.lowT); $("f-eq").textContent=`Here a = ${PL.a.toFixed(3)}, b = ${PL.b.toFixed(3)}.`;
   $("pl-note").textContent=`Daily prices since ${fmtDate(H.t[0])}, through ${fmtDate(now)}. Dashed lines show where fair value and the floor head through 2030.`;
 
@@ -187,8 +188,8 @@
   const nearest=(e,maxD)=>{ const r=svgPL.getBoundingClientRect(), x0=e.clientX-r.left, y0=e.clientY-r.top; let best=null, bd=maxD;
     MK.forEach(m=>{ const dd=Math.hypot(m.cx-x0,m.cy-y0); if(dd<bd){ bd=dd; best=m; } }); return best; };
   svgPL.addEventListener("pointerdown",e=>{ const m=nearest(e,e.pointerType==="mouse"?12:24); if(!m){ hidePop(); return; }
-    e.stopPropagation(); popFor===m.g?hidePop():m.show(); },{capture:true});                      // tap toggles; doesn't start a chart drag
-  svgPL.addEventListener("pointermove",e=>{ if(e.pointerType!=="mouse"||e.buttons) return; const m=nearest(e,12);
+    e.__mk=true; e.stopPropagation(); popFor===m.g?hidePop():m.show(); },{capture:true});                      // tap toggles; doesn't start a chart drag
+  svgPL.addEventListener("pointermove",e=>{ if(e.pointerType!=="mouse"||e.buttons) return; const m=nearest(e,12); if(m) e.__mk=true;
     svgPL.style.cursor=m?"pointer":""; if(m){ if(popFor!==m.g) m.show(); } else if(popFor&&document.activeElement!==popFor) hidePop(); });
   svgPL.addEventListener("pointerleave",e=>{ if(e.pointerType==="mouse"&&popFor&&document.activeElement!==popFor) hidePop(); });
   document.addEventListener("pointerdown",e=>{ if(popFor&&!svgPL.contains(e.target)) hidePop(); });
@@ -230,6 +231,19 @@
     // today
     if(vis(daysSince(now))){ const cx=X(daysSince(now)), cy=Y(px), left=cx>R-90; el("circle",{cx,cy,r:4.5,fill:"var(--ink)",stroke:"var(--surface)","stroke-width":1.5},s);
       el("text",{x:left?cx-8:cx+8,y:cy+18,"text-anchor":left?"end":"start",class:"tick halo",style:"fill:var(--ink)"},s).textContent="Today "+big(px); }
+    // hover: nearest day in history, or the projected lines beyond today
+    const n0=H.t.length, lastD=daysSince(now), DAYMS=864e5;
+    const nearT=t=>{ let lo2=0,hi2=n0-1; while(lo2<hi2){ const m=(lo2+hi2)>>1; if(H.t[m]<t) lo2=m+1; else hi2=m; } return lo2>0&&t-H.t[lo2-1]<H.t[lo2]-t?lo2-1:lo2; };
+    const dayAt=sx=>{ const v=xa+(sx-L)/(R-L)*(xb-xa); return logx?10**v:v; };
+    BBS.setHover(s,{ top:T, bottom:B,
+      pick:sx=>{ if(sx<L-12||sx>R+12) return -1; const d=Math.min(dayAt(Math.max(L,Math.min(R,sx))),daysSince(END)); return d<=lastD? nearT(GENESIS+d*DAYMS) : n0+Math.round(d-lastD); },
+      x:i=>X(i<n0?daysSince(H.t[i]):lastD+(i-n0)),
+      title:i=>i<n0?fmtDate(H.t[i]):fmtDate(now+(i-n0)*DAYMS)+" (projected)",
+      rows:i=>{ const t=i<n0?H.t[i]:now+(i-n0)*DAYMS, fv=f(t), r=[];
+        if(i<n0) r.push(["BTC price","var(--ink)",exact(H.p[i])]);
+        r.push(["Fair value","var(--accent)",exact(fv)],["Floor","var(--buy-value)",exact(fv*PL.floor)]);
+        if(i<n0) r.push(["vs fair value",null,x(H.p[i]/fv)]); return r; },
+      dots:i=>{ const t=i<n0?H.t[i]:now+(i-n0)*DAYMS, fv=f(t); return (i<n0?[[Y(H.p[i]),"var(--ink)"]]:[]).concat([[Y(fv),"var(--accent)"],[Y(fv*PL.floor),"var(--buy-value)"]]); } });
   }
   [["m-time","time"],["m-log","log"]].forEach(([id,m])=>$(id).onclick=()=>{ mode=m; $("m-time").setAttribute("aria-pressed",m==="time"); $("m-log").setAttribute("aria-pressed",m==="log"); ZPL.reset(); drawPL(); });
 
@@ -237,7 +251,7 @@
   const from=H.t.findIndex(t=>t>=Date.UTC(2011,0,1)), OD=H.d.slice(from), OM=H.t.slice(from).map((t,k)=>H.p[from+k]/f(t));
   const ZO=makeZoom($("c-osc"),$("z-osc"),drawOsc,60);
   function drawOsc(){
-    const s=$("c-osc"); s.textContent=""; const {H:Hh,L,R}=fitSvg(s,300,240), T=10, B=Hh-28;
+    const s=$("c-osc"); s.textContent=""; const {H:Hh,L,R:R0}=fitSvg(s,300,240), R=R0-(R0-L<500?50:64), T=10, B=Hh-28;   // room on the right for "Now"
     const [i0,i1]=ZO.win(OD.length), d=OD.slice(i0,i1+1), m=OM.slice(i0,i1+1), N=d.length, X=i=>L+(R-L)*i/(N-1);
     const lo=Math.min(...m,PL.floor)*.8, hi=Math.max(...m,1.2)*1.25, Y=v=>B-(B-T)*(Math.log(v)-Math.log(lo))/(Math.log(hi)-Math.log(lo));
     [.25,.5,1,2,5,10,20].filter(v=>v>=lo&&v<=hi).forEach(v=>{const y=Y(v);el("line",{x1:L,x2:R,y1:y,y2:y,stroke:"var(--border)","stroke-width":1},s);el("text",{x:L-8,y:y+3.5,"text-anchor":"end",class:"tick"},s).textContent=v+"×"});
@@ -247,7 +261,10 @@
     el("line",{x1:L,x2:R,y1:Y(PL.floor),y2:Y(PL.floor),stroke:"var(--buy-value)","stroke-width":1.5,"stroke-dasharray":"5 4"},s);
     const step=Math.max(1,Math.floor(N/((R-L)*2))), k=[...Array(N).keys()].filter(i=>i%step===0||i===N-1);
     el("path",{d:path(k.map(X),k.map(i=>Y(m[i]))),fill:"none",stroke:"var(--ink)","stroke-width":1.4},s);
-    if(i1===OD.length-1){ const cx=X(N-1), cy=Y(m[N-1]); el("circle",{cx,cy,r:4,fill:"var(--accent)"},s); el("text",{x:cx-8,y:cy+18,"text-anchor":"end",class:"tick halo",style:"fill:var(--ink)"},s).textContent="Now "+x(m[N-1]); }
+    if(i1===OD.length-1){ const cx=X(N-1), cy=Y(m[N-1]); el("circle",{cx,cy,r:4,fill:"var(--accent)"},s); el("text",{x:cx+8,y:cy+4,class:"tick halo",style:"fill:var(--ink)"},s).textContent=x(m[N-1]); }
+    BBS.setHover(s,{ pick:BBS.evenPick(L,R,N), x:X, top:T, bottom:B, title:i=>fmtDate(H.t[from+i0+i]),
+      rows:i=>{ const k=from+i0+i; return [["Price ÷ fair value","var(--ink)",x(m[i])],["BTC price",null,exact(H.p[k])],["Fair value","var(--accent)",exact(f(H.t[k]))]]; },
+      dots:i=>[[Y(m[i]),"var(--ink)"]] });
   }
   drawPL(); drawOsc();
   let lw=innerWidth; addEventListener("resize",()=>{ if(innerWidth!==lw){ lw=innerWidth; drawPL(); drawOsc(); } });

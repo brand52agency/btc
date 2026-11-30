@@ -60,19 +60,8 @@ async function updateTicker(){
 }
 updateTicker(); setInterval(()=>{ if(!document.hidden) updateTicker(); },30000);
 
-/* full daily BTC/USD history since 2010: live from blockchain.info, falling back to the copy saved with the site */
-async function loadHistory(){
-  let src="blockchain.com", d;
-  try{
-    const r=await fetch("https://api.blockchain.info/charts/market-price?timespan=all&format=json&sampled=false&cors=true");
-    if(!r.ok) throw new Error(r.status); const v=(await r.json()).values.filter(p=>p.y>0);
-    if(v.length<5000) throw new Error("short"); d={t:v.map(p=>p.x*1000),p:v.map(p=>p.y)};
-  }catch(e){
-    const j=await fetch("/data/btc-history.json").then(r=>r.json()); src="saved copy"; const t0=Date.parse(j.start+"T00:00:00Z");
-    d={t:j.p.map((_,i)=>t0+i*864e5),p:j.p};
-  }
-  d.d=d.t.map(t=>new Date(t).toISOString().slice(0,10)); d.src=src; return d;
-}
+/* full daily BTC/USD history since 2010 (shared loader in assets/bbs.js) */
+const loadHistory=()=>BBS.loadHistory();
 const GENESIS=Date.UTC(2009,0,3), daysSince=t=>(t-GENESIS)/864e5;
 const HALVINGS=["2012-11-28","2016-07-09","2020-05-11","2024-04-20"];
 
@@ -100,3 +89,4 @@ function findCycles(H){
 }
 const fmtDate=t=>new Date(t).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"});
 const money=v=>v<1?"$"+v.toFixed(2):v<10?"$"+v.toFixed(1):v<1000?"$"+Math.round(v):big(v);
+const exact=v=>v<10?"$"+v.toFixed(2):usd(v);   // full price for readouts ($0.07, $2,217)
