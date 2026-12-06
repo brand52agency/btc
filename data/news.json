@@ -1,0 +1,84 @@
+{
+  "updated": "2026-12-06",
+  "auto": false,
+  "pulse": "Banks are the big story: in the last two weeks Russia, Jordan and Israel all moved Bitcoin into everyday banking, and the U.S. reserve bill reached the House floor. The setbacks are short-term: a quantum-computing scare and hedge funds leaving ETFs pushed the price down.",
+  "items": [
+    {
+      "date": "2026-12-01",
+      "category": "banks",
+      "signal": "up",
+      "place": "Russia",
+      "headline": "Russia's biggest bank starts selling Bitcoin to everyday customers",
+      "what": "Sberbank, with about 110 million clients, opened Bitcoin buying in its app on Dec 1 under new Bank of Russia rules, and VTB is following. Everyday buyers can put in up to 300,000 rubles (about $3,600) a year after a short risk quiz. The bank holds the coins, and paying for things in Bitcoin is still banned.",
+      "why": "A country that once tried to ban Bitcoin now sells it through its largest state-backed bank. When a G20 nation's mainstream banks put Bitcoin next to savings accounts, it stops being fringe, and roughly 140 million Russians can now buy it in an app they already use.",
+      "source": "BTCNewz",
+      "url": "https://btcnewz.com/articles/sberbank-crypto-wallet-launch-russia-2026"
+    },
+    {
+      "date": "2026-11-25",
+      "category": "banks",
+      "signal": "up",
+      "place": "Jordan",
+      "headline": "Jordan's central bank lets banks hold Bitcoin for customers",
+      "what": "A new central bank directive, effective immediately, lets licensed banks, including Islamic banks, hold Bitcoin for clients. At least 90% must be kept offline, and banks can't lend or pledge customer coins. Jordan lifted its 2014 ban on banks touching Bitcoin only in May.",
+      "why": "A Middle East central bank went from a ban to a rulebook in about six months. Strict safety rules like cold storage are what regulators write when they expect real money to flow in, and including Islamic banks opens the door to a large new group of savers.",
+      "source": "TokenPost",
+      "url": "https://www.tokenpost.com/news/regulation/66480"
+    },
+    {
+      "date": "2026-11-26",
+      "category": "banks",
+      "signal": "up",
+      "place": "Israel",
+      "headline": "Israel's banks race to offer Bitcoin in their apps",
+      "what": "Israel Discount Bank began letting customers buy, hold and sell Bitcoin in its mobile app on Nov 26, calling it a first for Israel's banking system. Bank Leumi, the country's largest bank, plans its own Bitcoin trading for early 2027.",
+      "why": "When banks compete to be first, it means customers are asking for it. Bitcoin is being treated like a normal investment product rather than something you go to an outside exchange for, which is how mass adoption actually happens.",
+      "source": "Bitcoin Magazine",
+      "url": "https://bitcoinmagazine.com/news/discount-bank-bitcoin-trading-nov-26"
+    },
+    {
+      "date": "2026-11-24",
+      "category": "countries",
+      "signal": "up",
+      "place": "United States",
+      "headline": "U.S. bill to hold the government's Bitcoin for 20 years heads to the House floor",
+      "what": "The American Reserve Modernization Act would write the Strategic Bitcoin Reserve into law, bar the government from selling its Bitcoin for at least 20 years, and require public proof of reserves. It passed committee 28–21 and was sent to the full House on Nov 24. It still needs the House, the Senate and a signature before Jan 3.",
+      "why": "The world's largest economy is debating Bitcoin as a long-term reserve asset, like gold. Even if the bill runs out of time this session, a bipartisan bill reaching the floor shows the idea is now mainstream policy, and a 20-year no-sale rule would remove the risk of the government dumping its coins.",
+      "source": "CoinDesk",
+      "url": "https://www.coindesk.com/policy/2026/11/26/strategic-bitcoin-reserve-bill-to-lock-up-u-s-government-held-bitcoin-for-20-years-goes-to-full-house"
+    },
+    {
+      "date": "2026-12-04",
+      "category": "countries",
+      "signal": "up",
+      "place": "Malawi",
+      "headline": "Malawi's government says it is open to Bitcoin",
+      "what": "At the Africa Bitcoin Conference in Blantyre (Dec 2–4), Malawi's ICT minister described the government's stance as \"careful curiosity\": exploring Bitcoin and Lightning payments to ease a dollar shortage and help local sellers reach overseas buyers. The central bank says Bitcoin is not legal tender and any adoption would need new laws.",
+      "why": "Countries short on U.S. dollars have the most to gain, because Bitcoin lets people trade across borders without going through the dollar. It is early, but this is how country-level adoption tends to start: open talk first, then rules.",
+      "source": "Crypto Briefing",
+      "url": "https://cryptobriefing.com/malawi-explores-bitcoin-dollar-shortage/"
+    },
+    {
+      "date": "2026-12-03",
+      "category": "headwinds",
+      "signal": "down",
+      "place": "Global",
+      "headline": "Quantum-computing warning knocks Bitcoin to a two-year low",
+      "what": "Bitcoin fell about 14% in a day to roughly $51,500 after the U.S. NSA urged the industry to move to encryption that can resist quantum computers, backed by a joint statement from big tech firms. Security experts and exchange leaders said no practical attack on Bitcoin has been shown.",
+      "why": "This is the biggest long-term technology debate for Bitcoin. Bitcoin can upgrade its cryptography, but that takes broad agreement and time. Progress on a quantum-safe upgrade would turn this fear into a solved problem, so watch for it.",
+      "source": "Al Jazeera",
+      "url": "https://aljazeera.com/economy/2026/12/3/bitcoin-plunges-on-encryption-warnings"
+    },
+    {
+      "date": "2026-11-30",
+      "category": "institutions",
+      "signal": "mixed",
+      "place": "United States",
+      "headline": "Record $6.2B left Bitcoin ETFs in November, but long-term holders kept buying",
+      "what": "U.S. spot Bitcoin ETFs saw a record $6.2 billion of outflows in November, about 84% from BlackRock's IBIT. BlackRock says hedge funds unwinding trades drove it, while Q3 filings showed institutions added 49,229 BTC to ETFs, reaching a record 356,491 BTC.",
+      "why": "It helps to separate fast money from slow money. Hedge funds leaving creates short-term selling, but advisers, pensions and endowments still building positions is the long-term adoption trend, and that is the part that has kept growing.",
+      "source": "Crypto Briefing via TradingView",
+      "url": "https://www.tradingview.com/news/cryptobriefing:0f746bd8c094b:0-blackrock-says-institutional-bitcoin-etf-adoption-keeps-growing-despite-hedge-fund-exits/"
+    }
+  ]
+}

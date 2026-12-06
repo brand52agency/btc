@@ -1,3 +1,5 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "functions": { "api/news.mjs": { "maxDuration": 300 } },
+  "crons": [{ "path": "/api/news", "schedule": "0 13 * * *" }]
 }

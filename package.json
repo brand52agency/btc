@@ -1,0 +1,8 @@
+{
+  "name": "bitcoinbuystrategy",
+  "private": true,
+  "description": "Static site; the dependency is only for the api/news function.",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0"
+  }
+}
