@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="BTC Buy"><meta name="theme-color" content="#050505">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=4">
 <style>
 :root{--c2012:#8b8b94;--c2016:#2dd4bf;--c2020:#a78bfa;--c2024:var(--accent)}
 .halo{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
@@ -46,7 +46,7 @@
   <a class="brand" href="/" style="color:inherit;text-decoration:none"><i>₿</i>BTC Buy Strategy</a>
   <span class="ticker" style="cursor:default" title="Current Bitcoin price"><span class="dot pulse"></span><b id="tk-price">BTC —</b><small id="tk-chg"></small></span>
 </nav>
-<nav class="sitenav" aria-label="Pages"><a href="/" aria-label="Weekly signal"><span class="nl">Weekly signal</span><span class="ns">Signal</span></a><a href="/news.html">News</a><a href="/media.html" aria-label="GIFs &amp; videos"><span class="nl">GIFs &amp; videos</span><span class="ns">Videos</span></a><a href="/power-law.html">Power law</a><a href="/cycles.html" aria-current="page" aria-label="4-year cycle"><span class="nl">4-year cycle</span><span class="ns">Cycles</span></a></nav>
+<nav class="sitenav" aria-label="Pages"><div class="dd"><button type="button" class="ddb on" aria-expanded="false" aria-controls="ddm">Strategies<span class="ddcur"> · 4-year cycle</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ddm" id="ddm" hidden><a href="/">Weekly signal</a><a href="/power-law.html">Power law</a><a href="/cycles.html" aria-current="page">4-year cycle</a></div></div><a href="/news.html">News</a><a href="/trending.html">Trending</a></nav>
 
 <header class="hero">
   <span class="eyebrow"><span class="dot"></span>4-year cycle</span>
@@ -75,6 +75,22 @@
     <p>Typical timing from the cycles that have finished. Every number below is worked out from the price history.</p>
   </div>
   <div class="steps4" id="steps"></div>
+</section>
+
+
+<section id="plan">
+  <div class="head">
+    <span class="eyebrow"><span class="dot"></span>How to buy with this</span>
+    <h2>A simple cycle buying plan</h2>
+    <p>The cycle tells you roughly where you are in the four-year rhythm. Many stackers use it to decide how hard to buy: most when a bear market is near its usual bottom, steady through the climb, and little or nothing near the usual top.</p>
+  </div>
+  <div class="plan-now" id="cy-now"><span class="tag">Right now</span><p>Loading…</p></div>
+  <div class="zones" id="cy-zones"></div>
+  <div class="card">
+    <h3>How to read the charts below</h3>
+    <ul class="howto" id="cy-how"></ul>
+    <p class="note" style="margin-top:10px">This is an example of how people use the cycle, not advice. Four cycles is a small sample and each has been milder than the last, so timing can shift a lot.</p>
+  </div>
 </section>
 
 <section>
@@ -117,7 +133,7 @@
 </footer>
 </div>
 <script src="/assets/bbs.js"></script>
-<script src="/assets/common.js"></script>
+<script src="/assets/common.js?v=3"></script>
 <script>
 const COL={2012:"var(--c2012)",2016:"var(--c2016)",2020:"var(--c2020)",2024:"var(--c2024)"};
 const DAY=864e5, dd=(a,b)=>Math.round((b-a)/DAY), avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
@@ -184,6 +200,35 @@ async function blockHeight(){
   li(`If the next top lands ${R.hTop[0]}–${R.hTop[1]} days after that halving, like the last ones, that's roughly <b>${mon(nt0)} to ${mon(nt1)}</b>.`);
   if(cur.iBot>=0) li(`Measured from this cycle's low so far, the average ${Math.round(A.botNext).toLocaleString()} days from bottom to next top points to about <b>${mon(H.t[cur.iBot]+A.botNext*DAY)}</b>.`);
 
+  // ---- buying plan
+  { const dTop=cur.iTop>=0?dd(H.t[cur.iTop],now):0, dH=dd(cur.ht,now), drops=done.map(c=>pct(H.p[c.iBot]/H.p[c.iTop]-1)).join(", ");
+    const ddNow=cur.iTop>=0?H.p[n-1]/H.p[cur.iTop]-1:0, early=R.tBot[0]-60, aH=Math.round(A.hTop);
+    let ph; if(!cur.topDone&&dH<R.hTop[0]-120) ph=3; else if(!cur.topDone) ph=4; else if(!cur.botDone) ph=dTop<early?0:1; else ph=2;
+    zoneRows($("cy-zones"),[
+      {name:"Just after the top",color:"var(--sell)",range:"first ~"+early+" days after a top",here:ph===0,act:"Wait",actSub:"small buys at most",
+       text:"Past bear markets kept falling for about a year, with drops of <b>"+drops+"</b>. Buying heavily this early has historically meant paying well above the eventual low."},
+      {name:"Bottom window",color:"var(--buy-trend)",range:"~"+R.tBot[0]+"–"+R.tBot[1]+" days after the top, or a 70%+ drop",here:ph===1,act:"Buy the most",actSub:"in steps, over months",
+       text:"Every past cycle bottomed in this window. Nobody knows the exact low, so <b>split your buying into regular chunks</b> through the window rather than guessing the day."},
+      {name:"Climb to the halving",color:"var(--buy-value)",range:"after the bottom, until the next halving",here:ph===2,act:"Buy steadily",actSub:"your usual amount",
+       text:"Prices usually recover through this stretch. Keep stacking your normal amount; this is where most long-term holders build their position."},
+      {name:"After the halving",color:"var(--accent)",range:"halving to ~"+Math.max(0,R.hTop[0]-120)+" days after",here:ph===3,act:"Hold, buy smaller",actSub:"let it run",
+       text:"Historically the strongest part of the rally. Hold what you have; new buys can get smaller as prices rise."},
+      {name:"Top window",color:"var(--sell)",range:"~"+R.hTop[0]+"–"+R.hTop[1]+" days after a halving",here:ph===4,act:"Pause buying",actSub:"consider trimming",
+       text:"Past tops came "+R.hTop[0]+"–"+R.hTop[1]+" days after the halving (average "+aH+"). Many cycle stackers stop buying here and take some profit."}]);
+    const topS=cur.iTop>=0?fmtDate(H.t[cur.iTop]):"";
+    const msg=[`It's been <b>${dTop} days</b> since the ${topS} top and Bitcoin is ${pct(ddNow)} from it. That's still early in a typical bear market, so the plan says wait or buy small.`,
+      `It's been <b>${dTop} days</b> since the ${topS} top and Bitcoin is <b>${pct(ddNow)}</b> from it. Past bottoms came ${R.tBot[0]}–${R.tBot[1]} days after the top`+(dTop>R.tBot[1]?`, so that window has passed without a clear bottom yet`:``)+`. Drops have been getting smaller (${drops}). The plan says this is the time to buy the most, in steps.`,
+      `This cycle's bottom is in and the next halving is ahead. The plan says keep buying your usual amount.`,
+      `The halving was ${dH} days ago. The plan says hold and keep new buys modest.`,
+      `It's ${dH} days since the halving, inside the window where past tops landed. The plan says pause new buys.`][ph];
+    const cn=$("cy-now").querySelector("p"); cn.textContent=""; richText(cn,msg);
+    [ `<b>"Where we are in this cycle" bar:</b> the red band is where past tops landed and the teal band is where past bottoms landed. Where "Today" sits tells you the phase.`,
+      `<b>"Every cycle, lined up" chart:</b> compare this cycle's line with past ones at the same day count to see whether it's running ahead of or behind the usual pace.`,
+      `<b>"From the top" chart:</b> shows how deep this bear market is compared with past ones. A drop near the past range is where bottoms have formed.`,
+      `<b>Pair it with the weekly signal:</b> the cycle tells you how hard to buy; the weekly signal on the home page tells you when the trend has actually turned.`
+    ].forEach(t=>$("cy-how").appendChild(richText(document.createElement("li"),t)));
+  }
+
   // ---- overlay chart: price ÷ halving-day price vs days since halving
   const SPAN=1500, series=C.map(c=>{ const y0=H.p[c.i0], xs=[], ys=[]; for(let i=c.i0;i<n&&dd(c.ht,H.t[i])<=SPAN;i++){ xs.push(dd(c.ht,H.t[i])); ys.push(H.p[i]/y0); } return {c,xs,ys}; });
   const leg=(host,extra,drops)=>{ C.forEach(c=>{ const s=document.createElement("span"); s.innerHTML=`<i style="background:${COL[yrOf(c)]};height:${c===cur?3:2}px"></i>`;
@@ -234,4 +279,5 @@ async function blockHeight(){
   let lw=innerWidth; addEventListener("resize",()=>{ if(innerWidth!==lw){ lw=innerWidth; drawOv(); drawDd(); } });
 })().catch(e=>{ console.error(e); const p=document.createElement("p"); p.className="note"; p.textContent="Couldn't load the price history right now. Please refresh in a minute."; document.querySelector(".hero").appendChild(p); });
 </script>
+<script src="/assets/nav.js"></script>
 </body></html>

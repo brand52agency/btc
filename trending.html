@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Bitcoin GIFs &amp; Videos · BTC Buy Strategy</title>
+<title>Trending Bitcoin GIFs &amp; Videos · BTC Buy Strategy</title>
 <meta name="description" content="Bitcoin GIFs and videos trending on X, hand-picked.">
-<link rel="canonical" href="https://www.bitcoinbuystrategy.com/media">
+<link rel="canonical" href="https://www.bitcoinbuystrategy.com/trending">
 <meta property="og:type" content="website"><meta property="og:site_name" content="BTC Buy Strategy">
-<meta property="og:title" content="Bitcoin GIFs &amp; Videos · BTC Buy Strategy">
+<meta property="og:title" content="Trending Bitcoin GIFs &amp; Videos · BTC Buy Strategy">
 <meta property="og:description" content="The Bitcoin GIFs and videos people are sharing on X right now.">
-<meta property="og:url" content="https://www.bitcoinbuystrategy.com/media">
+<meta property="og:url" content="https://www.bitcoinbuystrategy.com/trending">
 <meta property="og:image" content="https://www.bitcoinbuystrategy.com/icons/icon-512.png"><meta name="twitter:card" content="summary">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="BTC Buy"><meta name="theme-color" content="#050505">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=4">
 <style>
 .mf{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .mf button{font:12.5px var(--mono);color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:7px 13px;cursor:pointer}
@@ -35,7 +35,7 @@
   <a class="brand" href="/" style="color:inherit;text-decoration:none"><i>₿</i>BTC Buy Strategy</a>
   <span class="ticker" style="cursor:default" title="Current Bitcoin price"><span class="dot pulse"></span><b id="tk-price">BTC —</b><small id="tk-chg"></small></span>
 </nav>
-<nav class="sitenav" aria-label="Pages"><a href="/" aria-label="Weekly signal"><span class="nl">Weekly signal</span><span class="ns">Signal</span></a><a href="/news.html">News</a><a href="/media.html" aria-current="page" aria-label="GIFs &amp; videos"><span class="nl">GIFs &amp; videos</span><span class="ns">Videos</span></a><a href="/power-law.html">Power law</a><a href="/cycles.html" aria-label="4-year cycle"><span class="nl">4-year cycle</span><span class="ns">Cycles</span></a></nav>
+<nav class="sitenav" aria-label="Pages"><div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-controls="ddm">Strategies<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ddm" id="ddm" hidden><a href="/">Weekly signal</a><a href="/power-law.html">Power law</a><a href="/cycles.html">4-year cycle</a></div></div><a href="/news.html">News</a><a href="/trending.html" aria-current="page">Trending</a></nav>
 
 <header class="hero">
   <span class="eyebrow"><span class="dot"></span>Trending on X</span>
@@ -58,7 +58,7 @@
 </footer>
 </div>
 <script src="/assets/bbs.js"></script>
-<script src="/assets/common.js"></script>
+<script src="/assets/common.js?v=3"></script>
 <script>
 (function(){
   let M=null, K="all";
@@ -87,4 +87,5 @@
   }).catch(()=>{ $("mgrid").textContent="Couldn't load the list right now."; });
 })();
 </script>
+<script src="/assets/nav.js"></script>
 </body></html>

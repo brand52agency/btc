@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="BTC Buy"><meta name="theme-color" content="#050505">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=4">
 <style>
 .modes{display:flex;gap:6px;margin-bottom:10px}
 .modes button{padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--ink2);font:600 12.5px var(--sans);cursor:pointer}
@@ -47,7 +47,7 @@
   <a class="brand" href="/" style="color:inherit;text-decoration:none"><i>₿</i>BTC Buy Strategy</a>
   <span class="ticker" style="cursor:default" title="Current Bitcoin price"><span class="dot pulse"></span><b id="tk-price">BTC —</b><small id="tk-chg"></small></span>
 </nav>
-<nav class="sitenav" aria-label="Pages"><a href="/" aria-label="Weekly signal"><span class="nl">Weekly signal</span><span class="ns">Signal</span></a><a href="/news.html">News</a><a href="/media.html" aria-label="GIFs &amp; videos"><span class="nl">GIFs &amp; videos</span><span class="ns">Videos</span></a><a href="/power-law.html" aria-current="page">Power law</a><a href="/cycles.html" aria-label="4-year cycle"><span class="nl">4-year cycle</span><span class="ns">Cycles</span></a></nav>
+<nav class="sitenav" aria-label="Pages"><div class="dd"><button type="button" class="ddb on" aria-expanded="false" aria-controls="ddm">Strategies<span class="ddcur"> · Power law</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ddm" id="ddm" hidden><a href="/">Weekly signal</a><a href="/power-law.html" aria-current="page">Power law</a><a href="/cycles.html">4-year cycle</a></div></div><a href="/news.html">News</a><a href="/trending.html">Trending</a></nav>
 
 <header class="hero">
   <span class="eyebrow"><span class="dot"></span>Power law</span>
@@ -72,6 +72,22 @@
     <li>Bear markets have bottomed near the <b>floor</b>, about <b id="p-floor">—</b> of fair value (<span id="p-bots"></span>). Every cycle top has run <b>less far above</b> the line than the one before.</li>
     <li>Right now Bitcoin is at <b id="p-now">—</b> of fair value. <span id="p-verdict"></span></li>
   </ul></div>
+</section>
+
+
+<section id="plan">
+  <div class="head">
+    <span class="eyebrow"><span class="dot"></span>How to buy with this</span>
+    <h2>A simple power-law buying plan</h2>
+    <p>Pick the amount you'd normally put into Bitcoin each week or month. Then let the power law tell you whether to buy more, the same, or pause, based on how far the price is from its long-term line.</p>
+  </div>
+  <div class="plan-now" id="pl-now"><span class="tag">Right now</span><p>Loading…</p></div>
+  <div class="zones" id="pl-zones"></div>
+  <div class="card">
+    <h3>How to read the charts below</h3>
+    <ul class="howto" id="pl-how"></ul>
+    <p class="note" style="margin-top:10px">This is an example of how people use the power law, not advice. The model is a curve fitted to the past and can stop working, so never buy more than you can afford to see fall a lot further.</p>
+  </div>
 </section>
 
 <section>
@@ -124,7 +140,7 @@
 </footer>
 </div>
 <script src="/assets/bbs.js"></script>
-<script src="/assets/common.js"></script>
+<script src="/assets/common.js?v=3"></script>
 <script>
 (async()=>{
   const H=await loadHistory(), PL=powerLaw(H), C=findCycles(H), n=H.t.length, now=H.t[n-1], px=H.p[n-1], f=PL.fair, mult=px/f(now);
@@ -135,7 +151,8 @@
   $("s-multd").textContent=mult<1?Math.round((1-mult)*100)+"% below fair value":Math.round((mult-1)*100)+"% above fair value";
   $("s-floor").textContent=usd(f(now)*PL.floor); $("s-floord").textContent=x(PL.floor)+" fair · lowest bear-market bottom";
   $("p-fair").textContent=big(f(now)); $("p-fair28").textContent=big(f(Y28)); $("p-floor").textContent=x(PL.floor); $("p-bots").textContent=C.filter(c=>c.botDone&&c.iBot>=0).map(c=>H.d[c.iBot].slice(0,4)+": "+x(H.p[c.iBot]/f(H.t[c.iBot]))).join(", "); $("p-now").textContent=x(mult);
-  $("p-verdict").textContent= mult<PL.floor*1.15?"That's right around the floor, where past bear markets have bottomed."
+  $("p-verdict").textContent= mult<PL.floor*0.9?"That's below the floor: cheaper, relative to the line, than any bear-market bottom since 2015."
+    : mult<PL.floor*1.15?"That's right around the floor, where past bear markets have bottomed."
     : mult<1?"That's below the line: historically the cheaper half of the range."
     : mult<2?"That's above the line, but well short of where past tops peaked."
     : "That's well above the line, the zone where past cycles topped.";
@@ -266,8 +283,34 @@
       rows:i=>{ const k=from+i0+i; return [["Price ÷ fair value","var(--ink)",x(m[i])],["BTC price",null,exact(H.p[k])],["Fair value","var(--accent)",exact(f(H.t[k]))]]; },
       dots:i=>[[Y(m[i]),"var(--ink)"]] });
   }
+
+  // ---- buying plan
+  { const lastTop=C.filter(c=>c.iTop>=0).map(c=>H.p[c.iTop]/f(H.t[c.iTop])), tops=lastTop.map(v=>v.toFixed(1)+"×").join(", "), T=Math.max(1.15,lastTop[lastTop.length-1]), F=PL.floor, fv=f(now);
+    const zone=mult<F?0:mult<1?1:mult<T?2:3, X2=v=>v.toFixed(2)+"×";
+    zoneRows($("pl-zones"),[
+      {name:"Below the floor",color:"var(--buy-trend)",range:"under "+X2(F)+" · under "+usd(fv*F),here:zone===0,act:"Buy the most",actSub:"about 2× your usual",
+       text:"Cheaper than every bear-market bottom since 2015. Historically the best buying the chart has ever shown, but it also means the model is being tested. <b>Spread buys over weeks or months</b> instead of going all in."},
+      {name:"Discount zone",color:"var(--buy-value)",range:X2(F)+" – 1× · "+usd(fv*F)+" – "+usd(fv),here:zone===1,act:"Buy extra",actSub:"about 1.5× your usual",
+       text:"Between the floor and the fair-value line. Every past bear market has passed through this zone on its way to the next high."},
+      {name:"Fair to warm",color:"var(--accent)",range:"1× – "+X2(T)+" · "+usd(fv)+" – "+usd(fv*T),here:zone===2,act:"Buy your usual",actSub:"keep stacking",
+       text:"Around or a bit above the line. Nothing special either way, so stick to your normal amount."},
+      {name:"Hot",color:"var(--sell)",range:"above "+X2(T)+" · above "+usd(fv*T),here:zone===3,act:"Pause buying",actSub:"consider trimming",
+       text:"Above where the last cycle topped. Past tops ran to <b>"+tops+"</b> of fair value, each lower than the last, so this zone has marked the late, risky part of rallies."}]);
+    const msg=[`Bitcoin is at <b>${X2(mult)}</b> of fair value (${usd(px)} vs ${usd(fv)}), which is <b>below the floor</b> of ${X2(F)}. That has never happened since 2015. The plan says buy the most, in steps, while keeping enough cash in case it keeps falling.`,
+      `Bitcoin is at <b>${X2(mult)}</b> of fair value (${usd(px)} vs ${usd(fv)}), in the <b>discount zone</b>. The plan says buy more than usual.`,
+      `Bitcoin is at <b>${X2(mult)}</b> of fair value, in the <b>fair-to-warm zone</b>. The plan says keep buying your usual amount.`,
+      `Bitcoin is at <b>${X2(mult)}</b> of fair value, in the <b>hot zone</b>, above where the last cycle peaked. The plan says pause new buys.`][zone];
+    const pn=$("pl-now").querySelector("p"); pn.textContent=""; richText(pn,msg);
+    const how=$("pl-how"); [
+      `<b>Price ÷ fair value chart:</b> this is the quickest read. Where the line sits against the teal floor and the 1× line tells you which zone you're in.`,
+      `<b>The power law chart:</b> the teal floor line is the "buy the most" price in dollars (about ${usd(fv*F)} today), and the orange fair-value line (about ${usd(fv)}) is where you'd slow down.`,
+      `<b>The lines keep rising:</b> use the table at the bottom. A price that looks expensive today can be fair value in a year or two, so the same price slowly moves into a cheaper zone.`,
+      `<b>Pair it with the weekly signal:</b> the power law tells you how much to buy; the weekly signal on the home page tells you when the trend has turned.`
+    ].forEach(t=>how.appendChild(richText(document.createElement("li"),t)));
+  }
   drawPL(); drawOsc();
   let lw=innerWidth; addEventListener("resize",()=>{ if(innerWidth!==lw){ lw=innerWidth; drawPL(); drawOsc(); } });
 })().catch(e=>{ $("pl-note").textContent="Couldn't load the price history right now. Please refresh in a minute."; console.error(e); });
 </script>
+<script src="/assets/nav.js"></script>
 </body></html>

@@ -344,8 +344,21 @@ ol.rules li b{font-size:13px}
 [style*="font-size:13.5px"]{font-size:14.5px!important}
 }
 
-@media (max-width:420px){.sitenav{gap:4px}.sitenav a{padding:6px 9px;font-size:12px}}
-.sitenav .ns{display:none}@media (max-width:480px){.sitenav .nl{display:none}.sitenav .ns{display:inline}}
+/* nav: Strategies dropdown + links */
+.sitenav{overflow:visible!important;position:relative;z-index:40;flex-wrap:wrap}
+.sitenav .dd{position:relative}
+.sitenav .ddb{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--ink2);font:600 13px var(--sans);cursor:pointer}
+.sitenav .ddb:hover{color:var(--ink);border-color:var(--ink3)}
+.sitenav .ddb.on{color:#fff;background:var(--accent);border-color:var(--accent)}
+.sitenav .ddb svg{transition:transform .15s}
+.sitenav .ddb[aria-expanded="true"] svg{transform:rotate(180deg)}
+.sitenav .ddcur{font-weight:500;opacity:.9}
+.sitenav .ddm{position:absolute;left:0;top:calc(100% + 6px);min-width:190px;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:14px;border:1px solid var(--border);background:var(--raised);box-shadow:0 18px 40px -12px rgba(0,0,0,.85)}
+.sitenav .ddm[hidden]{display:none}
+.sitenav .ddm a{border:0;background:none;border-radius:9px;padding:9px 12px;font-size:14px;color:var(--ink)}
+.sitenav .ddm a:hover,.sitenav .ddm a:focus-visible{background:var(--surface);color:var(--ink)}
+.sitenav .ddm a[aria-current="page"]{background:var(--accent-dim);color:var(--accent)}
+@media (max-width:420px){.sitenav .ddb{padding:6px 10px;font-size:12.5px}.sitenav .ddcur{display:none}}
 </style>
 
 </head><body>
@@ -366,7 +379,7 @@ ol.rules li b{font-size:13px}
   </div></div>
 </div>
 
-<nav class="sitenav" aria-label="Pages"><a href="/" aria-current="page" aria-label="Weekly signal"><span class="nl">Weekly signal</span><span class="ns">Signal</span></a><a href="/news.html">News</a><a href="/media.html" aria-label="GIFs &amp; videos"><span class="nl">GIFs &amp; videos</span><span class="ns">Videos</span></a><a href="/power-law.html">Power law</a><a href="/cycles.html" aria-label="4-year cycle"><span class="nl">4-year cycle</span><span class="ns">Cycles</span></a></nav>
+<nav class="sitenav" aria-label="Pages"><div class="dd"><button type="button" class="ddb on" aria-expanded="false" aria-controls="ddm">Strategies<span class="ddcur"> · Weekly signal</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ddm" id="ddm" hidden><a href="/" aria-current="page">Weekly signal</a><a href="/power-law.html">Power law</a><a href="/cycles.html">4-year cycle</a></div></div><a href="/news.html">News</a><a href="/trending.html">Trending</a></nav>
 
 <header class="hero">
   <div class="grid-bg" aria-hidden="true"></div>
@@ -1219,4 +1232,5 @@ renderLog(SNAPSHOT); $("updated").textContent="Snapshot "+SNAPSHOT[0].date+" · 
 })();
 
 </script>
+<script src="/assets/nav.js"></script>
 </body></html>

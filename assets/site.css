@@ -162,5 +162,38 @@ table.grid td:first-child{font-family:var(--sans)}
 table.grid tr.avg td{color:var(--accent);font-weight:600}
 .scroll{overflow-x:auto}
 @media (max-width:640px){table.grid{font-size:14.5px}table.grid th{font-size:12px}}
-@media (max-width:420px){.sitenav{gap:4px}.sitenav a{padding:6px 9px;font-size:12px}}
-.sitenav .ns{display:none}@media (max-width:480px){.sitenav .nl{display:none}.sitenav .ns{display:inline}}
+/* nav: Strategies dropdown + links */
+.sitenav{overflow:visible!important;position:relative;z-index:40;flex-wrap:wrap}
+.sitenav .dd{position:relative}
+.sitenav .ddb{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--ink2);font:600 13px var(--sans);cursor:pointer}
+.sitenav .ddb:hover{color:var(--ink);border-color:var(--ink3)}
+.sitenav .ddb.on{color:#fff;background:var(--accent);border-color:var(--accent)}
+.sitenav .ddb svg{transition:transform .15s}
+.sitenav .ddb[aria-expanded="true"] svg{transform:rotate(180deg)}
+.sitenav .ddcur{font-weight:500;opacity:.9}
+.sitenav .ddm{position:absolute;left:0;top:calc(100% + 6px);min-width:190px;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:14px;border:1px solid var(--border);background:var(--raised);box-shadow:0 18px 40px -12px rgba(0,0,0,.85)}
+.sitenav .ddm[hidden]{display:none}
+.sitenav .ddm a{border:0;background:none;border-radius:9px;padding:9px 12px;font-size:14px;color:var(--ink)}
+.sitenav .ddm a:hover,.sitenav .ddm a:focus-visible{background:var(--surface);color:var(--ink)}
+.sitenav .ddm a[aria-current="page"]{background:var(--accent-dim);color:var(--accent)}
+@media (max-width:420px){.sitenav .ddb{padding:6px 10px;font-size:12.5px}.sitenav .ddcur{display:none}}
+/* "How to buy with this" plan sections */
+.plan-now{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--accent);background:var(--accent-dim);border-radius:var(--r);padding:16px 18px}
+.plan-now .tag{flex:none;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--accent);border-radius:999px;padding:4px 10px;margin-top:2px}
+.plan-now p{color:var(--ink);font-size:15.5px}
+.plan-now b{color:var(--ink)}
+.zones{display:grid;gap:10px}
+.zone{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) auto;gap:6px 16px;align-items:start;padding:14px 16px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
+.zone h4{font-size:15.5px;font-weight:600;display:flex;align-items:center;gap:8px}
+.zone h4 i{width:9px;height:9px;border-radius:50%;flex:none}
+.zone .rng{display:block;font:12.5px var(--mono);color:var(--ink3);margin-top:3px}
+.zone p{font-size:14px;color:var(--ink2)}
+.zone p b{color:var(--ink)}
+.zone .act{font:600 13px var(--mono);color:var(--ink);white-space:nowrap;text-align:right}
+.zone .act small{display:block;font-weight:400;color:var(--ink3);font-size:11.5px}
+.zone.here{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.zone .here-tag{font:600 10.5px var(--mono);letter-spacing:.06em;color:#fff;background:var(--accent);border-radius:999px;padding:2px 7px;text-transform:uppercase}
+@media (max-width:640px){.zone{grid-template-columns:1fr}.zone .act{text-align:left}}
+.howto{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px}
+.howto li{color:var(--ink2);font-size:15px}
+.howto li b{color:var(--ink)}

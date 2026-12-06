@@ -90,3 +90,16 @@ function findCycles(H){
 const fmtDate=t=>new Date(t).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"});
 const money=v=>v<1?"$"+v.toFixed(2):v<10?"$"+v.toFixed(1):v<1000?"$"+Math.round(v):big(v);
 const exact=v=>v<10?"$"+v.toFixed(2):usd(v);   // full price for readouts ($0.07, $2,217)
+
+/* build "How to buy" zone rows: rows=[{name,color,range,text,act,actSub,here}] ; <b>..</b> in text is bolded */
+function richText(el,html){ html.split(/(<b>.*?<\/b>)/).forEach(p=>{ if(p.startsWith("<b>")){ const b=document.createElement("b"); b.textContent=p.slice(3,-4); el.appendChild(b); } else if(p) el.append(p); }); return el; }
+function zoneRows(host,rows){
+  host.textContent="";
+  rows.forEach(r=>{ const z=document.createElement("div"); z.className="zone"+(r.here?" here":"");
+    const a=document.createElement("div"), h=document.createElement("h4"), i=document.createElement("i"); i.style.background=r.color; h.append(i,r.name);
+    if(r.here){ const t=document.createElement("span"); t.className="here-tag"; t.textContent="Now"; h.append(t); }
+    const rg=document.createElement("span"); rg.className="rng"; rg.textContent=r.range; a.append(h,rg);
+    const p=richText(document.createElement("p"),r.text), ac=document.createElement("div"); ac.className="act"; ac.textContent=r.act;
+    if(r.actSub){ const s=document.createElement("small"); s.textContent=r.actSub; ac.appendChild(s); }
+    z.append(a,p,ac); host.appendChild(z); });
+}
