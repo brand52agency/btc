@@ -39,6 +39,17 @@
 .nitem .src{display:inline-block;margin-top:10px;font:12.5px var(--mono);color:var(--ink2)}
 .nitem .src:hover{color:var(--accent)}
 .nnote{font-size:12.5px;margin-top:12px}
+.nhl{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--accent);background:var(--accent-dim);border-radius:var(--r);padding:14px 18px;margin-bottom:12px;font-size:15px;color:var(--ink)}
+.nhl b{flex:none;font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--accent);border-radius:999px;padding:4px 10px;margin-top:1px}
+.nitem .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px}
+.nitem .top .meta{margin-bottom:0}
+.nitem .new{font:600 11px var(--mono);letter-spacing:.06em;color:#fff;background:var(--accent);border-radius:999px;padding:3px 8px}
+.npx{flex:none;text-align:right;border:1px solid var(--border);border-radius:10px;padding:6px 10px;background:var(--raised);min-width:96px}
+.npx small{display:block;font:10.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink3)}
+.npx b{display:block;font:600 15px var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.npx i{display:block;font:11.5px var(--mono);font-style:normal}
+@media (max-width:640px){.npx{min-width:86px;padding:5px 8px}.npx b{font-size:14px}}
+
 </style>
 </head><body>
 <div class="wrap">
@@ -55,6 +66,7 @@
 </header>
 
 <section id="news" style="padding-top:28px">
+  <div class="nhl" id="nhl" hidden><b id="nhl-l">New today</b><span id="nhl-t"></span></div>
   <div class="card npulse" id="npulse" hidden><div class="tally" id="ntally"></div><p id="npulse-t"></p></div>
   <div class="nf" role="group" aria-label="Filter news" id="nf">
     <button type="button" data-c="all" aria-pressed="true">All</button>
@@ -83,17 +95,30 @@
   let N=null, F="all";
   const day=d=>d?new Date(d+"T12:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"}):"";
   const mk=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+  let PX=null, LAST=null;                     // date -> BTC daily close, and the latest close
+  const isNew=i=>N.auto&&i.added&&(Date.parse(N.updated)-Date.parse(i.added))<=2*864e5;
+  function priceBox(d){
+    const b=mk("div","npx"); b.title="Bitcoin's closing price (UTC) on the day this story came out";
+    const c=PX&&PX.get(d);
+    if(c){ b.append(mk("small",null,"BTC close"),mk("b",null,usd(c)));
+      if(LAST&&d<LAST.d){ const ch=LAST.p/c-1, e=mk("i",null,(ch>=0?"+":"")+Math.round(ch*100)+"% since"); e.style.color=ch>=0?"var(--buy-trend)":"var(--sell)"; b.append(e); } }
+    else if(PX&&LAST&&d>LAST.d){ b.append(mk("small",null,"BTC close"),mk("b",null,"pending")); }
+    else { b.append(mk("small",null,"BTC close"),mk("b",null,"—")); }
+    return b;
+  }
   function render(){
     const list=$("nlist"); list.textContent="";
     const items=N.items.filter(i=>F==="all"||i.category===F);
     if(!items.length){ list.appendChild(mk("p",null,"No stories in this group right now.")); return; }
     items.forEach(i=>{
       const [cl,cc]=CAT[i.category]||CAT.institutions, [sl,sc]=SIG[i.signal]||SIG.mixed;
-      const a=mk("article","card nitem"), m=mk("div","meta"), t=mk("span","tag"); t.style.setProperty("--c",cc); t.append(mk("i"),cl);
+      const a=mk("article","card nitem"), top=mk("div","top"), m=mk("div","meta"), t=mk("span","tag"); t.style.setProperty("--c",cc); t.append(mk("i"),cl);
       const sg=mk("span","sig",sl); sg.style.color=sc;
+      if(isNew(i)) m.append(mk("span","new","NEW"));
       m.append(t,sg); if(i.place) m.append(mk("span",null,i.place)); if(i.date) m.append(mk("span",null,day(i.date)));
+      top.append(m,priceBox(i.date));
       const w=mk("div","why"); w.append(mk("b",null,"Why it matters"),i.why);
-      a.append(m,mk("h3",null,i.headline),mk("p","what",i.what),w);
+      a.append(top,mk("h3",null,i.headline),mk("p","what",i.what),w);
       if(/^https?:\/\//.test(i.url)){ const l=mk("a","src","Read at "+(i.source||new URL(i.url).hostname)+" ↗"); l.href=i.url; l.target="_blank"; l.rel="noopener nofollow"; a.append(l); }
       list.appendChild(a);
     });
@@ -103,11 +128,16 @@
     const ty=$("ntally"); ty.textContent="";
     [["Steps forward",up],["Setbacks",dn]].forEach(([l,v])=>{const sp=mk("span");sp.append(mk("b",null,String(v)),l);ty.appendChild(sp)});
     $("npulse-t").textContent=d.pulse||""; $("npulse").hidden=false;
-    $("nnote").textContent=(d.auto?"Updated daily. Last update "+day(d.updated)+". Summaries are written with AI from the linked reports, so check the source for details.":"Hand-picked "+day(d.updated)+" from the linked reports.")+" Not financial advice.";
+    if(d.highlight){ $("nhl-t").textContent=d.highlight; $("nhl-l").textContent=d.auto&&d.updated===new Date().toISOString().slice(0,10)?"New today":"Latest"; $("nhl").hidden=false; }
+    $("nnote").textContent=(d.auto?(d.window?d.window+". ":"")+"Updated daily. Last update "+day(d.updated)+". Summaries are written with AI from the linked reports, so check the source for details. Prices are Bitcoin\u2019s daily close (UTC) on each story\u2019s date.":(d.window?d.window+". ":"")+"Hand-picked "+day(d.updated)+" from the linked reports. Prices are Bitcoin\u2019s daily close (UTC) on each story\u2019s date.")+" Not financial advice.";
     render();
   }
   $("nf").addEventListener("click",e=>{const b=e.target.closest("button[data-c]"); if(!b||!N) return; F=b.dataset.c;
     $("nf").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b)); render();});
+  loadHistory().then(H=>{ PX=new Map(); H.t.forEach((t,k)=>PX.set(new Date(t).toISOString().slice(0,10),H.p[k]));
+    const n=H.t.length; LAST={d:new Date(H.t[n-1]).toISOString().slice(0,10),p:H.p[n-1]}; if(N) render();
+    spotPrice().then(({price})=>{ if(isFinite(price)){ LAST.p=price; if(N) render(); } }).catch(()=>{});   // "% since" = change to the live price
+  }).catch(()=>{});
   const ok=d=>d&&Array.isArray(d.items)&&d.items.length;
   fetch("/api/news").then(r=>r.ok?r.json():null).catch(()=>null)
     .then(d=>ok(d)?d:fetch("/data/news.json").then(r=>r.json()))

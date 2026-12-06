@@ -1,52 +1,10 @@
 {
   "updated": "2026-12-06",
   "auto": false,
-  "pulse": "Banks are the big story: in the last two weeks Russia, Jordan and Israel all moved Bitcoin into everyday banking, and the U.S. reserve bill reached the House floor. The setbacks are short-term: a quantum-computing scare and hedge funds leaving ETFs pushed the price down.",
+  "window": "Past 2 months",
+  "highlight": "New this week: Malawi's government said it's open to Bitcoin, and a quantum-computing scare sent the price to a two-year low.",
+  "pulse": "Over the past two months Bitcoin moved deeper into the banking system: Schwab opened it to all clients, Deutsche Bank began holding it, and Russia, Jordan and Israel brought it into everyday banking. The price fell hard on ETF outflows and a quantum-computing scare, but none of those adoption steps were reversed.",
   "items": [
-    {
-      "date": "2026-12-01",
-      "category": "banks",
-      "signal": "up",
-      "place": "Russia",
-      "headline": "Russia's biggest bank starts selling Bitcoin to everyday customers",
-      "what": "Sberbank, with about 110 million clients, opened Bitcoin buying in its app on Dec 1 under new Bank of Russia rules, and VTB is following. Everyday buyers can put in up to 300,000 rubles (about $3,600) a year after a short risk quiz. The bank holds the coins, and paying for things in Bitcoin is still banned.",
-      "why": "A country that once tried to ban Bitcoin now sells it through its largest state-backed bank. When a G20 nation's mainstream banks put Bitcoin next to savings accounts, it stops being fringe, and roughly 140 million Russians can now buy it in an app they already use.",
-      "source": "BTCNewz",
-      "url": "https://btcnewz.com/articles/sberbank-crypto-wallet-launch-russia-2026"
-    },
-    {
-      "date": "2026-11-25",
-      "category": "banks",
-      "signal": "up",
-      "place": "Jordan",
-      "headline": "Jordan's central bank lets banks hold Bitcoin for customers",
-      "what": "A new central bank directive, effective immediately, lets licensed banks, including Islamic banks, hold Bitcoin for clients. At least 90% must be kept offline, and banks can't lend or pledge customer coins. Jordan lifted its 2014 ban on banks touching Bitcoin only in May.",
-      "why": "A Middle East central bank went from a ban to a rulebook in about six months. Strict safety rules like cold storage are what regulators write when they expect real money to flow in, and including Islamic banks opens the door to a large new group of savers.",
-      "source": "TokenPost",
-      "url": "https://www.tokenpost.com/news/regulation/66480"
-    },
-    {
-      "date": "2026-11-26",
-      "category": "banks",
-      "signal": "up",
-      "place": "Israel",
-      "headline": "Israel's banks race to offer Bitcoin in their apps",
-      "what": "Israel Discount Bank began letting customers buy, hold and sell Bitcoin in its mobile app on Nov 26, calling it a first for Israel's banking system. Bank Leumi, the country's largest bank, plans its own Bitcoin trading for early 2027.",
-      "why": "When banks compete to be first, it means customers are asking for it. Bitcoin is being treated like a normal investment product rather than something you go to an outside exchange for, which is how mass adoption actually happens.",
-      "source": "Bitcoin Magazine",
-      "url": "https://bitcoinmagazine.com/news/discount-bank-bitcoin-trading-nov-26"
-    },
-    {
-      "date": "2026-11-24",
-      "category": "countries",
-      "signal": "up",
-      "place": "United States",
-      "headline": "U.S. bill to hold the government's Bitcoin for 20 years heads to the House floor",
-      "what": "The American Reserve Modernization Act would write the Strategic Bitcoin Reserve into law, bar the government from selling its Bitcoin for at least 20 years, and require public proof of reserves. It passed committee 28–21 and was sent to the full House on Nov 24. It still needs the House, the Senate and a signature before Jan 3.",
-      "why": "The world's largest economy is debating Bitcoin as a long-term reserve asset, like gold. Even if the bill runs out of time this session, a bipartisan bill reaching the floor shows the idea is now mainstream policy, and a 20-year no-sale rule would remove the risk of the government dumping its coins.",
-      "source": "CoinDesk",
-      "url": "https://www.coindesk.com/policy/2026/11/26/strategic-bitcoin-reserve-bill-to-lock-up-u-s-government-held-bitcoin-for-20-years-goes-to-full-house"
-    },
     {
       "date": "2026-12-04",
       "category": "countries",
@@ -56,7 +14,8 @@
       "what": "At the Africa Bitcoin Conference in Blantyre (Dec 2–4), Malawi's ICT minister described the government's stance as \"careful curiosity\": exploring Bitcoin and Lightning payments to ease a dollar shortage and help local sellers reach overseas buyers. The central bank says Bitcoin is not legal tender and any adoption would need new laws.",
       "why": "Countries short on U.S. dollars have the most to gain, because Bitcoin lets people trade across borders without going through the dollar. It is early, but this is how country-level adoption tends to start: open talk first, then rules.",
       "source": "Crypto Briefing",
-      "url": "https://cryptobriefing.com/malawi-explores-bitcoin-dollar-shortage/"
+      "url": "https://cryptobriefing.com/malawi-explores-bitcoin-dollar-shortage/",
+      "added": "2026-12-06"
     },
     {
       "date": "2026-12-03",
@@ -67,7 +26,20 @@
       "what": "Bitcoin fell about 14% in a day to roughly $51,500 after the U.S. NSA urged the industry to move to encryption that can resist quantum computers, backed by a joint statement from big tech firms. Security experts and exchange leaders said no practical attack on Bitcoin has been shown.",
       "why": "This is the biggest long-term technology debate for Bitcoin. Bitcoin can upgrade its cryptography, but that takes broad agreement and time. Progress on a quantum-safe upgrade would turn this fear into a solved problem, so watch for it.",
       "source": "Al Jazeera",
-      "url": "https://aljazeera.com/economy/2026/12/3/bitcoin-plunges-on-encryption-warnings"
+      "url": "https://aljazeera.com/economy/2026/12/3/bitcoin-plunges-on-encryption-warnings",
+      "added": "2026-12-06"
+    },
+    {
+      "date": "2026-12-01",
+      "category": "banks",
+      "signal": "up",
+      "place": "Russia",
+      "headline": "Russia's biggest bank starts selling Bitcoin to everyday customers",
+      "what": "On Oct 6 the Bank of Russia approved Sberbank and VTB as its first licensed crypto custodians and exchanges. On Dec 1 Sberbank, with about 110 million clients, opened Bitcoin buying in its app. Everyday buyers can put in up to 300,000 rubles (about $3,600) a year after a short risk quiz. The bank holds the coins, and paying for things in Bitcoin is still banned.",
+      "why": "A country that once tried to ban Bitcoin now sells it through its largest state-backed bank. When a G20 nation's mainstream banks put Bitcoin next to savings accounts, it stops being fringe, and roughly 140 million Russians can now buy it in an app they already use.",
+      "source": "BTCNewz",
+      "url": "https://btcnewz.com/articles/sberbank-crypto-wallet-launch-russia-2026",
+      "added": "2026-12-06"
     },
     {
       "date": "2026-11-30",
@@ -78,7 +50,92 @@
       "what": "U.S. spot Bitcoin ETFs saw a record $6.2 billion of outflows in November, about 84% from BlackRock's IBIT. BlackRock says hedge funds unwinding trades drove it, while Q3 filings showed institutions added 49,229 BTC to ETFs, reaching a record 356,491 BTC.",
       "why": "It helps to separate fast money from slow money. Hedge funds leaving creates short-term selling, but advisers, pensions and endowments still building positions is the long-term adoption trend, and that is the part that has kept growing.",
       "source": "Crypto Briefing via TradingView",
-      "url": "https://www.tradingview.com/news/cryptobriefing:0f746bd8c094b:0-blackrock-says-institutional-bitcoin-etf-adoption-keeps-growing-despite-hedge-fund-exits/"
+      "url": "https://www.tradingview.com/news/cryptobriefing:0f746bd8c094b:0-blackrock-says-institutional-bitcoin-etf-adoption-keeps-growing-despite-hedge-fund-exits/",
+      "added": "2026-12-06"
+    },
+    {
+      "date": "2026-11-26",
+      "category": "banks",
+      "signal": "up",
+      "place": "Israel",
+      "headline": "Israel's banks race to offer Bitcoin in their apps",
+      "what": "Israel Discount Bank began letting customers buy, hold and sell Bitcoin in its mobile app on Nov 26, calling it a first for Israel's banking system. Bank Leumi, the country's largest bank, plans its own Bitcoin trading for early 2027.",
+      "why": "When banks compete to be first, it means customers are asking for it. Bitcoin is being treated like a normal investment product rather than something you go to an outside exchange for, which is how mass adoption actually happens.",
+      "source": "Bitcoin Magazine",
+      "url": "https://bitcoinmagazine.com/news/discount-bank-bitcoin-trading-nov-26",
+      "added": "2026-12-06"
+    },
+    {
+      "date": "2026-11-25",
+      "category": "banks",
+      "signal": "up",
+      "place": "Jordan",
+      "headline": "Jordan's central bank lets banks hold Bitcoin for customers",
+      "what": "A new central bank directive, effective immediately, lets licensed banks, including Islamic banks, hold Bitcoin for clients. At least 90% must be kept offline, and banks can't lend or pledge customer coins. Jordan lifted its 2014 ban on banks touching Bitcoin only in May.",
+      "why": "A Middle East central bank went from a ban to a rulebook in about six months. Strict safety rules like cold storage are what regulators write when they expect real money to flow in, and including Islamic banks opens the door to a large new group of savers.",
+      "source": "TokenPost",
+      "url": "https://www.tokenpost.com/news/regulation/66480",
+      "added": "2026-12-06"
+    },
+    {
+      "date": "2026-11-24",
+      "category": "countries",
+      "signal": "up",
+      "place": "United States",
+      "headline": "U.S. bill to hold the government's Bitcoin for 20 years heads to the House floor",
+      "what": "The American Reserve Modernization Act would write the Strategic Bitcoin Reserve into law, bar the government from selling its Bitcoin for at least 20 years, and require public proof of reserves. It passed committee 28–21 and was sent to the full House on Nov 24. It still needs the House, the Senate and a signature before Jan 3.",
+      "why": "The world's largest economy is debating Bitcoin as a long-term reserve asset, like gold. Even if the bill runs out of time this session, a bipartisan bill reaching the floor shows the idea is now mainstream policy, and a 20-year no-sale rule would remove the risk of the government dumping its coins.",
+      "source": "CoinDesk",
+      "url": "https://www.coindesk.com/policy/2026/11/26/strategic-bitcoin-reserve-bill-to-lock-up-u-s-government-held-bitcoin-for-20-years-goes-to-full-house",
+      "added": "2026-12-06"
+    },
+    {
+      "date": "2026-11-11",
+      "category": "banks",
+      "signal": "up",
+      "place": "Germany",
+      "headline": "Deutsche Bank starts holding Bitcoin for big clients",
+      "what": "Deutsche Bank's digital asset custody service went live on Nov 11 for paying institutional and corporate clients in Europe, including asset managers, hedge funds, companies and sovereign institutions. It holds Bitcoin, Ether and three stablecoins under a German license that follows the EU's MiCA rules, and expansion to Asia is planned.",
+      "why": "Custody at a bank that pension funds and companies already trust removes one of the last reasons big money gave for staying out. It is plumbing: once it exists, investment decisions can follow without having to vet a crypto exchange first.",
+      "source": "Decrypt",
+      "url": "https://decrypt.co/383067/deutsche-bank-goes-live-with-crypto-custody-after-a-five-year-buildup",
+      "added": "2026-12-06"
+    },
+    {
+      "date": "2026-11-02",
+      "category": "countries",
+      "signal": "up",
+      "place": "Bhutan",
+      "headline": "Bhutan's new Gelephu Central Bank is allowed to hold Bitcoin in its reserves",
+      "what": "A royal decree turned the financial office of Gelephu Mindfulness City, a special economic region in southern Bhutan, into its own central bank, authorized to hold digital assets alongside traditional reserves. It isn't required to buy any, and no amount was set. Bhutan has pledged up to 10,000 BTC from its own holdings to the city.",
+      "why": "This is one of the first central banks written to allow Bitcoin in its reserves from day one. It is small, but it is a template: a country that mines Bitcoin now has an official place to keep it as a reserve asset.",
+      "source": "Blockhead",
+      "url": "https://www.blockhead.co/2026/11/04/bhutans-gelephu-gets-its-own-central-bank-with-authority-to-hold-crypto-reserves/",
+      "added": "2026-12-06"
+    },
+    {
+      "date": "2026-10-15",
+      "category": "people",
+      "signal": "up",
+      "place": "United States",
+      "headline": "Schwab opens Bitcoin buying to all its eligible clients",
+      "what": "Charles Schwab, which looks after more than $13 trillion for clients, finished rolling out direct Bitcoin and Ether trading to all eligible clients, its CEO said in mid-October. It plans to let clients move coins in from elsewhere and add more assets by year-end.",
+      "why": "For millions of everyday investors, Bitcoin now sits in the same account as their stocks and retirement savings. That is how adoption spreads quietly: no new app or exchange, just a button where people already invest.",
+      "source": "Crypto Briefing",
+      "url": "https://cryptobriefing.com/charles-schwab-direct-bitcoin-ethereum-trading/",
+      "added": "2026-12-06"
+    },
+    {
+      "date": "2026-10-01",
+      "category": "countries",
+      "signal": "mixed",
+      "place": "United States",
+      "headline": "SEC moves to let advisers hold Bitcoin for clients while Congress stalls",
+      "what": "The SEC proposed rules making it easier for investment advisers and funds to hold crypto for clients, including through state trust companies, opening a 60-day comment period. Meanwhile the CLARITY Act, the big crypto market-structure bill, stalled in the Senate in September.",
+      "why": "Financial advisers manage most Americans' investments, and clear custody rules let them recommend and hold Bitcoin without legal gray areas. Regulators moving ahead even when Congress can't shows the U.S. is heading toward fitting Bitcoin in, not keeping it out.",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/2026/10/02/sec-bitcoin-crypto-proposal.html",
+      "added": "2026-12-06"
     }
   ]
 }
