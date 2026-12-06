@@ -162,3 +162,4 @@ table.grid td:first-child{font-family:var(--sans)}
 table.grid tr.avg td{color:var(--accent);font-weight:600}
 .scroll{overflow-x:auto}
 @media (max-width:640px){table.grid{font-size:14.5px}table.grid th{font-size:12px}}
+@media (max-width:420px){.sitenav{gap:4px}.sitenav a{padding:6px 9px;font-size:12px}}

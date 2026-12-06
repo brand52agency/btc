@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bitcoin News · BTC Buy Strategy</title>
+<meta name="description" content="The biggest Bitcoin adoption news from around the world, with what each story means for the big picture.">
+<link rel="canonical" href="https://www.bitcoinbuystrategy.com/news">
+<meta property="og:type" content="website"><meta property="og:site_name" content="BTC Buy Strategy">
+<meta property="og:title" content="Bitcoin News · BTC Buy Strategy">
+<meta property="og:description" content="Which countries, banks, institutions and people are adopting Bitcoin, and why it matters.">
+<meta property="og:url" content="https://www.bitcoinbuystrategy.com/news">
+<meta property="og:image" content="https://www.bitcoinbuystrategy.com/icons/icon-512.png"><meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="BTC Buy"><meta name="theme-color" content="#050505">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+/* ---------- What's changing (world news) ---------- */
+.nf{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.nf button{font:12.5px var(--mono);color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:7px 13px;cursor:pointer}
+.nf button[aria-pressed="true"]{color:var(--ink);border-color:var(--accent);background:var(--accent-dim)}
+.npulse{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+.npulse .tally{flex:none;display:flex;gap:8px}
+.npulse .tally span{font:12px var(--mono);border:1px solid var(--border);border-radius:10px;padding:8px 10px;text-align:center;color:var(--ink2);min-width:74px}
+.npulse .tally b{display:block;font-size:20px;color:var(--ink);font-family:var(--sans)}
+.npulse p{font-size:15px;color:var(--ink)}
+@media (max-width:640px){.npulse{flex-direction:column}}
+.nlist{display:grid;gap:12px}
+.nitem{padding:18px 20px}
+.nitem .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font:12px var(--mono);color:var(--ink3);margin-bottom:8px}
+.nitem .tag{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:color-mix(in srgb,var(--c) 18%,transparent);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.nitem .tag i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.nitem .sig{font-weight:600}
+.nitem h3{font-size:17px;line-height:1.35;margin-bottom:6px}
+.nitem .what{font-size:14.5px;color:var(--ink2)}
+.nitem .why{margin-top:12px;padding:10px 14px;border-left:3px solid var(--accent);background:var(--accent-dim);border-radius:0 10px 10px 0;font-size:14.5px;color:var(--ink)}
+.nitem .why b{display:block;font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:3px}
+.nitem .src{display:inline-block;margin-top:10px;font:12.5px var(--mono);color:var(--ink2)}
+.nitem .src:hover{color:var(--accent)}
+.nnote{font-size:12.5px;margin-top:12px}
+</style>
+</head><body>
+<div class="wrap">
+<nav class="top">
+  <a class="brand" href="/" style="color:inherit;text-decoration:none"><i>₿</i>BTC Buy Strategy</a>
+  <span class="ticker" style="cursor:default" title="Current Bitcoin price"><span class="dot pulse"></span><b id="tk-price">BTC —</b><small id="tk-chg"></small></span>
+</nav>
+<nav class="sitenav" aria-label="Pages"><a href="/">Weekly signal</a><a href="/news.html" aria-current="page">News</a><a href="/power-law.html">Power law</a><a href="/cycles.html">4-year cycle</a></nav>
+
+<header class="hero">
+  <span class="eyebrow"><span class="dot"></span>Around the world</span>
+  <h1>What's changing for <em>Bitcoin</em></h1>
+  <p class="lede">The biggest Bitcoin adoption news from around the world: countries, banks, big institutions and everyday people, plus the real setbacks. Each story comes with a short note on why it matters for the big picture.</p>
+</header>
+
+<section id="news" style="padding-top:28px">
+  <div class="card npulse" id="npulse" hidden><div class="tally" id="ntally"></div><p id="npulse-t"></p></div>
+  <div class="nf" role="group" aria-label="Filter news" id="nf">
+    <button type="button" data-c="all" aria-pressed="true">All</button>
+    <button type="button" data-c="countries" aria-pressed="false">Countries</button>
+    <button type="button" data-c="banks" aria-pressed="false">Banks</button>
+    <button type="button" data-c="institutions" aria-pressed="false">Institutions</button>
+    <button type="button" data-c="people" aria-pressed="false">People</button>
+    <button type="button" data-c="headwinds" aria-pressed="false">Setbacks</button>
+  </div>
+  <div class="nlist" id="nlist"><p>Loading the latest news…</p></div>
+  <p class="nnote" id="nnote"></p>
+</section>
+
+
+<footer class="foot">
+  <div class="legal"><h3>Not financial advice</h3><p>These are news summaries, not recommendations to buy or sell. Always check the linked source. See the full disclaimer on the <a href="/#disclaimer" style="color:var(--ink2)">main page</a>.</p></div>
+</footer>
+</div>
+<script src="/assets/bbs.js"></script>
+<script src="/assets/common.js"></script>
+<script>
+/* ---------- What's changing: world Bitcoin news (api/news, falls back to the saved copy) ---------- */
+(function(){
+  const CAT={countries:["Country","var(--accent)"],banks:["Banks","var(--buy-value)"],institutions:["Institutions","#60a5fa"],people:["People","var(--buy-trend)"],headwinds:["Setback","var(--sell)"]};
+  const SIG={up:["▲ Adoption","var(--buy-trend)"],down:["▼ Setback","var(--sell)"],mixed:["◆ Mixed","var(--ink2)"]};
+  let N=null, F="all";
+  const day=d=>d?new Date(d+"T12:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"}):"";
+  const mk=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+  function render(){
+    const list=$("nlist"); list.textContent="";
+    const items=N.items.filter(i=>F==="all"||i.category===F);
+    if(!items.length){ list.appendChild(mk("p",null,"No stories in this group right now.")); return; }
+    items.forEach(i=>{
+      const [cl,cc]=CAT[i.category]||CAT.institutions, [sl,sc]=SIG[i.signal]||SIG.mixed;
+      const a=mk("article","card nitem"), m=mk("div","meta"), t=mk("span","tag"); t.style.setProperty("--c",cc); t.append(mk("i"),cl);
+      const sg=mk("span","sig",sl); sg.style.color=sc;
+      m.append(t,sg); if(i.place) m.append(mk("span",null,i.place)); if(i.date) m.append(mk("span",null,day(i.date)));
+      const w=mk("div","why"); w.append(mk("b",null,"Why it matters"),i.why);
+      a.append(m,mk("h3",null,i.headline),mk("p","what",i.what),w);
+      if(/^https?:\/\//.test(i.url)){ const l=mk("a","src","Read at "+(i.source||new URL(i.url).hostname)+" ↗"); l.href=i.url; l.target="_blank"; l.rel="noopener nofollow"; a.append(l); }
+      list.appendChild(a);
+    });
+  }
+  function show(d){
+    N=d; const up=d.items.filter(i=>i.signal==="up").length, dn=d.items.filter(i=>i.signal==="down").length;
+    const ty=$("ntally"); ty.textContent="";
+    [["Steps forward",up],["Setbacks",dn]].forEach(([l,v])=>{const sp=mk("span");sp.append(mk("b",null,String(v)),l);ty.appendChild(sp)});
+    $("npulse-t").textContent=d.pulse||""; $("npulse").hidden=false;
+    $("nnote").textContent=(d.auto?"Updated daily. Last update "+day(d.updated)+". Summaries are written with AI from the linked reports, so check the source for details.":"Hand-picked "+day(d.updated)+" from the linked reports.")+" Not financial advice.";
+    render();
+  }
+  $("nf").addEventListener("click",e=>{const b=e.target.closest("button[data-c]"); if(!b||!N) return; F=b.dataset.c;
+    $("nf").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b)); render();});
+  const ok=d=>d&&Array.isArray(d.items)&&d.items.length;
+  fetch("/api/news").then(r=>r.ok?r.json():null).catch(()=>null)
+    .then(d=>ok(d)?d:fetch("/data/news.json").then(r=>r.json()))
+    .then(d=>{ if(ok(d)) show(d); else throw 0; })
+    .catch(()=>{ $("nlist").textContent="News couldn't load right now."; });
+})();
+</script>
+</body></html>

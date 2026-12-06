@@ -344,29 +344,7 @@ ol.rules li b{font-size:13px}
 [style*="font-size:13.5px"]{font-size:14.5px!important}
 }
 
-/* ---------- What's changing (world news) ---------- */
-.nf{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
-.nf button{font:12.5px var(--mono);color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:7px 13px;cursor:pointer}
-.nf button[aria-pressed="true"]{color:var(--ink);border-color:var(--accent);background:var(--accent-dim)}
-.npulse{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
-.npulse .tally{flex:none;display:flex;gap:8px}
-.npulse .tally span{font:12px var(--mono);border:1px solid var(--border);border-radius:10px;padding:8px 10px;text-align:center;color:var(--ink2);min-width:74px}
-.npulse .tally b{display:block;font-size:20px;color:var(--ink);font-family:var(--sans)}
-.npulse p{font-size:15px;color:var(--ink)}
-@media (max-width:640px){.npulse{flex-direction:column}}
-.nlist{display:grid;gap:12px}
-.nitem{padding:18px 20px}
-.nitem .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font:12px var(--mono);color:var(--ink3);margin-bottom:8px}
-.nitem .tag{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:color-mix(in srgb,var(--c) 18%,transparent);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
-.nitem .tag i{width:7px;height:7px;border-radius:50%;background:var(--c)}
-.nitem .sig{font-weight:600}
-.nitem h3{font-size:17px;line-height:1.35;margin-bottom:6px}
-.nitem .what{font-size:14.5px;color:var(--ink2)}
-.nitem .why{margin-top:12px;padding:10px 14px;border-left:3px solid var(--accent);background:var(--accent-dim);border-radius:0 10px 10px 0;font-size:14.5px;color:var(--ink)}
-.nitem .why b{display:block;font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:3px}
-.nitem .src{display:inline-block;margin-top:10px;font:12.5px var(--mono);color:var(--ink2)}
-.nitem .src:hover{color:var(--accent)}
-.nnote{font-size:12.5px;margin-top:12px}
+@media (max-width:420px){.sitenav{gap:4px}.sitenav a{padding:6px 9px;font-size:12px}}
 </style>
 
 </head><body>
@@ -387,7 +365,7 @@ ol.rules li b{font-size:13px}
   </div></div>
 </div>
 
-<nav class="sitenav" aria-label="Pages"><a href="/" aria-current="page">Weekly signal</a><a href="/power-law.html">Power law</a><a href="/cycles.html">4-year cycle</a></nav>
+<nav class="sitenav" aria-label="Pages"><a href="/" aria-current="page">Weekly signal</a><a href="/news.html">News</a><a href="/power-law.html">Power law</a><a href="/cycles.html">4-year cycle</a></nav>
 
 <header class="hero">
   <div class="grid-bg" aria-hidden="true"></div>
@@ -449,25 +427,6 @@ ol.rules li b{font-size:13px}
   </div>
 
   <p class="inshort" id="n-short">In short: buy when it's cheap, be patient when it's expensive.</p>
-</section>
-
-<section id="news">
-  <div class="head">
-    <span class="eyebrow"><span class="dot"></span>Around the world</span>
-    <h2>What's changing for Bitcoin</h2>
-    <p>The biggest Bitcoin adoption news from around the world: countries, banks, big institutions and everyday people, plus the real setbacks. Each story comes with a short note on why it matters for the big picture.</p>
-  </div>
-  <div class="card npulse" id="npulse" hidden><div class="tally" id="ntally"></div><p id="npulse-t"></p></div>
-  <div class="nf" role="group" aria-label="Filter news" id="nf">
-    <button type="button" data-c="all" aria-pressed="true">All</button>
-    <button type="button" data-c="countries" aria-pressed="false">Countries</button>
-    <button type="button" data-c="banks" aria-pressed="false">Banks</button>
-    <button type="button" data-c="institutions" aria-pressed="false">Institutions</button>
-    <button type="button" data-c="people" aria-pressed="false">People</button>
-    <button type="button" data-c="headwinds" aria-pressed="false">Setbacks</button>
-  </div>
-  <div class="nlist" id="nlist"><p>Loading the latest news…</p></div>
-  <p class="nnote" id="nnote"></p>
 </section>
 
 <section id="calc-sec">
@@ -1258,43 +1217,5 @@ renderLog(SNAPSHOT); $("updated").textContent="Snapshot "+SNAPSHOT[0].date+" · 
   $("updated").textContent="Showing snapshot from "+SNAPSHOT[0].date+" (live prices unavailable)"; celebrate(SNAPSHOT[0].action);
 })();
 
-/* ---------- What's changing: world Bitcoin news (api/news, falls back to the saved copy) ---------- */
-(function(){
-  const CAT={countries:["Country","var(--accent)"],banks:["Banks","var(--buy-value)"],institutions:["Institutions","#60a5fa"],people:["People","var(--buy-trend)"],headwinds:["Setback","var(--sell)"]};
-  const SIG={up:["▲ Adoption","var(--buy-trend)"],down:["▼ Setback","var(--sell)"],mixed:["◆ Mixed","var(--ink2)"]};
-  let N=null, F="all";
-  const day=d=>d?new Date(d+"T12:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"}):"";
-  const mk=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
-  function render(){
-    const list=$("nlist"); list.textContent="";
-    const items=N.items.filter(i=>F==="all"||i.category===F);
-    if(!items.length){ list.appendChild(mk("p",null,"No stories in this group right now.")); return; }
-    items.forEach(i=>{
-      const [cl,cc]=CAT[i.category]||CAT.institutions, [sl,sc]=SIG[i.signal]||SIG.mixed;
-      const a=mk("article","card nitem"), m=mk("div","meta"), t=mk("span","tag"); t.style.setProperty("--c",cc); t.append(mk("i"),cl);
-      const sg=mk("span","sig",sl); sg.style.color=sc;
-      m.append(t,sg); if(i.place) m.append(mk("span",null,i.place)); if(i.date) m.append(mk("span",null,day(i.date)));
-      const w=mk("div","why"); w.append(mk("b",null,"Why it matters"),i.why);
-      a.append(m,mk("h3",null,i.headline),mk("p","what",i.what),w);
-      if(/^https?:\/\//.test(i.url)){ const l=mk("a","src","Read at "+(i.source||new URL(i.url).hostname)+" ↗"); l.href=i.url; l.target="_blank"; l.rel="noopener nofollow"; a.append(l); }
-      list.appendChild(a);
-    });
-  }
-  function show(d){
-    N=d; const up=d.items.filter(i=>i.signal==="up").length, dn=d.items.filter(i=>i.signal==="down").length;
-    const ty=$("ntally"); ty.textContent="";
-    [["Steps forward",up],["Setbacks",dn]].forEach(([l,v])=>{const sp=mk("span");sp.append(mk("b",null,String(v)),l);ty.appendChild(sp)});
-    $("npulse-t").textContent=d.pulse||""; $("npulse").hidden=false;
-    $("nnote").textContent=(d.auto?"Updated daily. Last update "+day(d.updated)+". Summaries are written with AI from the linked reports, so check the source for details.":"Hand-picked "+day(d.updated)+" from the linked reports.")+" Not financial advice.";
-    render();
-  }
-  $("nf").addEventListener("click",e=>{const b=e.target.closest("button[data-c]"); if(!b||!N) return; F=b.dataset.c;
-    $("nf").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b)); render();});
-  const ok=d=>d&&Array.isArray(d.items)&&d.items.length;
-  fetch("/api/news").then(r=>r.ok?r.json():null).catch(()=>null)
-    .then(d=>ok(d)?d:fetch("/data/news.json").then(r=>r.json()))
-    .then(d=>{ if(ok(d)) show(d); else throw 0; })
-    .catch(()=>{ $("nlist").textContent="News couldn't load right now."; });
-})();
 </script>
 </body></html>
