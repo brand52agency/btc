@@ -345,6 +345,7 @@ ol.rules li b{font-size:13px}
 }
 
 @media (max-width:420px){.sitenav{gap:4px}.sitenav a{padding:6px 9px;font-size:12px}}
+.sitenav .ns{display:none}@media (max-width:480px){.sitenav .nl{display:none}.sitenav .ns{display:inline}}
 </style>
 
 </head><body>
@@ -365,7 +366,7 @@ ol.rules li b{font-size:13px}
   </div></div>
 </div>
 
-<nav class="sitenav" aria-label="Pages"><a href="/" aria-current="page">Weekly signal</a><a href="/news.html">News</a><a href="/power-law.html">Power law</a><a href="/cycles.html">4-year cycle</a></nav>
+<nav class="sitenav" aria-label="Pages"><a href="/" aria-current="page" aria-label="Weekly signal"><span class="nl">Weekly signal</span><span class="ns">Signal</span></a><a href="/news.html">News</a><a href="/media.html" aria-label="GIFs &amp; videos"><span class="nl">GIFs &amp; videos</span><span class="ns">Videos</span></a><a href="/power-law.html">Power law</a><a href="/cycles.html" aria-label="4-year cycle"><span class="nl">4-year cycle</span><span class="ns">Cycles</span></a></nav>
 
 <header class="hero">
   <div class="grid-bg" aria-hidden="true"></div>
