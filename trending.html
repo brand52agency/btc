@@ -20,12 +20,13 @@
 .mf button{font:12.5px var(--mono);color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:7px 13px;cursor:pointer}
 .mf button[aria-pressed="true"]{color:var(--ink);border-color:var(--accent);background:var(--accent-dim)}
 .mgrid{columns:2 340px;column-gap:16px}
-.mitem{break-inside:avoid;margin:0 0 16px;padding:14px 14px 4px}
-.mitem .meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font:12px var(--mono);color:var(--ink3);margin-bottom:6px}
-.mitem .kind{border-radius:999px;padding:2px 9px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);border:1px solid var(--border);background:var(--raised)}
-.mitem .note{font-size:14px;color:var(--ink2);margin-bottom:4px}
-.mitem .twitter-tweet{margin:8px auto 10px!important}
-.mitem .fallback{display:block;margin:10px 0 12px;padding:14px;border:1px dashed var(--border);border-radius:12px;color:var(--ink2);font:13px var(--mono);text-decoration:none}
+.mitem{break-inside:avoid;margin:0 0 16px;padding:16px 16px 6px;background:#fff;border:1px solid #e6ecf0;color:#0f1419;box-shadow:0 10px 30px -18px rgba(0,0,0,.9)}
+.mitem .meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font:500 12.5px var(--sans);color:#536471;margin-bottom:8px}
+.mitem .kind{border-radius:999px;padding:3px 10px;font:600 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--accent);border:0}
+.mitem .who{font-weight:600;color:#0f1419}
+.mitem .note{font:500 15.5px/1.45 var(--sans);letter-spacing:-.01em;color:#0f1419;margin:0 0 6px}
+.mitem .twitter-tweet{margin:10px auto 10px!important}
+.mitem .fallback{display:block;margin:10px 0 12px;padding:14px;border:1px dashed #cfd9de;border-radius:12px;color:#536471;font:500 13px var(--sans);text-decoration:none}
 .mitem .fallback:hover{color:var(--accent);border-color:var(--accent)}
 .mnote{font-size:12.5px;margin-top:4px}
 </style>
@@ -71,9 +72,9 @@
     if(!items.length){ g.appendChild(mk("p",null,"Nothing here yet.")); return; }
     items.forEach(i=>{
       const c=mk("article","card mitem"), m=mk("div","meta"), who=i.url.split("/")[3];
-      m.append(mk("span","kind",i.kind==="gif"?"GIF":"Video"),mk("span",null,"@"+who)); if(i.date) m.append(mk("span",null,day(i.date)));
+      m.append(mk("span","kind",i.kind==="gif"?"GIF":"Video"),mk("span","who","@"+who)); if(i.date) m.append(mk("span",null,day(i.date)));
       c.append(m); if(i.note) c.append(mk("p","note",i.note));
-      const q=document.createElement("blockquote"); q.className="twitter-tweet"; q.dataset.theme="dark"; q.dataset.dnt="true"; q.dataset.conversation="none";
+      const q=document.createElement("blockquote"); q.className="twitter-tweet"; q.dataset.theme="light"; q.dataset.dnt="true"; q.dataset.conversation="none";
       const a=mk("a","fallback","View this post on X ↗"); a.href=i.url.replace("//x.com","//twitter.com"); a.target="_blank"; a.rel="noopener"; q.append(a); c.append(q);
       g.appendChild(c);
     });
