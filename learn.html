@@ -47,11 +47,45 @@ section{padding-top:80px;display:flex;flex-direction:column;gap:20px;scroll-marg
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* banners (assets/learn/) */
 .banner{display:block;width:100%;height:auto;aspect-ratio:1376/768;border-radius:20px;border:1px solid var(--border);background:var(--surface)}
-.hero>.hero-art{grid-column:1/-1;margin-top:8px}
 .jobs .jobart{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin:-6px 0 10px;background:#0b0d10}
 .flip .f.art{padding-right:44%;overflow:hidden}
 .flip .f.art img{position:absolute;right:0;top:0;height:100%;width:auto;aspect-ratio:1;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%);pointer-events:none}
 .flip .f.art b,.flip .f.art span{position:relative}.flip .f.art b{margin-top:48px}
+.pick .hico{width:56px;height:56px;border-radius:12px}
+.detail .art .hico{width:120px;height:120px;border-radius:18px}
+.ihead{display:flex;align-items:center;gap:12px}.ihead img{width:44px;height:44px;border-radius:10px;flex-shrink:0}
+.ihead.big img{width:64px;height:64px;border-radius:14px}
+.lock .lockimg{width:72px;height:72px;border-radius:14px}
+/* chapter tabs */
+#ltop{height:0;margin-top:56px}
+.ltabs{position:sticky;top:0;z-index:30;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:12px 0;background:var(--bg);border-bottom:1px solid var(--border)}
+.ltabs::-webkit-scrollbar{display:none}
+.ltabs a{flex-shrink:0;font:500 12px var(--mono);color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:9px 13px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.ltabs a b{color:var(--accent);font-weight:500}
+.ltabs a:hover{color:var(--ink);border-color:var(--ink3)}
+.ltabs a[aria-selected="true"]{color:#fff;background:var(--accent);border-color:var(--accent)}
+.ltabs a[aria-selected="true"] b{color:#fff}
+.lpanel{padding-top:36px}
+.lpanel[hidden]{display:none!important}
+.lnext{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:20px;border-top:1px solid var(--border)}
+.lnext a{font:600 14px var(--sans);color:var(--ink);text-decoration:none;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:10px 16px}
+.lnext a:hover{border-color:var(--accent)}
+.lnext a.go{margin-left:auto;background:var(--accent);border-color:var(--accent);color:#fff}
+#adv.lpanel{padding-top:56px}
+/* hero */
+.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)!important;gap:40px!important;padding-bottom:8px}
+.hero .txt{gap:20px!important}
+.hero-art{display:block;width:100%;height:auto;aspect-ratio:1376/768;border-radius:24px;border:1px solid var(--border);background:var(--surface);box-shadow:0 40px 90px -40px rgba(238,104,51,.55),0 0 0 1px rgba(238,104,51,.06)}
+.hcta{display:flex;flex-wrap:wrap;gap:10px}
+.hbtn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font:600 15px var(--sans);text-decoration:none;color:#fff;background:var(--accent);border:1px solid var(--accent)}
+.hbtn:hover{filter:brightness(1.08)}
+.hbtn.ghost{color:var(--ink);background:var(--surface);border-color:var(--border)}
+.hbtn.ghost:hover{border-color:var(--ink3);filter:none}
+.hfacts{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;margin:0;padding:0;font:12px var(--mono);color:var(--ink3);text-transform:uppercase;letter-spacing:.06em}
+.hfacts b{color:var(--accent);font-weight:500}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)!important;gap:28px!important}.hero-art{border-radius:18px}}
+@media(max-width:760px){.jobs .card{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;padding:16px}
+.jobs picture{display:block;width:96px;height:96px}.jobs .jobart{width:96px;height:96px;aspect-ratio:1;margin:0;border-radius:14px}.jobs .card b{margin-top:0}}
 </style>
 </head>
 <body>
@@ -101,19 +135,7 @@ nav.top .brand i{font:600 12px var(--mono)}
 .hero>:not(.grid-bg){position:relative}
 .hero .txt{display:flex;flex-direction:column;gap:18px}
 .hero h1{font-size:clamp(34px,6vw,58px);line-height:1.04;letter-spacing:-.02em;max-width:15ch}
-.toc{display:flex;flex-wrap:wrap;gap:8px}
-.toc a{font:500 12px var(--mono);color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:9px 13px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center;gap:6px}
-.toc a b{color:var(--accent);font-weight:500}
-.toc a:hover,.toc a:focus-visible{color:var(--ink);border-color:var(--accent);background:var(--accent-dim)}
-.coinwrap{position:relative;max-width:380px;width:100%;margin:auto;cursor:pointer;border:0;background:none;padding:0}
-.coin{width:100%;display:block;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
-.coinwrap:hover .coin{transform:rotate(-8deg) scale(1.03)}
-.coinwrap.flip .coin{transform:rotateY(360deg)}
-.spin{transform-origin:200px 200px;animation:sp 40s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.hint{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);font:11px var(--mono);color:var(--ink3);white-space:nowrap}
-.sat{position:fixed;pointer-events:none;font:700 16px var(--sans);color:var(--accent);animation:fall 1.4s ease-in forwards;z-index:8}
-@keyframes fall{to{transform:translateY(240px) rotate(240deg);opacity:0}}
-@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);padding-top:40px}.coinwrap{max-width:240px;order:-1}}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);padding-top:36px;gap:28px}}
 </style>
 <header class="hero">
   <div class="grid-bg" aria-hidden="true"></div>
@@ -121,34 +143,15 @@ nav.top .brand i{font:600 12px var(--mono)}
     <span class="eyebrow"><span class="dot"></span>Learn · Bitcoin for teens</span>
     <h1>Bitcoin, explained from the <em>very beginning</em></h1>
     <p>Before you can understand Bitcoin, you need to understand money. So we start there and work up — no jargon, no hype. Every chapter has something to try.</p>
-    <nav class="toc" aria-label="Chapters">
-      <a href="#money"><b>1</b>What is money?</a><a href="#problem"><b>2</b>The problem</a><a href="#printing"><b>3</b>Money printer</a><a href="#bitcoin"><b>4</b>Better money</a><a href="#price"><b>5</b>Why price moves</a><a href="#future"><b>6</b>The future</a><a href="#quiz"><b>?</b>Quiz</a>
-    </nav>
+    <div class="hcta"><a class="hbtn" href="#money">Start chapter 1 →</a><a class="hbtn ghost" href="#quiz">Jump to the quiz</a></div>
+    <ul class="hfacts"><li><b>6</b> short chapters</li><li>hands-on demos</li><li><b>2</b> quizzes</li></ul>
   </div>
-  <button class="coinwrap" id="coin" type="button" aria-label="Tap the coin to make it rain sats">
-    <svg class="coin" viewBox="0 0 400 400" aria-hidden="true">
-      <defs>
-        <radialGradient id="g" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#ffb08a"/><stop offset=".5" stop-color="#ee6833"/><stop offset="1" stop-color="#8f3512"/></radialGradient>
-        <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset=".55" stop-color="#ee6833" stop-opacity=".28"/><stop offset="1" stop-color="#ee6833" stop-opacity="0"/></radialGradient>
-        <path id="ring" d="M200,200 m-150,0 a150,150 0 1,1 300,0 a150,150 0 1,1 -300,0"/>
-      </defs>
-      <circle cx="200" cy="200" r="200" fill="url(#glow)"/>
-      <circle cx="200" cy="200" r="172" fill="#0e0e0e" stroke="#232328" stroke-width="2"/>
-      <circle cx="200" cy="200" r="122" fill="url(#g)"/>
-      <g class="spin"><text font-family="Geist Mono, monospace" font-weight="500" font-size="15" fill="#b4b4b4" letter-spacing="3"><textPath href="#ring">21,000,000 · NEVER MORE · 21,000,000 · NEVER MORE · 21,000,000 ·</textPath></text></g>
-      <text x="200" y="245" text-anchor="middle" font-family="Geist, sans-serif" font-weight="700" font-size="130" fill="#fff">₿</text>
-      <path d="M110 150 A100 100 0 0 1 170 92" stroke="#fff" stroke-opacity=".5" stroke-width="7" fill="none" stroke-linecap="round"/>
-    </svg>
-    <span class="hint">tap me</span>
-  </button>
-  <img class="banner hero-art" src="/assets/learn/hero-1376.webp?v=2" srcset="/assets/learn/hero-760.webp?v=2 760w, /assets/learn/hero-1376.webp?v=2 1376w" sizes="(max-width:1040px) 100vw, 1000px" width="1376" height="768" fetchpriority="high" alt="A Bitcoin coin with a circuit design floating above a glowing base, linked to a row of glowing nodes">
+  <img class="hero-art" src="/assets/learn/hero-1376.webp?v=2" srcset="/assets/learn/hero-760.webp?v=2 760w, /assets/learn/hero-1376.webp?v=2 1376w" sizes="(max-width:760px) 100vw, 540px" width="1376" height="768" fetchpriority="high" alt="A Bitcoin coin with a circuit design floating above a glowing base, linked to a row of glowing nodes">
 </header>
 
+<div id="ltop"></div>
+<nav class="ltabs" id="ltabs" role="tablist" aria-label="Chapters"><a href="#money" role="tab" id="tab-money" aria-controls="money" aria-selected="false"><b>1</b>What is money?</a><a href="#problem" role="tab" id="tab-problem" aria-controls="problem" aria-selected="false"><b>2</b>The problem</a><a href="#printing" role="tab" id="tab-printing" aria-controls="printing" aria-selected="false"><b>3</b>Money printer</a><a href="#bitcoin" role="tab" id="tab-bitcoin" aria-controls="bitcoin" aria-selected="false"><b>4</b>Better money</a><a href="#price" role="tab" id="tab-price" aria-controls="price" aria-selected="false"><b>5</b>Why price moves</a><a href="#future" role="tab" id="tab-future" aria-controls="future" aria-selected="false"><b>6</b>The future</a><a href="#quiz" role="tab" id="tab-quiz" aria-controls="quiz" aria-selected="false"><b>?</b>Quiz</a></nav>
 <style>
-.barter{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;text-align:center}
-.barter svg{width:100%;max-width:170px;height:auto;margin:auto;display:block}
-.barter .mid{font:12px var(--mono);color:var(--ink3);display:flex;flex-direction:column;align-items:center;gap:6px}
-.arrows{animation:sway 2.4s ease-in-out infinite}@keyframes sway{50%{transform:translateX(6px)}}
 .picker{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .pick{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 6px;cursor:pointer;color:var(--ink2);font:500 12px var(--mono);display:flex;flex-direction:column;align-items:center;gap:8px;min-height:44px;transition:border-color .2s,background .2s,transform .2s}
 .pick svg{width:56px;height:56px}
@@ -162,26 +165,19 @@ nav.top .brand i{font:600 12px var(--mono)}
 .jobs .card{color:var(--ink2)}.jobs svg{width:44px;height:44px}
 @media(max-width:600px){.picker{grid-template-columns:repeat(3,minmax(0,1fr))}.detail{grid-template-columns:minmax(0,1fr)}.detail .art{display:none}}
 </style>
-<section id="money">
+<section id="money" class="lpanel" data-tab="money" role="tabpanel" aria-labelledby="tab-money">
   <span class="eyebrow"><span class="dot"></span>Chapter 1</span>
   <h2>What is money, really?</h2>
   <img class="banner" src="/assets/learn/ch1-1376.webp" srcset="/assets/learn/ch1-760.webp 760w, /assets/learn/ch1-1376.webp 1376w" sizes="(max-width:1040px) 100vw, 1000px" width="1376" height="768" loading="lazy" decoding="async" alt="A tangled mess of arrows between a skateboard and a sneaker, next to one clean line running to a glowing Bitcoin coin">
-  <div class="g2" style="align-items:center">
-    <div style="display:flex;flex-direction:column;gap:14px">
+  <div style="display:flex;flex-direction:column;gap:14px">
       <p>Imagine there's no money. You have a skateboard and want sneakers. You'd have to find someone who has sneakers <b>and</b> wants your skateboard. That's called <b>barter</b>, and it's a pain.</p>
       <p>Money fixes this. It's something everyone agrees to accept, so you can sell the skateboard to anyone and buy sneakers from anyone else. Money is a shared agreement — a way to store and trade the value of your time and effort.</p>
-    </div>
-    <div class="card barter" aria-label="Illustration: trading a skateboard for sneakers">
-      <svg viewBox="0 0 160 110"><ellipse cx="80" cy="100" rx="62" ry="6" fill="#000" opacity=".5"/><rect x="18" y="62" width="124" height="14" rx="7" fill="#ee6833"/><rect x="18" y="62" width="124" height="5" rx="2.5" fill="#ffb08a" opacity=".6"/><circle cx="42" cy="86" r="10" fill="#232328" stroke="#b4b4b4" stroke-width="3"/><circle cx="118" cy="86" r="10" fill="#232328" stroke="#b4b4b4" stroke-width="3"/><path d="M60 69h40" stroke="#050505" stroke-width="3" stroke-dasharray="4 4"/></svg>
-      <div class="mid"><svg class="arrows" width="44" height="30" viewBox="0 0 44 30"><path d="M4 9h32l-6-6M40 21H8l6 6" stroke="#ee6833" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>trade?</div>
-      <svg viewBox="0 0 160 110"><ellipse cx="82" cy="100" rx="64" ry="6" fill="#000" opacity=".5"/><path d="M20 88c0-18 10-30 22-40l18 4c10 10 28 14 50 18 18 3 30 8 30 18v4H20z" fill="#f4f3ef"/><path d="M20 88h120v6H20z" fill="#ee6833"/><path d="M48 54l8 12M58 56l8 12M68 60l8 10" stroke="#232328" stroke-width="3" stroke-linecap="round"/><path d="M42 48l18 4" stroke="#b4b4b4" stroke-width="4" stroke-linecap="round"/></svg>
-    </div>
   </div>
   <h3>Good money does three jobs</h3>
   <div class="g3 jobs">
-    <div class="card"><img class="jobart" src="/assets/learn/card-trade-640.webp" srcset="/assets/learn/card-trade-320.webp 320w, /assets/learn/card-trade-640.webp 640w" sizes="(max-width:760px) 90vw, 330px" width="640" height="640" loading="lazy" decoding="async" alt="Two hands passing a Bitcoin coin back and forth"><b>Trade it</b>Swap it for stuff easily. <span class="lbl">Medium of exchange</span></div>
-    <div class="card"><img class="jobart" src="/assets/learn/card-save-640.webp" srcset="/assets/learn/card-save-320.webp 320w, /assets/learn/card-save-640.webp 640w" sizes="(max-width:760px) 90vw, 330px" width="640" height="640" loading="lazy" decoding="async" alt="An hourglass inside a glowing shield"><b>Save it</b>It keeps its value, so work today pays for things years from now. <span class="lbl">Store of value</span></div>
-    <div class="card"><img class="jobart" src="/assets/learn/card-measure-640.webp" srcset="/assets/learn/card-measure-320.webp 320w, /assets/learn/card-measure-640.webp 640w" sizes="(max-width:760px) 90vw, 330px" width="640" height="640" loading="lazy" decoding="async" alt="A balance scale and a ruler"><b>Measure with it</b>Everyone prices things in it, like "$20". <span class="lbl">Unit of account</span></div>
+    <div class="card"><picture><source media="(max-width:760px)" srcset="/assets/learn/icon-trade-sm-240.webp"><img class="jobart" src="/assets/learn/icon-trade-640.webp" srcset="/assets/learn/icon-trade-320.webp 320w, /assets/learn/icon-trade-640.webp 640w" sizes="(max-width:760px) 90vw, 330px" width="640" height="640" loading="lazy" decoding="async" alt="Arrows passing a Bitcoin coin back and forth"></picture><div class="jtxt"><b>Trade it</b>Swap it for stuff easily. <span class="lbl">Medium of exchange</span></div></div>
+    <div class="card"><picture><source media="(max-width:760px)" srcset="/assets/learn/icon-save-sm-240.webp"><img class="jobart" src="/assets/learn/icon-save-640.webp" srcset="/assets/learn/icon-save-320.webp 320w, /assets/learn/icon-save-640.webp 640w" sizes="(max-width:760px) 90vw, 330px" width="640" height="640" loading="lazy" decoding="async" alt="An hourglass with glowing orange sand"></picture><div class="jtxt"><b>Save it</b>It keeps its value, so work today pays for things years from now. <span class="lbl">Store of value</span></div></div>
+    <div class="card"><picture><source media="(max-width:760px)" srcset="/assets/learn/icon-measure-sm-240.webp"><img class="jobart" src="/assets/learn/icon-measure-640.webp" srcset="/assets/learn/icon-measure-320.webp 320w, /assets/learn/icon-measure-640.webp 640w" sizes="(max-width:760px) 90vw, 330px" width="640" height="640" loading="lazy" decoding="async" alt="A balance scale weighing a Bitcoin coin against a block"></picture><div class="jtxt"><b>Measure with it</b>Everyone prices things in it, like "$20". <span class="lbl">Unit of account</span></div></div>
   </div>
   <h3>Tap through the history of money</h3>
   <div class="picker" id="picker" role="group" aria-label="Kinds of money"></div>
@@ -199,7 +195,7 @@ nav.top .brand i{font:600 12px var(--mono)}
 .tag b{color:var(--ink);font-weight:500}
 @media(max-width:600px){.pizzawrap{grid-template-columns:minmax(0,1fr)}.pizza{margin:auto}}
 </style>
-<section id="problem">
+<section id="problem" class="lpanel" data-tab="problem" role="tabpanel" aria-labelledby="tab-problem">
   <span class="eyebrow"><span class="dot"></span>Chapter 2</span>
   <h2>The problem: your money slowly <em>melts</em></h2>
   <img class="banner" src="/assets/learn/ch2-1376.webp" srcset="/assets/learn/ch2-760.webp 760w, /assets/learn/ch2-1376.webp 1376w" sizes="(max-width:1040px) 100vw, 1000px" width="1376" height="768" loading="lazy" decoding="async" alt="A $100 bill crumbling into embers next to a slice of pizza">
@@ -242,7 +238,7 @@ nav.top .brand i{font:600 12px var(--mono)}
 .pr.hot .bar{background:var(--accent)}
 .pr span:last-child{text-align:right;color:var(--ink);white-space:nowrap}
 </style>
-<section id="printing">
+<section id="printing" class="lpanel" data-tab="printing" role="tabpanel" aria-labelledby="tab-printing">
   <span class="eyebrow"><span class="dot"></span>Chapter 3</span>
   <h2>Why prices rise: governments can make more money</h2>
   <img class="banner" src="/assets/learn/ch3-1376.webp" srcset="/assets/learn/ch3-760.webp 760w, /assets/learn/ch3-1376.webp 1376w" sizes="(max-width:1040px) 100vw, 1000px" width="1376" height="768" loading="lazy" decoding="async" alt="A printing press spewing piles of green bills, next to one small glowing orange block">
@@ -306,7 +302,7 @@ nav.top .brand i{font:600 12px var(--mono)}
 @media(max-width:760px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.feat{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="bitcoin">
+<section id="bitcoin" class="lpanel" data-tab="bitcoin" role="tabpanel" aria-labelledby="tab-bitcoin">
   <span class="eyebrow"><span class="dot"></span>Chapter 4</span>
   <h2>Bitcoin: money <em>nobody</em> can print more of</h2>
   <img class="banner" src="/assets/learn/ch4-1376.webp" srcset="/assets/learn/ch4-760.webp 760w, /assets/learn/ch4-1376.webp 1376w" sizes="(max-width:1040px) 100vw, 1000px" width="1376" height="768" loading="lazy" decoding="async" alt="A vault holding a fixed stack of glowing orange blocks">
@@ -340,7 +336,7 @@ nav.top .brand i{font:600 12px var(--mono)}
 .simlog{font:12px var(--mono);color:var(--ink2);min-height:1.6em;margin-top:8px}
 @media(max-width:760px){.sim{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="price">
+<section id="price" class="lpanel" data-tab="price" role="tabpanel" aria-labelledby="tab-price">
   <span class="eyebrow"><span class="dot"></span>Chapter 5</span>
   <h2>Why the price goes up — and crashes down</h2>
   <img class="banner" src="/assets/learn/ch5-1376.webp" srcset="/assets/learn/ch5-760.webp 760w, /assets/learn/ch5-1376.webp 1376w" sizes="(max-width:1040px) 100vw, 1000px" width="1376" height="768" loading="lazy" decoding="async" alt="A sealed tube holding a fixed row of orange coins above rising and falling waves">
@@ -371,7 +367,7 @@ nav.top .brand i{font:600 12px var(--mono)}
 .rkbody{margin-top:12px;color:var(--ink2);min-height:3em}
 @media(max-width:760px){.risks{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<section id="future">
+<section id="future" class="lpanel" data-tab="future" role="tabpanel" aria-labelledby="tab-future">
   <span class="eyebrow"><span class="dot"></span>Chapter 6</span>
   <h2>Why Bitcoin could be a big deal in <em>your</em> lifetime</h2>
   <img class="banner" src="/assets/learn/ch6-1376.webp" srcset="/assets/learn/ch6-760.webp 760w, /assets/learn/ch6-1376.webp 1376w" sizes="(max-width:1040px) 100vw, 1000px" width="1376" height="768" loading="lazy" decoding="async" alt="Glowing orange paths circling a globe, connecting people around the world">
@@ -385,7 +381,7 @@ nav.top .brand i{font:600 12px var(--mono)}
     <div class="card"><svg viewBox="0 0 40 40"><circle cx="14" cy="20" r="8" fill="none" stroke="#ee6833" stroke-width="3"/><path d="M22 20h14M30 20v6M35 20v4" stroke="#b4b4b4" stroke-width="3" stroke-linecap="round"/></svg><b>A skill worth having</b>Understanding money, keys and security is useful whatever happens to Bitcoin's price.</div>
   </div>
   <div class="card risk">
-    <h3>Be smart about it — tap each risk</h3>
+    <h3 class="ihead"><img src="/assets/learn/icon-risk-240.webp" width="240" height="240" loading="lazy" alt="">Be smart about it — tap each risk</h3>
     <div class="risks" id="risks"></div>
     <p class="rkbody" id="rkbody" aria-live="polite"></p>
   </div>
@@ -402,9 +398,9 @@ nav.top .brand i{font:600 12px var(--mono)}
 .qexp{color:var(--ink2);min-height:1.5em}
 .score{font:600 clamp(48px,9vw,72px)/1 var(--sans);color:var(--accent);letter-spacing:-.03em}
 </style>
-<section id="quiz">
+<section id="quiz" class="lpanel" data-tab="quiz" role="tabpanel" aria-labelledby="tab-quiz">
   <span class="eyebrow"><span class="dot"></span>Final check</span>
-  <h2>Can you explain it to a friend?</h2>
+  <h2 class="ihead big"><img src="/assets/learn/icon-trophy-240.webp" width="240" height="240" loading="lazy" alt="">Can you explain it to a friend?</h2>
   <div class="card qz" id="qz" aria-live="polite"></div>
 </section>
 
@@ -422,12 +418,12 @@ nav.top .brand i{font:600 12px var(--mono)}
 .badge{width:96px;height:96px}
 #adv.locked .qz-adv{display:none}#adv:not(.locked) .lock{display:none}
 </style>
-<section id="adv" class="locked">
+<section id="adv" class="locked lpanel" data-tab="quiz">
   <span class="eyebrow"><span class="dot"></span>Level 2 · Advanced</span>
   <h2>The <em>advanced</em> quiz: 20 harder questions</h2>
   <p>This one goes deeper — mining, keys, halvings, history and money math. Don't worry about getting them wrong: every answer comes with a short lesson.</p>
   <div class="card lock">
-    <svg viewBox="0 0 72 72" aria-hidden="true"><rect x="14" y="32" width="44" height="32" rx="8" fill="#161616" stroke="#ee6833" stroke-width="3"/><path d="M24 32v-8a12 12 0 0 1 24 0v8" fill="none" stroke="#85858c" stroke-width="4"/><circle cx="36" cy="46" r="4" fill="#ee6833"/><path d="M36 50v6" stroke="#ee6833" stroke-width="3" stroke-linecap="round"/></svg>
+    <img class="lockimg" src="/assets/learn/icon-lock-240.webp" width="240" height="240" loading="lazy" alt="">
     <div><h3>Locked</h3><p style="margin-top:4px">Finish the 5-question quiz above to unlock Level 2.</p></div>
   </div>
   <div class="card qz qz-adv" id="qz2" aria-live="polite"></div>
@@ -456,19 +452,13 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // progress bar
 const prog=$('prog');addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
 
-// coin rain
-const coin=$('coin');
-coin.addEventListener('click',e=>{coin.classList.remove('flip');void coin.offsetWidth;coin.classList.add('flip');if(RM)return;
- const r=coin.getBoundingClientRect();for(let i=0;i<18;i++){const s=document.createElement('span');s.className='sat';s.textContent=i%3?'₿':'sat';
- s.style.left=(r.left+Math.random()*r.width)+'px';s.style.top=(r.top+r.height*.3+Math.random()*40)+'px';s.style.animationDelay=(Math.random()*.4)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),2000)}});
-
 // money picker
 const ico={
-shells:'<svg viewBox="0 0 64 64"><path d="M32 8C18 8 10 24 12 40c1 8 8 14 20 14s19-6 20-14C54 24 46 8 32 8z" fill="#f4f3ef"/><path d="M32 10v42M22 14l4 38M42 14l-4 38M14 28l14 24M50 28L36 52" stroke="#b4a48a" stroke-width="2"/><circle cx="32" cy="54" r="4" fill="#d9c9ad"/></svg>',
-gold:'<svg viewBox="0 0 64 64"><ellipse cx="32" cy="48" rx="22" ry="7" fill="#a8740a"/><rect x="10" y="38" width="44" height="10" fill="#d4a017"/><ellipse cx="32" cy="38" rx="22" ry="7" fill="#f5c542"/><rect x="10" y="26" width="44" height="12" fill="#d4a017"/><ellipse cx="32" cy="26" rx="22" ry="7" fill="#ffd95e"/><ellipse cx="32" cy="26" rx="12" ry="3.5" fill="none" stroke="#a8740a" stroke-width="2"/></svg>',
-paper:'<svg viewBox="0 0 64 64"><rect x="8" y="16" width="48" height="32" rx="3" fill="#e9e2cf"/><rect x="12" y="20" width="40" height="24" rx="2" fill="none" stroke="#8a7a55" stroke-width="1.5"/><circle cx="32" cy="32" r="7" fill="#f5c542" stroke="#8a7a55"/><text x="32" y="36" text-anchor="middle" font-size="9" font-family="Geist" font-weight="700" fill="#8a7a55">AU</text></svg>',
-dollar:'<svg viewBox="0 0 64 64"><rect x="10" y="22" width="44" height="26" rx="3" fill="#1d6b3c" transform="rotate(-8 32 35)"/><rect x="8" y="18" width="48" height="28" rx="3" fill="#2f9e5b"/><rect x="12" y="22" width="40" height="20" rx="2" fill="none" stroke="#bff0cf" stroke-width="1.5"/><text x="32" y="38" text-anchor="middle" font-size="16" font-family="Geist" font-weight="700" fill="#e9fff1">$</text></svg>',
-btc:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="#ee6833"/><circle cx="32" cy="32" r="24" fill="none" stroke="#ffb08a" stroke-width="2"/><text x="32" y="42" text-anchor="middle" font-size="28" font-family="Geist" font-weight="700" fill="#fff">₿</text></svg>'};
+shells:'<img class="hico" src="/assets/learn/icon-shells-240.webp" width="240" height="240" alt="">',
+gold:'<img class="hico" src="/assets/learn/icon-gold-240.webp" width="240" height="240" alt="">',
+paper:'<img class="hico" src="/assets/learn/icon-paper-240.webp" width="240" height="240" alt="">',
+dollar:'<img class="hico" src="/assets/learn/icon-dollar-240.webp" width="240" height="240" alt="">',
+btc:'<img class="hico" src="/assets/learn/icon-btc-240.webp" width="240" height="240" alt="">'};
 const kinds=[
 {k:'shells',n:'Shells',era:'Thousands of years ago',s:2,t:'Shells and beads were pretty and easy to carry. The problem: people could find or make more, so they slowly lost value.'},
 {k:'gold',n:'Gold',era:'5,000 years ago → 1900s',s:8,t:'Gold is rare and hard to dig up, so new supply grows slowly. It held value for thousands of years — but it\'s heavy and hard to send far.'},
@@ -545,7 +535,7 @@ const feats=[
 ['Works everywhere','<circle cx="20" cy="20" r="14" fill="none" stroke="#ee6833" stroke-width="3"/><path d="M6 20h28M20 6c6 6 6 22 0 28M20 6c-6 6-6 22 0 28" fill="none" stroke="#b4b4b4" stroke-width="2"/>','Send it to anyone on Earth, any time, without asking permission — same rules for a teen in Ohio or a farmer in Kenya.','send'],
 ['Splits tiny','<circle cx="20" cy="20" r="14" fill="none" stroke="#ee6833" stroke-width="3"/><path d="M20 6v28M6 20h28M10 10l20 20M30 10L10 30" stroke="#b4b4b4" stroke-width="1.5"/>','1 bitcoin = 100,000,000 "sats." You don\'t need a whole one — a few dollars buys plenty of sats.'],
 ['Transparent','<path d="M4 20s6-11 16-11 16 11 16 11-6 11-16 11S4 20 4 20z" fill="none" stroke="#b4b4b4" stroke-width="3"/><circle cx="20" cy="20" r="5" fill="#ee6833"/>','Anyone can read the rules and check every transaction. The motto: don\'t trust — verify.']];
-$('feat').innerHTML=feats.map(([t,g,b,a])=>`<button class="flip" type="button" aria-pressed="false"><div class="in"><div class="f${a?' art':''}">${a?`<img src="/assets/learn/card-${a}-320.webp" srcset="/assets/learn/card-${a}-320.webp 320w, /assets/learn/card-${a}-640.webp 640w" sizes="160px" width="320" height="320" loading="lazy" alt="">`:`<svg viewBox="0 0 40 40">${g}</svg>`}<b>${t}</b><span>Tap to flip ↻</span></div><div class="b">${b}</div></div></button>`).join('');
+$('feat').innerHTML=feats.map(([t,g,b,a])=>`<button class="flip" type="button" aria-pressed="false"><div class="in"><div class="f${a?' art':''}">${a?`<img src="/assets/learn/icon-${a}-320.webp" srcset="/assets/learn/icon-${a}-320.webp 320w, /assets/learn/icon-${a}-640.webp 640w" sizes="160px" width="320" height="320" loading="lazy" alt="">`:`<svg viewBox="0 0 40 40">${g}</svg>`}<b>${t}</b><span>Tap to flip ↻</span></div><div class="b">${b}</div></div></button>`).join('');
 $('feat').addEventListener('click',e=>{const b=e.target.closest('.flip');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')});
 
 // price simulator
@@ -645,6 +635,36 @@ qz2.addEventListener('click',e=>{if(e.target.id==='anext'){ai++;renderA();qz2.sc
  if(o.c){as++;streak++;best=Math.max(best,streak)}else{b.classList.add('wrong');streak=0;missed.push({q:q.q,a:q.o.find(x=>x.c).t,e:q.e.replace(/<[^>]+>/g,'')})}
  $('alearn').innerHTML=`<div class="learn">${o.c?'<b style="color:var(--ok)">Correct!</b> ':'<b style="color:var(--bad)">Not quite.</b> '}${q.e}</div><button class="btn" type="button" id="anext" style="margin-top:10px;width:fit-content">${ai===A.length-1?'See my results':'Next question'} →</button>`;$('anext').focus({preventScroll:true})});
 renderQ();
+}
+</script>
+<script>
+// Chapter tabs: one chapter shows at a time; the quiz (both levels) is the last tab.
+{
+  const tabs=[...document.querySelectorAll('#ltabs a')], ids=tabs.map(a=>a.getAttribute('href').slice(1));
+  const names=Object.fromEntries(tabs.map(a=>[a.getAttribute('href').slice(1),a.textContent.replace(/^[0-9?]/,'')]));
+  const panels=[...document.querySelectorAll('.lpanel')];
+  // "Back" / "Next" links at the end of each chapter
+  ids.forEach((id,i)=>{ if(id==='quiz') return; const sec=document.getElementById(id), n=document.createElement('nav');
+    n.className='lnext'; n.setAttribute('aria-label','Chapter navigation');
+    n.innerHTML=(i>0?`<a href="#${ids[i-1]}">← ${names[ids[i-1]]}</a>`:'')+`<a class="go" href="#${ids[i+1]}">${ids[i+1]==='quiz'?'Take the quiz':'Next: '+names[ids[i+1]]} →</a>`;
+    sec.appendChild(n); });
+  const tabFor=h=>{ if(ids.includes(h)) return h; const el=h&&document.getElementById(h), p=el&&el.closest('.lpanel'); return p?p.dataset.tab:null; };
+  function show(id,scroll){
+    panels.forEach(p=>p.hidden=p.dataset.tab!==id);
+    tabs.forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.setAttribute('aria-selected',on);a.tabIndex=on?0:-1;if(on)a.scrollIntoView({block:'nearest',inline:'nearest'});});
+    if(scroll){const top=document.getElementById('ltop').getBoundingClientRect().top+scrollY;window.scrollTo({top,behavior:'auto'});}
+  }
+  const go=(h,push)=>{const t=tabFor(h);if(!t)return false;show(t,true);const el=document.getElementById(h);
+    if(el&&!el.classList.contains('lpanel'))el.scrollIntoView();if(push&&location.hash!=='#'+h)history.pushState(null,'','#'+h);return true;};
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey)return;
+    if(go(a.getAttribute('href').slice(1),true))e.preventDefault();});
+  addEventListener('popstate',()=>go(location.hash.slice(1)||'money',false));
+  // keyboard: arrow keys move between tabs
+  document.getElementById('ltabs').addEventListener('keydown',e=>{const i=tabs.indexOf(document.activeElement);if(i<0)return;
+    const j=e.key==='ArrowRight'?Math.min(i+1,tabs.length-1):e.key==='ArrowLeft'?Math.max(i-1,0):-1;if(j<0)return;e.preventDefault();tabs[j].focus();tabs[j].click();});
+  const start=tabFor(location.hash.slice(1));
+  show(start||'money',false);
+  window.showTab=show;
 }
 </script>
 <script src="/assets/bbs.js"></script>
