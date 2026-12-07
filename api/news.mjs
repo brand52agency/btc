@@ -128,8 +128,13 @@ ${prev?.items?.length ? `The previous briefing, for continuity (keep an item whi
 }
 
 export async function GET(req) {
-  const secret = process.env.CRON_SECRET;
-  const isCron = secret && req.headers.get("authorization") === `Bearer ${secret}`;
+  // Trim both sides: a secret pasted into Vercel often carries a trailing newline.
+  const secret = (process.env.CRON_SECRET || "").trim();
+  const auth = (req.headers.get("authorization") || "").trim();
+  const isCron = !!secret && auth === `Bearer ${secret}`;
+  if (auth && !isCron) {                    // someone tried to trigger a refresh: say why it didn't run
+    return reply({ error: secret ? "wrong secret" : "CRON_SECRET not set on the server" }, 401, "no-store");
+  }
   if (isCron) {
     if (!process.env.ANTHROPIC_API_KEY) return reply({ error: "ANTHROPIC_API_KEY not set" }, 501, "no-store");
     if (!R_URL || !R_TOKEN) return reply({ error: "storage not configured" }, 503, "no-store");
