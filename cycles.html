@@ -279,5 +279,5 @@ async function blockHeight(){
   let lw=innerWidth; addEventListener("resize",()=>{ if(innerWidth!==lw){ lw=innerWidth; drawOv(); drawDd(); } });
 })().catch(e=>{ console.error(e); const p=document.createElement("p"); p.className="note"; p.textContent="Couldn't load the price history right now. Please refresh in a minute."; document.querySelector(".hero").appendChild(p); });
 </script>
-<script src="/assets/nav.js"></script>
+<script src="/assets/nav.js?v=2"></script>
 </body></html>
