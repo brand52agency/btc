@@ -122,7 +122,12 @@ section{padding-top:72px;display:flex;flex-direction:column;gap:20px}
 .exl.in{animation:exlin .45s cubic-bezier(.2,.8,.2,1) both} .exl.rh.in{animation-delay:.08s}
 @keyframes exlin{from{opacity:0;transform:translateX(-8px) scale(.9)}}
 @media (max-width:420px){.buyrow{gap:6px}.buyrow .coinbtn,.exl{padding:5px 10px;font-size:12px;gap:5px}.exl svg{width:12px;height:12px}}
-@media (prefers-reduced-motion:reduce){.exl.in{animation:none}}
+/* clicking Buy Bitcoin: the button flips over into the Coinbase / Robinhood buttons while the coins fall */
+.coinbtn.flipout{animation:flipout .26s cubic-bezier(.5,0,.75,0) forwards;pointer-events:none}
+@keyframes flipout{to{transform:perspective(500px) rotateY(90deg);opacity:.4}}
+.exl.flipin{animation:flipin .42s cubic-bezier(.2,.8,.2,1) both} .exl.rh.flipin{animation-delay:.09s}
+@keyframes flipin{from{transform:perspective(500px) rotateY(-90deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.exl.in,.exl.flipin,.coinbtn.flipout{animation:none}}
 .buyfine{display:block;width:100%;font-size:11.5px;color:var(--ink3);margin-top:2px}
 #coinrain{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9999;transition:opacity .8s ease}
 .p-BUY.party{cursor:pointer;box-shadow:0 0 0 0 rgba(52,211,153,.5);animation:buyglow 1.6s ease-in-out 3}
@@ -649,7 +654,7 @@ function renderHero(r){
                      :[["Already in cash?","Stay put. No trade this week.",0],["Still holding Bitcoin?","The signal says be in cash, so the strategy would sell.",1]];
     rows.forEach(([h,t,act])=>{const d=document.createElement("div");if(act)d.className="act";const b=document.createElement("b");b.textContent=h;d.append(b,t);
       if(act&&r.hold){ const row=document.createElement("div"); row.className="buyrow";
-        const btn=document.createElement("button"); btn.type="button"; btn.className="coinbtn"; btn.textContent="₿ Buy Bitcoin"; btn.title="Make it rain"; btn.onclick=()=>rainCoins(showBuyLinks);
+        const btn=document.createElement("button"); btn.type="button"; btn.className="coinbtn"; btn.textContent="₿ Buy Bitcoin"; btn.title="Make it rain"; btn.onclick=()=>{ rainCoins(); flipToExchanges(btn); };
         row.innerHTML='<a class="exl cb" href="https://www.coinbase.com/price/bitcoin" target="_blank" rel="noopener" hidden><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M15.6 9.6a4.2 4.2 0 1 0 0 4.8" fill="none" stroke="#0052FF" stroke-width="3" stroke-linecap="round"/></svg>Coinbase</a>'
           +'<a class="exl rh" href="https://robinhood.com/crypto/BTC" target="_blank" rel="noopener" hidden><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#000"/><path d="M8 17c1.5-4 4-7.5 8.5-10.5-.6 3.6-2.4 6.6-5.6 8.6M8 17l2.4-1.4" fill="none" stroke="#00C805" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Robinhood</a>'
           +'<span class="buyfine" hidden>Opens Coinbase or Robinhood. We\'re not affiliated and earn nothing from these links.</span>';
@@ -1152,8 +1157,16 @@ function rainCoins(onDone){
     done(); cv.style.opacity="0"; setTimeout(()=>{cv.remove();removeEventListener("resize",size);raining=false},800);
   })(t0);
 }
-/* reveal the Coinbase / Robinhood buttons beside Buy Bitcoin once the coins have fallen */
-function showBuyLinks(){ document.querySelectorAll(".buyrow [hidden]").forEach(e=>{ e.hidden=false; if(e.classList.contains("exl")) e.classList.add("in"); }); }
+/* Buy Bitcoin flips over into the Coinbase / Robinhood buttons right away, while the coins rain */
+function flipToExchanges(btn){
+  const row=btn.closest(".buyrow"); if(!row||btn.hidden) return;
+  const hadFocus=document.activeElement===btn; let shown=false;
+  const show=()=>{ if(shown) return; shown=true; btn.hidden=true;
+    row.querySelectorAll("[hidden]").forEach(e=>{ if(e===btn) return; e.hidden=false; if(e.classList.contains("exl")) e.classList.add("flipin"); });
+    if(hadFocus) row.querySelector(".exl")?.focus(); };
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return show();
+  btn.classList.add("flipout"); btn.addEventListener("animationend",show,{once:true}); setTimeout(show,450);
+}
 let celebrated=false;
 function celebrate(action){                // once per visit, only when this week's signal is a buy (or ?rain to preview)
   const force=/[?&]rain\b/.test(location.search);
