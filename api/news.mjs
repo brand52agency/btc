@@ -68,9 +68,13 @@ For each item write, in plain English for a non-expert:
 
 When you are done, reply with only a JSON object (no prose before or after) in this shape:
 {"highlight": "1 to 2 sentences on what is new or special today compared with the previous briefing (or, if nothing important is new, the most notable development of the past week)",
- "pulse": "2 sentences summing up what has changed over the past two months",
+ "pulse": "2 sentences (under 450 characters in total) summing up what has changed over the past two months",
  "items": [{"date": "YYYY-MM-DD", "category": "countries|banks|institutions|people|headwinds", "signal": "up|down|mixed", "place": "country or region, or Global", "headline": "", "what": "", "why": "", "source": "publication name", "url": "https://..."}]}
 Sort items newest first.`;
+
+// Shorten to at most n characters, ending at a sentence break so nothing stops mid-word.
+const clip = (t, n) => { if (t.length <= n) return t; const c = t.slice(0, n), e = Math.max(c.lastIndexOf(". "), c.lastIndexOf("! "), c.lastIndexOf("? "));
+  return e > n * 0.4 ? c.slice(0, e + 1) : c.slice(0, c.lastIndexOf(" ")) + "…"; };
 
 function parseBriefing(text) {
   const a = text.indexOf("{"), b = text.lastIndexOf("}");
@@ -85,7 +89,7 @@ function parseBriefing(text) {
     why: s(i.why).slice(0, 500), source: s(i.source).slice(0, 60), url: /^https?:\/\//.test(s(i.url)) ? s(i.url) : "",
   })).filter(i => i.headline && i.what && i.why && i.url).slice(0, 16);
   if (items.length < 3) throw new Error(`only ${items.length} usable items`);
-  return { highlight: s(j.highlight).slice(0, 400), pulse: s(j.pulse).slice(0, 500), items };
+  return { highlight: clip(s(j.highlight), 600), pulse: clip(s(j.pulse), 800), items };
 }
 
 async function build() {
