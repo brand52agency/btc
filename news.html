@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Bitcoin News · BTC Buy Strategy</title>
+<title>Top Bitcoin News · BTC Buy Strategy</title>
 <meta name="description" content="The biggest Bitcoin adoption news from around the world, with what each story means for the big picture.">
 <link rel="canonical" href="https://www.bitcoinbuystrategy.com/news">
 <meta property="og:type" content="website"><meta property="og:site_name" content="BTC Buy Strategy">
-<meta property="og:title" content="Bitcoin News · BTC Buy Strategy">
+<meta property="og:title" content="Top Bitcoin News · BTC Buy Strategy">
 <meta property="og:description" content="Which countries, banks, institutions and people are adopting Bitcoin, and why it matters.">
 <meta property="og:url" content="https://www.bitcoinbuystrategy.com/news">
 <meta property="og:image" content="https://www.bitcoinbuystrategy.com/icons/icon-512.png"><meta name="twitter:card" content="summary">
@@ -45,6 +45,14 @@
 .nitem .top .meta{margin-bottom:0}
 .nitem .new{font:600 11px var(--mono);letter-spacing:.06em;color:#fff;background:var(--accent);border-radius:999px;padding:3px 8px}
 @media (max-width:640px){
+.njump{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.njump a{font:600 13px var(--sans);color:var(--ink);text-decoration:none;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:8px 14px}
+.njump a:hover{border-color:var(--accent);color:var(--accent)}
+.tgroup{margin-top:28px}
+.tgroup:first-child{margin-top:6px}
+.tgroup>h3{font-size:20px;letter-spacing:-.01em;display:flex;align-items:baseline;gap:10px}
+.tgroup>h3 small{font:12px var(--mono);color:var(--ink3);font-weight:400}
+.tgroup>.gb{font-size:14.5px;color:var(--ink2);margin:4px 0 14px}
 </style>
 </head><body>
 <div class="wrap">
@@ -52,15 +60,20 @@
   <a class="brand" href="/" style="color:inherit;text-decoration:none"><i>₿</i>BTC Buy Strategy</a>
   <span class="ticker" style="cursor:default" title="Current Bitcoin price"><span class="dot pulse"></span><b id="tk-price">BTC —</b><small id="tk-chg"></small></span>
 </nav>
-<nav class="sitenav" aria-label="Pages"><div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-controls="ddm">Strategies<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ddm" id="ddm" hidden><a href="/">Weekly signal</a><a href="/power-law.html">Power law</a><a href="/cycles.html">4-year cycle</a></div></div><a href="/news.html" aria-current="page">News</a><a href="/trending.html">Trending</a></nav>
+<nav class="sitenav" aria-label="Pages"><div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-controls="ddm">Strategies<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ddm" id="ddm" hidden><a href="/">Weekly signal</a><a href="/power-law.html">Power law</a><a href="/cycles.html">4-year cycle</a></div></div><a href="/news.html" aria-current="page">Top news</a><a href="/trending.html">Trending</a></nav>
 
 <header class="hero">
   <span class="eyebrow"><span class="dot"></span>Around the world</span>
-  <h1>What's changing for <em>Bitcoin</em></h1>
-  <p class="lede">The biggest Bitcoin adoption news from around the world: countries, banks, big institutions and everyday people, plus the real setbacks. Each story comes with a short note on why it matters for the big picture.</p>
+  <h1>Top Bitcoin <em>news</em></h1>
+  <p class="lede">The biggest Bitcoin adoption news from around the world: countries, banks, big institutions and everyday people, plus the real setbacks. Every story comes with a short note on why it matters for the big picture.</p>
+  <div class="njump"><a href="#news">Latest · past 2 months</a><a href="#top">Top 50 adoption stories</a></div>
 </header>
 
 <section id="news" style="padding-top:28px">
+  <div class="head" style="margin-bottom:16px">
+    <span class="eyebrow"><span class="dot"></span>Latest</span>
+    <h2>The past two months</h2>
+  </div>
   <div class="nhl" id="nhl" hidden><b id="nhl-l">New today</b><span id="nhl-t"></span></div>
   <div class="card npulse" id="npulse" hidden><div class="tally" id="ntally"></div><p id="npulse-t"></p></div>
   <div class="nf" role="group" aria-label="Filter news" id="nf">
@@ -75,6 +88,17 @@
   <p class="nnote" id="nnote"></p>
 </section>
 
+
+<section id="top">
+  <div class="head" style="margin-bottom:16px">
+    <span class="eyebrow"><span class="dot"></span>Top 50</span>
+    <h2>Bitcoin adoption worldwide</h2>
+    <p id="top-ctx"></p>
+  </div>
+  <div class="nf" role="group" aria-label="Filter top stories" id="tf"></div>
+  <div id="tlist"><p>Loading…</p></div>
+  <p class="nnote" id="tnote"></p>
+</section>
 
 <footer class="foot">
   <div class="legal"><h3>Not financial advice</h3><p>These are news summaries, not recommendations to buy or sell. Always check the linked source. See the full disclaimer on the <a href="/#disclaimer" style="color:var(--ink2)">main page</a>.</p></div>
@@ -124,6 +148,41 @@
     .then(d=>ok(d)?d:fetch("/data/news.json").then(r=>r.json()))
     .then(d=>{ if(ok(d)) show(d); else throw 0; })
     .catch(()=>{ $("nlist").textContent="News couldn't load right now."; });
+})();
+</script>
+<script>
+/* ---------- Top 50: the biggest adoption stories, grouped (data/top-news.json) ---------- */
+(function(){
+  const COL={banks:"var(--buy-value)",countries:"var(--accent)",funds:"#60a5fa",companies:"#a78bfa",payments:"var(--buy-trend)",people:"#f472b6"};
+  const mk=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+  let T=null, F="all";
+  function render(){
+    const host=$("tlist"); host.textContent="";
+    T.groups.filter(g=>F==="all"||g.id===F).forEach(g=>{
+      const its=T.items.filter(i=>i.group===g.id); if(!its.length) return;
+      const sec=mk("div","tgroup"), h=mk("h3",null,g.label); h.append(mk("small",null,its.length+(its.length===1?" story":" stories")));
+      sec.append(h,mk("p","gb",g.blurb));
+      const list=mk("div","nlist");
+      its.forEach(i=>{
+        const a=mk("article","card nitem"), m=mk("div","meta"), t=mk("span","tag"); t.style.setProperty("--c",COL[i.group]||"var(--ink2)"); t.append(mk("i"),g.short||g.label);
+        m.append(t); if(i.source) m.append(mk("span",null,i.source)); if(i.when) m.append(mk("span",null,i.when));
+        const w=mk("div","why"); w.append(mk("b",null,"Why it matters"),i.why);
+        a.append(m,mk("h3",null,i.headline),w);
+        if(/^https?:\/\//.test(i.url)){ const l=mk("a","src","Read at "+(i.source||new URL(i.url).hostname)+" ↗"); l.href=i.url; l.target="_blank"; l.rel="noopener nofollow"; a.append(l); }
+        list.append(a);
+      });
+      sec.append(list); host.append(sec);
+    });
+  }
+  $("tf").addEventListener("click",e=>{const b=e.target.closest("button[data-g]"); if(!b||!T) return; F=b.dataset.g;
+    $("tf").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b)); render();});
+  fetch("/data/top-news.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{ T=d;
+    $("top-ctx").textContent=d.context||"";
+    const f=$("tf"); [["all","All"],...d.groups.map(g=>[g.id,g.short||g.label])].forEach(([k,l])=>{
+      const b=mk("button",null,l); b.type="button"; b.dataset.g=k; b.setAttribute("aria-pressed",k==="all"); f.append(b); });
+    $("tnote").textContent="Hand-picked "+new Date(d.updated+"T12:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"})+". Most stories are from 2025–2026. Always check the linked source for details.";
+    render();
+  }).catch(()=>{ $("tlist").textContent="Couldn't load the top stories right now."; });
 })();
 </script>
 <script src="/assets/nav.js?v=2"></script>

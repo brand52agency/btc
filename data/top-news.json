@@ -1,0 +1,445 @@
+{
+  "updated": "2026-12-06",
+  "title": "50 stories: Bitcoin adoption worldwide",
+  "context": "These stories run alongside a rough market. Bitcoin is down sharply from its ~$126K peak, and US spot Bitcoin ETFs had record outflows in November 2026. Many of these are adoption steps that kept moving despite the price.",
+  "groups": [
+    {
+      "id": "banks",
+      "label": "Banks & Wall Street",
+      "blurb": "The biggest banks and brokers now hold, sell and recommend Bitcoin.",
+      "short": "Banks"
+    },
+    {
+      "id": "countries",
+      "label": "Countries, central banks & regulators",
+      "blurb": "Central banks, governments and US states are starting to hold Bitcoin and write rules for it.",
+      "short": "Countries"
+    },
+    {
+      "id": "funds",
+      "label": "Sovereign wealth funds & endowments",
+      "blurb": "Cautious, long-term public investors are adding Bitcoin, mostly through ETFs.",
+      "short": "Funds"
+    },
+    {
+      "id": "companies",
+      "label": "Public companies",
+      "blurb": "Companies keep adding Bitcoin to their balance sheets, even in a falling market.",
+      "short": "Companies"
+    },
+    {
+      "id": "payments",
+      "label": "Payments & everyday use",
+      "blurb": "Bitcoin is getting easier to spend, not just to save.",
+      "short": "Payments"
+    },
+    {
+      "id": "people",
+      "label": "How many people own Bitcoin",
+      "blurb": "How many people hold Bitcoin, and where adoption is growing fastest.",
+      "short": "People"
+    }
+  ],
+  "items": [
+    {
+      "group": "banks",
+      "headline": "Deutsche Bank plans bitcoin custody for institutional clients in Europe",
+      "source": "The Block",
+      "when": "Sep 16, 2026",
+      "why": "One of Europe's biggest banks preparing to hold Bitcoin for pension funds, asset managers and companies removes a key barrier for big money in Europe: a trusted, regulated place to keep it.",
+      "url": "https://theblock.co/news/business/2026-09-16-deutsche-bank-plans-bitcoin-ether-custody-for-institutional-clients-in-europe-415251"
+    },
+    {
+      "group": "banks",
+      "headline": "Citi to launch bitcoin custody under its new Custody+ platform",
+      "source": "The Block",
+      "when": "Aug 18, 2026",
+      "why": "Citi moves money for many of the world's largest companies. Offering custody puts Bitcoin into the same back-office plumbing as stocks and bonds, which big institutions need before they buy.",
+      "url": "https://theblock.co/news/business/2026-08-18-citi-bitcoin-custody-412090"
+    },
+    {
+      "group": "banks",
+      "headline": "Morgan Stanley launches its own Bitcoin ETF (MSBT), the first from a major US bank",
+      "source": "Fortune",
+      "when": "Apr 8, 2026",
+      "why": "When a major Wall Street bank puts its own name on a Bitcoin fund, it stops just allowing Bitcoin and starts selling it. Its advisers now have an in-house option to recommend.",
+      "url": "https://fortune.com/2026/04/08/morgan-stanley-bitcoin-etf-msbt-launch-ethereum-solana/"
+    },
+    {
+      "group": "banks",
+      "headline": "Morgan Stanley brings spot Bitcoin trading to ~9 million E*TRADE clients",
+      "source": "Finance Magnates",
+      "when": "Jul 16, 2026",
+      "why": "Millions of ordinary investors can now buy Bitcoin in the brokerage account they already use. Each big broker that adds it makes buying Bitcoin feel as normal as buying a stock.",
+      "url": "https://www.financemagnates.com/institutional-forex/morgan-stanley-brings-spot-crypto-to-etrade-undercutting-coinbase-on-price/"
+    },
+    {
+      "group": "banks",
+      "headline": "Charles Schwab adds Bitcoin and Ether trading to its $13 trillion platform",
+      "source": "crypto.news",
+      "when": "2026",
+      "why": "Schwab looks after savings for millions of everyday Americans. Putting Bitcoin next to their stocks and retirement accounts reaches people who would never open a crypto exchange account.",
+      "url": "https://crypto.news/charles-schwab-has-added-bitcoin-ether-trading-to-its-13-trillion-platform/"
+    },
+    {
+      "group": "banks",
+      "headline": "Germany's Sparkassen savings banks launch Bitcoin trading in their banking app",
+      "source": "crypto.news",
+      "when": "Oct 19, 2026",
+      "why": "Sparkassen are the local savings banks many Germans have used for generations. Bitcoin in their banking app reaches cautious, mainstream savers in Europe's largest economy.",
+      "url": "https://crypto.news/sparkassen-crypto-trading-launch/"
+    },
+    {
+      "group": "banks",
+      "headline": "Germany's cooperative banks open Bitcoin trading to millions of customers",
+      "source": "The Next Web",
+      "when": "",
+      "why": "Germany's cooperative banks serve millions of households and small businesses. Together with the Sparkassen, most everyday bank customers in Germany can now get Bitcoin from their own bank.",
+      "url": "https://thenextweb.com/news/germany-cooperative-savings-banks-crypto-trading"
+    },
+    {
+      "group": "banks",
+      "headline": "UBS, Switzerland's largest bank, starts direct Bitcoin trading for private clients",
+      "source": "BeInCrypto",
+      "when": "2026",
+      "why": "UBS manages money for many of the world's wealthiest families. When the biggest private bank lets clients buy Bitcoin directly, it signals that Bitcoin belongs in a serious wealth portfolio.",
+      "url": "https://beincrypto.com/ubs-switzerland-crypto-trading-bitcoin-ethereum/"
+    },
+    {
+      "group": "banks",
+      "headline": "Denmark's Danske Bank reverses its crypto ban, opens Bitcoin ETPs to clients",
+      "source": "Cointelegraph",
+      "when": "Feb 11, 2026",
+      "why": "A bank that once banned crypto now offers it. Reversals like this show how fast Bitcoin has moved from \"too risky to touch\" to something clients expect from a mainstream bank.",
+      "url": "https://cointelegraph.com/news/denmark-largest-bank-danske-pivots-bitcoin-ether"
+    },
+    {
+      "group": "banks",
+      "headline": "Vanguard reverses course, lets 50M+ clients trade Bitcoin funds",
+      "source": "The Block",
+      "when": "Dec 1, 2025",
+      "why": "Vanguard was the biggest holdout among major investment firms. When the home of low-cost index investing opens Bitcoin funds to 50 million clients, one of the last big doors for everyday savers opens.",
+      "url": "https://www.theblock.co/news/markets/2025-12-01-vanguard-clients-trade-funds-crypto-bitcoin-xrp-solana-starting-week-bloomberg-380997"
+    },
+    {
+      "group": "banks",
+      "headline": "Bank of America lets 15,000+ advisers recommend a 1–4% crypto allocation",
+      "source": "The Block",
+      "when": "Dec 2025",
+      "why": "Financial advisers guide most of the money ordinary families invest. Permission to recommend a small Bitcoin allocation turns Bitcoin from something clients ask about into part of standard portfolio advice.",
+      "url": "https://www.theblock.co/amp/post/381067/bank-of-america-backs-4-crypto-allocation-cap-ending-adviser-restrictions-and-adding-bitcoin-etf-coverage-report"
+    },
+    {
+      "group": "banks",
+      "headline": "JPMorgan weighs crypto trading for institutional clients",
+      "source": "The Block",
+      "when": "Dec 22, 2025",
+      "why": "JPMorgan's CEO was one of Bitcoin's loudest critics. The largest US bank considering trading for big clients shows how much institutional demand has grown.",
+      "url": "https://www.theblock.co/post/383502/jpmorgan-institutional-crypto-trading-wall-street-digital-assets"
+    },
+    {
+      "group": "banks",
+      "headline": "Standard Chartered becomes first global systemic bank to offer spot Bitcoin trading",
+      "source": "The Block",
+      "when": "2025",
+      "why": "Global systemic banks are the ones regulators consider too important to fail. One of them offering spot Bitcoin trading shows Bitcoin can fit inside the most tightly regulated part of finance.",
+      "url": "https://www.theblock.co/amp/post/362613/standard-chartered-launches-bitcoin-ethereum-spot-trading"
+    },
+    {
+      "group": "countries",
+      "headline": "Czech National Bank buys bitcoin, a first for a central bank",
+      "source": "The Block",
+      "when": "Nov 13, 2025",
+      "why": "Central banks guard a country's reserves and avoided Bitcoin for 15 years. Even a small purchase by an EU central bank breaks that taboo and gives others a precedent to point to.",
+      "url": "https://www.theblock.co/post/378748/czech-central-bank-bitcoin"
+    },
+    {
+      "group": "countries",
+      "headline": "Kazakhstan's central bank to invest up to $350M in crypto-related assets",
+      "source": "The Block",
+      "when": "Mar 6, 2026",
+      "why": "A central bank putting part of its reserves into crypto-related assets treats Bitcoin as something worth holding for the long term, not just a market to police.",
+      "url": "https://www.theblock.co/news/business/2026-03-06-kazakhstan-central-bank-to-invest-up-to-350-million-in-crypto-related-assets-report-392630"
+    },
+    {
+      "group": "countries",
+      "headline": "Kazakhstan sets mining rules to build a $1B national Bitcoin reserve",
+      "source": "KuCoin News / CryptoBriefing",
+      "when": "2026",
+      "why": "Building a reserve from mining lets a country collect Bitcoin from its own energy instead of buying it on the market. Other energy-rich countries are likely to study the model.",
+      "url": "https://www.kucoin.com/news/flash/kazakhstan-approves-new-mining-rules-to-build-1b-bitcoin-reserve"
+    },
+    {
+      "group": "countries",
+      "headline": "Kyrgyzstan passes law creating a state crypto reserve and state mining",
+      "source": "crypto.news",
+      "when": "",
+      "why": "Writing a state reserve and state mining into law makes holding Bitcoin official national policy that can outlast any one government.",
+      "url": "https://crypto.news/kyrgyzstan-slips-state-crypto-reserve-framework-into-new-bill/"
+    },
+    {
+      "group": "countries",
+      "headline": "Pakistan unveils its first government-led Strategic Bitcoin Reserve",
+      "source": "Dawn",
+      "when": "May 29, 2025",
+      "why": "A government-led reserve in one of the world's most populous countries shows the reserve idea spreading beyond small or already crypto-friendly nations.",
+      "url": "https://www.dawn.com/news/1914060"
+    },
+    {
+      "group": "countries",
+      "headline": "Five years on, El Salvador is still buying Bitcoin",
+      "source": "Bitcoin Magazine",
+      "when": "2026",
+      "why": "El Salvador was the first country to bet on Bitcoin. Still buying five years later, through big market swings, shows it's a long-term policy, not a one-off experiment.",
+      "url": "https://bitcoinmagazine.com/news/five-years-on-el-salvador-bitcoin"
+    },
+    {
+      "group": "countries",
+      "headline": "El Salvador buys $100M+ of Bitcoin in one batch during a dip",
+      "source": "AMBCrypto",
+      "when": "",
+      "why": "Buying heavily when the price drops is what long-term savers do. A country doing it shows it sees Bitcoin as a reserve to build, not a trade.",
+      "url": "https://ambcrypto.com/el-salvador-buys-100m-in-bitcoin-global-governments-quietly-join-the-crypto-race/"
+    },
+    {
+      "group": "countries",
+      "headline": "Bhutan holds ~5,600 mined BTC as a national reserve",
+      "source": "CryptoRank",
+      "when": "2026",
+      "why": "Bhutan built its reserve by mining, not buying. It also sold small amounts in 2026, which shows a country can use Bitcoin like any other reserve: hold most of it and draw on some when needed.",
+      "url": "https://cryptorank.io/news/feed/fe80f-bhutan-quietly-moves-42m-in-bitcoin-in-2026"
+    },
+    {
+      "group": "countries",
+      "headline": "Brazil reintroduces RESBit bill for a national Bitcoin reserve (explainer)",
+      "source": "Nexo",
+      "when": "Feb 2026",
+      "why": "Brazil is Latin America's largest economy. Even if the bill doesn't pass, it keeps the idea of a national Bitcoin reserve on the agenda in a major country.",
+      "url": "https://nexo.com/blog/bitcoin-strategic-reserve-explained"
+    },
+    {
+      "group": "countries",
+      "headline": "US government holds 328,000+ BTC in its Strategic Bitcoin Reserve (guide)",
+      "source": "KuCoin",
+      "when": "2026",
+      "why": "The world's largest economy keeping Bitcoin as a reserve instead of selling it changes how other governments see it. It makes holding Bitcoin a respectable choice for a country.",
+      "url": "https://www.kucoin.com/blog/hk-what-is-a-bitcoin-strategic-reserve-2026-sovereign-btc-guide"
+    },
+    {
+      "group": "countries",
+      "headline": "South Korea moves to allow spot Bitcoin ETFs",
+      "source": "FXStreet / CoinDesk",
+      "when": "Jan 9, 2026",
+      "why": "South Korea has one of the most active retail crypto markets in the world. Spot ETFs would let its savers and pension funds get Bitcoin through ordinary brokerage and retirement accounts.",
+      "url": "https://www.fxstreet.com/cryptocurrencies/news/south-korea-to-flip-bitcoin-etf-stance-as-part-of-broader-crypto-push-202601091143"
+    },
+    {
+      "group": "countries",
+      "headline": "Japan targets approval of its first crypto ETFs",
+      "source": "The Block",
+      "when": "Jan 25, 2026",
+      "why": "ETFs would let Japan's huge pool of household savings reach Bitcoin through regulated, familiar products, even if approval takes a few years.",
+      "url": "https://www.theblock.co/news/regulation/2026-01-25-japan-to-approve-its-first-crypto-etfs-in-2028-report-386955"
+    },
+    {
+      "group": "countries",
+      "headline": "UK lifts its four-year ban on retail crypto ETNs",
+      "source": "The Block",
+      "when": "Oct 2025",
+      "why": "The UK had shut ordinary investors out of crypto exchange-traded products. Lifting the ban lets millions of UK savers buy Bitcoin through the investment accounts they already use.",
+      "url": "https://www.theblock.co/amp/post/373828/uk-digital-asset-market-poised-20-growth-fca-lifts-four-year-bancrypto-etns"
+    },
+    {
+      "group": "countries",
+      "headline": "BlackRock, 21Shares, Bitwise and WisdomTree open Bitcoin ETPs to UK retail",
+      "source": "The Block",
+      "when": "Oct 2025",
+      "why": "When the world's biggest fund managers line up products for UK savers right away, it shows they expect real demand from everyday investors, not just professionals.",
+      "url": "https://www.theblock.co/amp/post/375250/21shares-bitwise-blackrock-wisdomtree-uk-retail-bitcoin-ethereum-etps-fca"
+    },
+    {
+      "group": "countries",
+      "headline": "Texas becomes the first US state to buy Bitcoin for a state reserve",
+      "source": "Texas Tribune",
+      "when": "Dec 8, 2025",
+      "why": "Actually spending public money on Bitcoin goes a step beyond passing a law. Texas has an economy the size of a large country's, so other states will watch how it goes.",
+      "url": "https://www.texastribune.org/2025/12/08/texas-crypto-currency-investment/"
+    },
+    {
+      "group": "countries",
+      "headline": "New Hampshire becomes the first state to pass a Strategic Bitcoin Reserve law",
+      "source": "The Block",
+      "when": "May 6, 2025",
+      "why": "Being first matters: New Hampshire's law gave other states a template, and Arizona followed the next day.",
+      "url": "https://www.theblock.co/post/353313/new-hampshire-first-us-state-to-pass-a-strategic-bitcoin-reserve-bill"
+    },
+    {
+      "group": "countries",
+      "headline": "Arizona becomes the second state to enact a Bitcoin reserve law",
+      "source": "The Block",
+      "when": "May 7, 2025",
+      "why": "Two states in two days showed this wasn't a one-off. State reserves let Bitcoin policy move forward even when national lawmakers are slow.",
+      "url": "https://www.theblock.co/post/353552/arizona-becomes-second-us-state-to-enact-crypto-reserve-bill"
+    },
+    {
+      "group": "funds",
+      "headline": "Luxembourg becomes the first eurozone sovereign fund to buy Bitcoin ETFs",
+      "source": "Cointelegraph",
+      "when": "Oct 9, 2025",
+      "why": "Sovereign wealth funds invest a country's savings for future generations and move cautiously. A eurozone fund buying Bitcoin ETFs gives cover to other conservative public investors in Europe.",
+      "url": "https://cointelegraph.com/news/luxembourg-sovereign-wealth-fund-invests-in-bitcoin-etfs"
+    },
+    {
+      "group": "funds",
+      "headline": "Abu Dhabi's Mubadala keeps adding to its Bitcoin ETF stake (~$660M)",
+      "source": "The Block",
+      "when": "May 16, 2026",
+      "why": "Adding over time, rather than making a one-time bet, suggests a sovereign investor sees Bitcoin as a lasting part of its portfolio.",
+      "url": "https://www.theblock.co/news/markets/2026-05-16-sovereign-funds-universities-banks-reshuffle-bitcoin-altcoin-etf-positions-401518"
+    },
+    {
+      "group": "funds",
+      "headline": "Abu Dhabi funds' Bitcoin ETF holdings top $1B after buying the dip",
+      "source": "CoinDesk",
+      "when": "Feb 17, 2026",
+      "why": "Buying when prices fall is a sign of conviction. Gulf investors with very long time horizons are treating Bitcoin dips as buying opportunities.",
+      "url": "https://www.coindesk.com/markets/2026/02/17/abu-dhabi-funds-bought-the-bitcoin-dip-as-they-increased-exposure-to-blackrock-s-ibit"
+    },
+    {
+      "group": "funds",
+      "headline": "Norway's $2T+ sovereign fund hits record indirect Bitcoin exposure (11,549 BTC)",
+      "source": "The Block",
+      "when": "Aug 14, 2026",
+      "why": "Norway's fund owns small stakes in most big listed companies, so its Bitcoin exposure comes through companies that hold Bitcoin. A record level shows Bitcoin is now inside the portfolios of even the most cautious global investors.",
+      "url": "https://theblock.co/news/markets/2026-08-14-norway-sovereign-wealth-fund-indirect-bitcoin-exposure-all-time-high-strategy-k33-411815"
+    },
+    {
+      "group": "funds",
+      "headline": "Dartmouth's endowment holds Bitcoin ETF exposure",
+      "source": "KuCoin News",
+      "when": "2026",
+      "why": "University endowments were early movers into private equity and venture capital. An Ivy League endowment holding Bitcoin ETFs makes it easier for other endowments and foundations to follow.",
+      "url": "https://www.kucoin.com/news/flash/dartmouth-college-endowment-adds-solana-etf-total-crypto-exposure-hits-14m"
+    },
+    {
+      "group": "companies",
+      "headline": "Strategy buys 1,036 BTC, its biggest purchase since September",
+      "source": "Stocktwits",
+      "when": "Nov 9, 2026",
+      "why": "Strategy is the largest corporate holder of Bitcoin. Stepping up purchases while prices are down shows its long-term plan hasn't changed with the market.",
+      "url": "https://stocktwits.com/news-articles/markets/equity/strategy-makes-biggest-bitcoin-purchase-since-september-bitmine-strive-slow-down/cNGrL6UR972"
+    },
+    {
+      "group": "companies",
+      "headline": "Strive keeps buying, with treasury at 43,153 BTC",
+      "source": "Bitcoin.com News",
+      "when": "Nov 9, 2026",
+      "why": "Strive kept buying even as its pace slowed. Steady buying in a downturn shows companies treating Bitcoin as a reserve to hold, not a trade.",
+      "url": "https://news.bitcoin.com/strives-bitcoin-buying-slows-with-latest-2-2-million-purchase/"
+    },
+    {
+      "group": "companies",
+      "headline": "Strive, Capital B and Super League keep buying near $60K",
+      "source": "CoinStats",
+      "when": "Nov 30, 2026",
+      "why": "Several companies buying in the same week near $60K shows corporate demand didn't disappear when the price fell.",
+      "url": "https://coinstats.app/news/b5f28fe87f1aadaebd435aa6b3bc31fddcc7ebad811a646068511392b3d009ca_Mondays-Bitcoin-buyers-Strive-Metaplanets-Super-League-and-Capital-B-disclose-purchases/"
+    },
+    {
+      "group": "companies",
+      "headline": "Japan's Metaplanet becomes the third-largest public Bitcoin holder",
+      "source": "The Block",
+      "when": "Apr 2, 2026",
+      "why": "A Japanese company climbing to third place shows the corporate Bitcoin treasury idea has spread well beyond the US.",
+      "url": "https://www.theblock.co/post/396190/metaplanet-adds-5075-bitcoin-bringing-total-holdings-to-40177-btc-to-become-third-largest-among-public-companies"
+    },
+    {
+      "group": "companies",
+      "headline": "Twenty One Capital buys 154 BTC",
+      "source": "Bitcoin Magazine",
+      "when": "2026",
+      "why": "Twenty One Capital was set up specifically to hold Bitcoin. Small, regular purchases show these companies keep adding over time instead of buying once.",
+      "url": "https://bitcoinmagazine.com/?p=57438"
+    },
+    {
+      "group": "companies",
+      "headline": "Block reports 28,355 BTC in its Q1 2026 proof of reserves",
+      "source": "Bitcoin Magazine",
+      "when": "2026",
+      "why": "Publishing proof of what it holds sets a good standard for transparency. Block, the company behind Square and Cash App, is betting on Bitcoin being used as well as saved.",
+      "url": "https://bitcoinmagazine.com/?p=52094"
+    },
+    {
+      "group": "payments",
+      "headline": "Square enables ~1 million US merchants to accept Bitcoin",
+      "source": "Bitcoin Magazine",
+      "when": "2026",
+      "why": "Being able to pay with Bitcoin at a million ordinary US shops, cafés and salons moves it from something people only save to something they can spend.",
+      "url": "https://bitcoinmagazine.com/news/square-crosses-1-million-bitcoin-merchants"
+    },
+    {
+      "group": "payments",
+      "headline": "Lightning Network passes $1B in monthly volume",
+      "source": "Cointelegraph",
+      "when": "Feb 19, 2026",
+      "why": "Lightning makes small Bitcoin payments fast and cheap. A billion dollars a month shows real use for payments, not just holding.",
+      "url": "https://cointelegraph.com/news/bitcoin-lightning-network-1b-monthly-volume?rand=50490"
+    },
+    {
+      "group": "payments",
+      "headline": "Bitcoin-accepting merchant locations up ~60% year over year (BTC Map)",
+      "source": "Spark",
+      "when": "2026",
+      "why": "More places that take Bitcoin means more everyday use around the world. Merchant numbers growing during a weak market shows adoption doesn't simply follow the price.",
+      "url": "https://www.spark.money/tools/bitcoin-merchant-adoption-map"
+    },
+    {
+      "group": "people",
+      "headline": "Crypto.com: Bitcoin owners reach 373 million (H1 2026)",
+      "source": "Crypto.com Research",
+      "when": "2026",
+      "why": "That's roughly 1 in 20 people on Earth. The larger the base of everyday holders, the harder Bitcoin becomes for governments to ban or ignore.",
+      "url": "https://crypto.com/en/research/crypto-market-sizing-report-h1-2026"
+    },
+    {
+      "group": "people",
+      "headline": "Crypto.com: global crypto owners hit 741 million in 2025",
+      "source": "Crypto.com",
+      "when": "Feb 16, 2026",
+      "why": "Ownership kept growing in a year when prices swung hard. The number of owners is a more direct measure of adoption than the price.",
+      "url": "https://crypto.com/uk/company-news/global-cryptocurrency-ownership-reaches-741-million-in-2025"
+    },
+    {
+      "group": "people",
+      "headline": "Chainalysis 2026 Global Crypto Adoption Index: crypto economy held firm in the bear market",
+      "source": "Chainalysis",
+      "when": "Sep 2026",
+      "why": "Activity holding up during a bear market suggests people use crypto for real needs, like saving and sending money, not just to speculate.",
+      "url": "https://chainalysis.com/blog/2026-global-crypto-adoption-index"
+    },
+    {
+      "group": "people",
+      "headline": "Brazil tops Chainalysis' 2026 adoption index, ahead of the US",
+      "source": "Crypto Briefing",
+      "when": "Sep 2026",
+      "why": "Adoption leading in an emerging economy suggests Bitcoin solves real problems there, like inflation and costly banking, and isn't just a rich-country investment.",
+      "url": "https://cryptobriefing.com/brazil-first-chainalysis-crypto-adoption-index/"
+    },
+    {
+      "group": "people",
+      "headline": "Henley & Partners: global crypto holders reach 742 million",
+      "source": "KuCoin News",
+      "when": "2026",
+      "why": "A second, independent count landing almost exactly where Crypto.com's did (742M vs 741M) makes the estimate more believable.",
+      "url": "https://www.kucoin.com/news/flash/global-crypto-holders-reach-742m-millionaire-count-drops-in-2026-report"
+    },
+    {
+      "group": "people",
+      "headline": "Who owns Bitcoin in 2026, in numbers",
+      "source": "BIT Knowledge Hub",
+      "when": "Oct 22, 2026",
+      "why": "Knowing who holds Bitcoin, from everyday people to companies, funds and governments, shows how far it has spread beyond its early adopters.",
+      "url": "https://www.bit.com/knowledge-hub/bitcoin-adoption"
+    }
+  ]
+}
