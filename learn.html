@@ -45,6 +45,9 @@ section{padding-top:80px;display:flex;flex-direction:column;gap:20px;scroll-marg
 @media(max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){body{font-size:15.5px}.eyebrow,.lbl{font-size:12px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* banners (assets/learn/) */
+.banner{display:block;width:100%;height:auto;aspect-ratio:1376/768;border-radius:20px;border:1px solid var(--border);background:var(--surface)}
+.hero>.hero-art{grid-column:1/-1;margin-top:8px}
 </style>
 </head>
 <body>
@@ -134,6 +137,7 @@ nav.top .brand i{font:600 12px var(--mono)}
     </svg>
     <span class="hint">tap me</span>
   </button>
+  <img class="banner hero-art" src="/assets/learn/hero-1376.webp" srcset="/assets/learn/hero-760.webp 760w, /assets/learn/hero-1376.webp 1376w" sizes="(max-width:1040px) 100vw, 1000px" width="1376" height="768" fetchpriority="high" alt="A glowing Bitcoin monument rising from a circuit-board city">
 </header>
 
 <style>
@@ -157,6 +161,7 @@ nav.top .brand i{font:600 12px var(--mono)}
 <section id="money">
   <span class="eyebrow"><span class="dot"></span>Chapter 1</span>
   <h2>What is money, really?</h2>
+  <img class="banner" src="/assets/learn/ch1-1376.webp" srcset="/assets/learn/ch1-760.webp 760w, /assets/learn/ch1-1376.webp 1376w" sizes="(max-width:1040px) 100vw, 1000px" width="1376" height="768" loading="lazy" decoding="async" alt="A tangled mess of arrows between a skateboard and a sneaker, next to one clean line running to a glowing Bitcoin coin">
   <div class="g2" style="align-items:center">
     <div style="display:flex;flex-direction:column;gap:14px">
       <p>Imagine there's no money. You have a skateboard and want sneakers. You'd have to find someone who has sneakers <b>and</b> wants your skateboard. That's called <b>barter</b>, and it's a pain.</p>
@@ -193,6 +198,7 @@ nav.top .brand i{font:600 12px var(--mono)}
 <section id="problem">
   <span class="eyebrow"><span class="dot"></span>Chapter 2</span>
   <h2>The problem: your money slowly <em>melts</em></h2>
+  <img class="banner" src="/assets/learn/ch2-1376.webp" srcset="/assets/learn/ch2-760.webp 760w, /assets/learn/ch2-1376.webp 1376w" sizes="(max-width:1040px) 100vw, 1000px" width="1376" height="768" loading="lazy" decoding="async" alt="A $100 bill crumbling into embers next to a slice of pizza">
   <div class="g2">
     <div style="display:flex;flex-direction:column;gap:14px">
       <p>Today's money is great for trading and pricing. But it's not so great at the job that matters most for your future — <b>saving</b>.</p>
@@ -235,6 +241,7 @@ nav.top .brand i{font:600 12px var(--mono)}
 <section id="printing">
   <span class="eyebrow"><span class="dot"></span>Chapter 3</span>
   <h2>Why prices rise: governments can make more money</h2>
+  <img class="banner" src="/assets/learn/ch3-1376.webp" srcset="/assets/learn/ch3-760.webp 760w, /assets/learn/ch3-1376.webp 1376w" sizes="(max-width:1040px) 100vw, 1000px" width="1376" height="768" loading="lazy" decoding="async" alt="A printing press spewing piles of green bills, next to one small glowing orange block">
   <div class="g2">
     <div style="display:flex;flex-direction:column;gap:14px">
       <p>In the US, the <b>Federal Reserve</b> (the "Fed") controls how much money exists. It doesn't really run printing presses — mostly it creates new money digitally by buying government bonds and other assets from banks. People still call it "printing money."</p>
@@ -298,6 +305,7 @@ nav.top .brand i{font:600 12px var(--mono)}
 <section id="bitcoin">
   <span class="eyebrow"><span class="dot"></span>Chapter 4</span>
   <h2>Bitcoin: money <em>nobody</em> can print more of</h2>
+  <img class="banner" src="/assets/learn/ch4-1376.webp" srcset="/assets/learn/ch4-760.webp 760w, /assets/learn/ch4-1376.webp 1376w" sizes="(max-width:1040px) 100vw, 1000px" width="1376" height="768" loading="lazy" decoding="async" alt="A vault holding a fixed stack of glowing orange blocks">
   <p>Bitcoin was created in 2009 by an anonymous person (or group) called Satoshi Nakamoto, right after the 2008 financial crisis. The big idea: <b>what if money had rules no government, bank or company could change?</b></p>
   <div class="card">
     <span class="lbl">Drag across the chart · bitcoin supply over time</span>
@@ -331,6 +339,7 @@ nav.top .brand i{font:600 12px var(--mono)}
 <section id="price">
   <span class="eyebrow"><span class="dot"></span>Chapter 5</span>
   <h2>Why the price goes up — and crashes down</h2>
+  <img class="banner" src="/assets/learn/ch5-1376.webp" srcset="/assets/learn/ch5-760.webp 760w, /assets/learn/ch5-1376.webp 1376w" sizes="(max-width:1040px) 100vw, 1000px" width="1376" height="768" loading="lazy" decoding="async" alt="A sealed tube holding a fixed row of orange coins above rising and falling waves">
   <div class="g2">
     <p>Think concert tickets. There are only so many seats. When a huge artist announces a tour, everyone wants tickets and resale prices explode. When the hype fades, prices drop.</p>
     <p>Bitcoin works the same way: <b>supply is fixed, so price depends almost entirely on demand.</b> It has dropped more than 70% several times (like 2018 and 2022) before recovering, and can move 10% in a day. That's why this site's <a href="/">weekly signal</a> is about buying when it's cheap and being patient when it's expensive.</p>
@@ -361,6 +370,7 @@ nav.top .brand i{font:600 12px var(--mono)}
 <section id="future">
   <span class="eyebrow"><span class="dot"></span>Chapter 6</span>
   <h2>Why Bitcoin could be a big deal in <em>your</em> lifetime</h2>
+  <img class="banner" src="/assets/learn/ch6-1376.webp" srcset="/assets/learn/ch6-760.webp 760w, /assets/learn/ch6-1376.webp 1376w" sizes="(max-width:1040px) 100vw, 1000px" width="1376" height="768" loading="lazy" decoding="async" alt="Glowing orange paths circling a globe, connecting people around the world">
   <p>You're growing up in the first generation where scarce, digital, global money exists. Here's why many people think that matters:</p>
   <div class="g3 fut">
     <div class="card"><svg viewBox="0 0 40 40"><rect x="6" y="16" width="28" height="18" rx="4" fill="none" stroke="#ee6833" stroke-width="3"/><path d="M12 16v-4a8 8 0 0 1 16 0v4" fill="none" stroke="#b4b4b4" stroke-width="3"/></svg><b>Saving that works</b>Money that can't be inflated away could reward saving again, instead of forcing everyone to gamble just to keep up.</div>
