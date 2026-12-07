@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Learn Bitcoin · BTC Buy Strategy</title>
+<meta name="description" content="Bitcoin explained for teens, from what money is to why Bitcoin's price moves, with interactive lessons and quizzes.">
+<link rel="canonical" href="https://www.bitcoinbuystrategy.com/learn">
+<meta property="og:type" content="website"><meta property="og:site_name" content="BTC Buy Strategy">
+<meta property="og:title" content="Learn Bitcoin · BTC Buy Strategy">
+<meta property="og:description" content="Bitcoin explained for teens, from what money is to why Bitcoin's price moves, with interactive lessons and quizzes.">
+<meta property="og:url" content="https://www.bitcoinbuystrategy.com/learn">
+<meta property="og:image" content="https://www.bitcoinbuystrategy.com/icons/icon-512.png"><meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="BTC Buy"><meta name="theme-color" content="#050505">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Matches bitcoinbuystrategy.com: same tokens, Geist + Geist Mono, near-black ground, #ee6833 accent,
+   1040px wrap, nav.top brand, mono eyebrows, 16px-radius surface cards, dot-grid hero, legal footer.
+   Every chapter has an illustration and something to touch: money picker, melting pizza, money printer,
+   supply scrubber, demand simulator, quiz. */
+:root{color-scheme:dark;--accent:#ee6833;--accent-dim:rgba(238,104,51,.14);--bg:#050505;--border:#232328;--ink:#fff;--ink2:#b4b4b4;--ink3:#85858c;--ok:#34d399;--green:#22c55e;--bad:#f87171;--raised:#161616;--surface:#0e0e0e;--r:16px;
+--sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:600;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.2;letter-spacing:-.02em}h3{font-size:17px;line-height:1.3;letter-spacing:-.02em}
+p{margin:0;color:var(--ink2);font-size:16px;max-width:66ch}p b{color:var(--ink);font-weight:600}
+em{font-style:normal;color:var(--accent)}a{color:var(--accent)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px 72px}
+section{padding-top:80px;display:flex;flex-direction:column;gap:20px;scroll-margin-top:20px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:22px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border-radius:999px;border:1px solid var(--border);background:var(--surface);padding:5px 12px;font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);width:fit-content}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0}
+.lbl{font:11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.note{font-size:12.5px;color:var(--ink3)}
+.btn{font:500 13px var(--mono);color:var(--ink);background:var(--raised);border:1px solid var(--border);border-radius:999px;padding:10px 14px;min-height:44px;cursor:pointer;transition:transform .15s,border-color .15s}
+.btn:hover{border-color:var(--accent)}.btn:active{transform:translateY(1px)}.btn:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sl{width:100%;height:44px;accent-color:var(--accent);cursor:pointer}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){body{font-size:15.5px}.eyebrow,.lbl{font-size:12px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+nav.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:20px;border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;white-space:nowrap;color:var(--ink);text-decoration:none}
+.brand i{width:22px;height:22px;border-radius:6px;background:var(--accent);display:grid;place-items:center;font:700 13px var(--sans);color:#fff;font-style:normal}
+/* site nav: the same rules as /assets/site.css (copied, not linked, so the page's own styles stay untouched) */
+nav.top .brand{flex-shrink:0}
+nav.top .brand i{font:600 12px var(--mono)}
+.ticker{display:inline-flex;align-items:baseline;gap:8px;padding:5px 11px;border:1px solid var(--border);border-radius:999px;background:var(--surface);font:12px var(--mono);white-space:nowrap;color:inherit}
+.ticker .dot{align-self:center}
+.ticker b{font:500 13px var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.ticker small{font-size:11.5px;color:var(--ink3)}
+.ticker small.up{color:var(--ok)} .ticker small.down{color:var(--bad)}
+@media (max-width:420px){nav.top{gap:10px}.brand{font-size:14px}.ticker{padding:4px 9px}.ticker small{display:none}}
+@media (prefers-reduced-motion:no-preference){.pulse{animation:pulse 2s ease-in-out infinite}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(238,104,51,.5)}50%{box-shadow:0 0 0 4px rgba(238,104,51,0)}}
+.sitenav{display:flex;gap:6px;padding-block:12px;border-bottom:1px solid var(--border);position:relative;z-index:40;flex-wrap:wrap}
+.sitenav a{flex-shrink:0;padding:7px 13px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--ink2);font:600 13px var(--sans);text-decoration:none}
+.sitenav a:hover{color:var(--ink);border-color:var(--ink3)}
+.sitenav a[aria-current="page"]{color:#fff;background:var(--accent);border-color:var(--accent)}
+.sitenav .dd{position:relative}
+.sitenav .ddb{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--ink2);font:600 13px var(--sans);cursor:pointer}
+.sitenav .ddb:hover{color:var(--ink);border-color:var(--ink3)}
+.sitenav .ddb svg{transition:transform .15s}
+.sitenav .ddb[aria-expanded="true"] svg{transform:rotate(180deg)}
+.sitenav .ddm{position:absolute;left:0;top:calc(100% + 6px);min-width:190px;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:14px;border:1px solid var(--border);background:var(--raised);box-shadow:0 18px 40px -12px rgba(0,0,0,.85)}
+.sitenav .ddm[hidden]{display:none}
+.sitenav .ddm a{border:0;background:none;border-radius:9px;padding:9px 12px;font-size:14px;color:var(--ink)}
+.sitenav .ddm a:hover,.sitenav .ddm a:focus-visible{background:var(--surface);color:var(--ink)}
+@media (max-width:420px){.sitenav .ddb,.sitenav>a{padding:6px 10px;font-size:12.5px}}
+.prog{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;z-index:9;box-shadow:0 0 12px var(--accent)}
+</style>
+<div class="prog" id="prog" aria-hidden="true"></div>
+<nav class="top">
+  <a class="brand" href="/"><i>₿</i>BTC Buy Strategy</a>
+  <span class="ticker" title="Current Bitcoin price"><span class="dot pulse"></span><b id="tk-price">BTC —</b><small id="tk-chg"></small></span>
+</nav>
+<nav class="sitenav" aria-label="Pages"><div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-controls="ddm">Strategies<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ddm" id="ddm" hidden><a href="/">Weekly signal</a><a href="/power-law.html">Power law</a><a href="/cycles.html">4-year cycle</a></div></div><a href="/news.html">Top news</a><a href="/trending.html">Trending</a><a href="/learn.html" aria-current="page">Learn</a></nav>
+
+<style>
+.hero{position:relative;padding-top:60px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+.grid-bg{position:absolute;top:0;left:-20px;right:-20px;height:480px;pointer-events:none;background-image:radial-gradient(rgba(244,243,239,.16) 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:radial-gradient(70% 60% at 50% 30%,#000 40%,transparent 85%);mask-image:radial-gradient(70% 60% at 50% 30%,#000 40%,transparent 85%)}
+.hero>:not(.grid-bg){position:relative}
+.hero .txt{display:flex;flex-direction:column;gap:18px}
+.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.04;letter-spacing:-.02em;max-width:15ch}
+.toc{display:flex;flex-wrap:wrap;gap:8px}
+.toc a{font:500 12px var(--mono);color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:9px 13px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.toc a b{color:var(--accent);font-weight:500}
+.toc a:hover,.toc a:focus-visible{color:var(--ink);border-color:var(--accent);background:var(--accent-dim)}
+.coinwrap{position:relative;max-width:380px;width:100%;margin:auto;cursor:pointer;border:0;background:none;padding:0}
+.coin{width:100%;display:block;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.coinwrap:hover .coin{transform:rotate(-8deg) scale(1.03)}
+.coinwrap.flip .coin{transform:rotateY(360deg)}
+.spin{transform-origin:200px 200px;animation:sp 40s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.hint{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);font:11px var(--mono);color:var(--ink3);white-space:nowrap}
+.sat{position:fixed;pointer-events:none;font:700 16px var(--sans);color:var(--accent);animation:fall 1.4s ease-in forwards;z-index:8}
+@keyframes fall{to{transform:translateY(240px) rotate(240deg);opacity:0}}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);padding-top:40px}.coinwrap{max-width:240px;order:-1}}
+</style>
+<header class="hero">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="txt">
+    <span class="eyebrow"><span class="dot"></span>Learn · Bitcoin for teens</span>
+    <h1>Bitcoin, explained from the <em>very beginning</em></h1>
+    <p>Before you can understand Bitcoin, you need to understand money. So we start there and work up — no jargon, no hype. Every chapter has something to try.</p>
+    <nav class="toc" aria-label="Chapters">
+      <a href="#money"><b>1</b>What is money?</a><a href="#problem"><b>2</b>The problem</a><a href="#printing"><b>3</b>Money printer</a><a href="#bitcoin"><b>4</b>Better money</a><a href="#price"><b>5</b>Why price moves</a><a href="#future"><b>6</b>The future</a><a href="#quiz"><b>?</b>Quiz</a>
+    </nav>
+  </div>
+  <button class="coinwrap" id="coin" type="button" aria-label="Tap the coin to make it rain sats">
+    <svg class="coin" viewBox="0 0 400 400" aria-hidden="true">
+      <defs>
+        <radialGradient id="g" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#ffb08a"/><stop offset=".5" stop-color="#ee6833"/><stop offset="1" stop-color="#8f3512"/></radialGradient>
+        <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset=".55" stop-color="#ee6833" stop-opacity=".28"/><stop offset="1" stop-color="#ee6833" stop-opacity="0"/></radialGradient>
+        <path id="ring" d="M200,200 m-150,0 a150,150 0 1,1 300,0 a150,150 0 1,1 -300,0"/>
+      </defs>
+      <circle cx="200" cy="200" r="200" fill="url(#glow)"/>
+      <circle cx="200" cy="200" r="172" fill="#0e0e0e" stroke="#232328" stroke-width="2"/>
+      <circle cx="200" cy="200" r="122" fill="url(#g)"/>
+      <g class="spin"><text font-family="Geist Mono, monospace" font-weight="500" font-size="15" fill="#b4b4b4" letter-spacing="3"><textPath href="#ring">21,000,000 · NEVER MORE · 21,000,000 · NEVER MORE · 21,000,000 ·</textPath></text></g>
+      <text x="200" y="245" text-anchor="middle" font-family="Geist, sans-serif" font-weight="700" font-size="130" fill="#fff">₿</text>
+      <path d="M110 150 A100 100 0 0 1 170 92" stroke="#fff" stroke-opacity=".5" stroke-width="7" fill="none" stroke-linecap="round"/>
+    </svg>
+    <span class="hint">tap me</span>
+  </button>
+</header>
+
+<style>
+.barter{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;text-align:center}
+.barter svg{width:100%;max-width:170px;height:auto;margin:auto;display:block}
+.barter .mid{font:12px var(--mono);color:var(--ink3);display:flex;flex-direction:column;align-items:center;gap:6px}
+.arrows{animation:sway 2.4s ease-in-out infinite}@keyframes sway{50%{transform:translateX(6px)}}
+.picker{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.pick{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 6px;cursor:pointer;color:var(--ink2);font:500 12px var(--mono);display:flex;flex-direction:column;align-items:center;gap:8px;min-height:44px;transition:border-color .2s,background .2s,transform .2s}
+.pick svg{width:56px;height:56px}
+.pick:hover{transform:translateY(-2px)}
+.pick[aria-pressed=true]{border-color:var(--accent);background:var(--accent-dim);color:var(--ink)}
+.detail{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:center}
+.detail .art svg{width:120px;height:120px}
+.meter{height:10px;border-radius:99px;background:var(--raised);overflow:hidden;margin:6px 0 2px}
+.meter i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .5s}
+.jobs .card b{display:block;font-size:17px;margin:6px 0 4px;color:var(--ink)}
+.jobs .card{color:var(--ink2)}.jobs svg{width:44px;height:44px}
+@media(max-width:600px){.picker{grid-template-columns:repeat(3,minmax(0,1fr))}.detail{grid-template-columns:minmax(0,1fr)}.detail .art{display:none}}
+</style>
+<section id="money">
+  <span class="eyebrow"><span class="dot"></span>Chapter 1</span>
+  <h2>What is money, really?</h2>
+  <div class="g2" style="align-items:center">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <p>Imagine there's no money. You have a skateboard and want sneakers. You'd have to find someone who has sneakers <b>and</b> wants your skateboard. That's called <b>barter</b>, and it's a pain.</p>
+      <p>Money fixes this. It's something everyone agrees to accept, so you can sell the skateboard to anyone and buy sneakers from anyone else. Money is a shared agreement — a way to store and trade the value of your time and effort.</p>
+    </div>
+    <div class="card barter" aria-label="Illustration: trading a skateboard for sneakers">
+      <svg viewBox="0 0 160 110"><ellipse cx="80" cy="100" rx="62" ry="6" fill="#000" opacity=".5"/><rect x="18" y="62" width="124" height="14" rx="7" fill="#ee6833"/><rect x="18" y="62" width="124" height="5" rx="2.5" fill="#ffb08a" opacity=".6"/><circle cx="42" cy="86" r="10" fill="#232328" stroke="#b4b4b4" stroke-width="3"/><circle cx="118" cy="86" r="10" fill="#232328" stroke="#b4b4b4" stroke-width="3"/><path d="M60 69h40" stroke="#050505" stroke-width="3" stroke-dasharray="4 4"/></svg>
+      <div class="mid"><svg class="arrows" width="44" height="30" viewBox="0 0 44 30"><path d="M4 9h32l-6-6M40 21H8l6 6" stroke="#ee6833" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>trade?</div>
+      <svg viewBox="0 0 160 110"><ellipse cx="82" cy="100" rx="64" ry="6" fill="#000" opacity=".5"/><path d="M20 88c0-18 10-30 22-40l18 4c10 10 28 14 50 18 18 3 30 8 30 18v4H20z" fill="#f4f3ef"/><path d="M20 88h120v6H20z" fill="#ee6833"/><path d="M48 54l8 12M58 56l8 12M68 60l8 10" stroke="#232328" stroke-width="3" stroke-linecap="round"/><path d="M42 48l18 4" stroke="#b4b4b4" stroke-width="4" stroke-linecap="round"/></svg>
+    </div>
+  </div>
+  <h3>Good money does three jobs</h3>
+  <div class="g3 jobs">
+    <div class="card"><svg viewBox="0 0 44 44"><circle cx="15" cy="22" r="11" fill="none" stroke="#ee6833" stroke-width="3"/><circle cx="29" cy="22" r="11" fill="none" stroke="#b4b4b4" stroke-width="3"/></svg><b>Trade it</b>Swap it for stuff easily. <span class="lbl">Medium of exchange</span></div>
+    <div class="card"><svg viewBox="0 0 44 44"><rect x="6" y="14" width="32" height="24" rx="5" fill="none" stroke="#ee6833" stroke-width="3"/><path d="M14 14v-4a8 8 0 0 1 16 0v4" fill="none" stroke="#b4b4b4" stroke-width="3"/><circle cx="22" cy="26" r="3" fill="#ee6833"/></svg><b>Save it</b>It keeps its value, so work today pays for things years from now. <span class="lbl">Store of value</span></div>
+    <div class="card"><svg viewBox="0 0 44 44"><path d="M6 32h32M10 32V20M18 32V12M26 32V18M34 32V8" stroke="#ee6833" stroke-width="3" stroke-linecap="round"/></svg><b>Measure with it</b>Everyone prices things in it, like "$20". <span class="lbl">Unit of account</span></div>
+  </div>
+  <h3>Tap through the history of money</h3>
+  <div class="picker" id="picker" role="group" aria-label="Kinds of money"></div>
+  <div class="card detail" id="detail" aria-live="polite"></div>
+  <p>See the pattern? The best money is <b>hard to make more of</b>. If anyone can easily create more, it stops being a good place to save.</p>
+</section>
+
+<style>
+.pizzawrap{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:center}
+.pizza{width:200px;height:200px}
+.yrs{font:600 clamp(36px,6vw,52px)/1 var(--sans);letter-spacing:-.03em}
+.yrs small{font:13px var(--mono);color:var(--ink3);letter-spacing:0;margin-left:6px}
+.price-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tag{font:12px var(--mono);border:1px solid var(--border);border-radius:999px;padding:6px 11px;color:var(--ink2);background:var(--raised)}
+.tag b{color:var(--ink);font-weight:500}
+@media(max-width:600px){.pizzawrap{grid-template-columns:minmax(0,1fr)}.pizza{margin:auto}}
+</style>
+<section id="problem">
+  <span class="eyebrow"><span class="dot"></span>Chapter 2</span>
+  <h2>The problem: your money slowly <em>melts</em></h2>
+  <div class="g2">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <p>Today's money is great for trading and pricing. But it's not so great at the job that matters most for your future — <b>saving</b>.</p>
+      <p>Ask a grandparent what a movie ticket or a slice of pizza cost when they were your age. Prices go up over time. That's <b>inflation</b>. Pizza didn't get better — each dollar just buys <b>less</b>.</p>
+      <p>Stuff $100 in a drawer for ten years and it's still "$100," but it buys a lot less. That's why adults are told they <em>have</em> to invest just to keep up.</p>
+    </div>
+    <div class="card">
+      <span class="lbl">Drag the years · how much pizza $100 buys</span>
+      <div class="pizzawrap" style="margin-top:12px">
+        <svg class="pizza" id="pizza" viewBox="0 0 200 200" role="img" aria-label="Pizza showing how much $100 buys"></svg>
+        <div>
+          <div class="yrs" id="pzYrs">0<small>years</small></div>
+          <p style="margin-top:8px" id="pzTxt"></p>
+        </div>
+      </div>
+      <label for="pzS" class="note">Years your $100 sits in a drawer</label>
+      <input class="sl" id="pzS" type="range" min="0" max="40" value="10" step="1">
+      <div class="price-tags" id="tags"></div>
+      <p class="note" style="margin-top:10px">Example at 3% inflation a year. The Fed targets 2%; some years run much higher.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.printer-art{width:100%;max-width:340px;display:block;margin:4px auto 0}
+.bill{animation:shoot .9s ease-out forwards}
+@keyframes shoot{from{transform:translate(0,0) rotate(0)}to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+.roller{transform-origin:center;transform-box:fill-box;animation:roll .6s linear infinite paused}
+.on .roller{animation-play-state:running}@keyframes roll{to{transform:rotate(360deg)}}
+.big{font:600 clamp(40px,7vw,58px)/1 var(--sans);letter-spacing:-.03em;color:var(--accent)}
+.pile{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0;min-height:30px}
+.pile i{width:22px;height:12px;border-radius:2px;background:var(--green);opacity:.7;display:block}
+.pile i.new{background:var(--accent);opacity:1}
+.rows{display:grid;gap:9px;margin-top:14px}
+.pr{display:grid;grid-template-columns:4em minmax(0,1fr) 4.5em;gap:12px;align-items:center;font:13px var(--mono);color:var(--ink2)}
+.pr .bar{height:24px;border-radius:7px;background:#3a3a42;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.pr.hot .bar{background:var(--accent)}
+.pr span:last-child{text-align:right;color:var(--ink);white-space:nowrap}
+</style>
+<section id="printing">
+  <span class="eyebrow"><span class="dot"></span>Chapter 3</span>
+  <h2>Why prices rise: governments can make more money</h2>
+  <div class="g2">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <p>In the US, the <b>Federal Reserve</b> (the "Fed") controls how much money exists. It doesn't really run printing presses — mostly it creates new money digitally by buying government bonds and other assets from banks. People still call it "printing money."</p>
+      <p>Why do it? When the economy is in trouble, new money keeps loans flowing, businesses open and people employed. Politicians like it too, because it helps pay for spending without raising taxes right away.</p>
+      <p>The catch: <b>more dollars chasing the same stuff means each dollar is worth less.</b> In 2020, during COVID, the US money supply (M2) grew about 25% in one year — the biggest one-year jump since 1943. About a year later, inflation took off.</p>
+      <p>Savers pay for this quietly. People who own houses and stocks tend to do fine. People whose money sits in cash fall behind — and that's most young people.</p>
+    </div>
+    <div class="card" id="printCard" style="border-color:var(--accent)">
+      <span class="lbl">Try the money printer</span>
+      <svg class="printer-art" id="printer" viewBox="0 0 340 170" aria-hidden="true">
+        <ellipse cx="170" cy="160" rx="120" ry="7" fill="#000" opacity=".6"/>
+        <rect x="70" y="50" width="200" height="100" rx="14" fill="#161616" stroke="#232328" stroke-width="2"/>
+        <rect x="70" y="50" width="200" height="16" rx="8" fill="#232328"/>
+        <rect x="96" y="80" width="148" height="12" rx="6" fill="#050505"/>
+        <circle class="roller" cx="110" cy="118" r="12" fill="none" stroke="#ee6833" stroke-width="4" stroke-dasharray="10 6"/>
+        <circle class="roller" cx="140" cy="118" r="12" fill="none" stroke="#ee6833" stroke-width="4" stroke-dasharray="10 6"/>
+        <rect x="180" y="108" width="70" height="22" rx="5" fill="#050505"/>
+        <text x="215" y="124" text-anchor="middle" font-family="Geist Mono, monospace" font-size="12" fill="#ee6833" id="ctr">$0</text>
+        <text x="170" y="62" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="#85858c" letter-spacing="2">MONEY PRINTER</text>
+        <g id="bills"></g>
+      </svg>
+      <label for="print" style="display:block;color:var(--ink)">How much new money gets printed?</label>
+      <input id="print" class="sl" type="range" min="0" max="100" step="5" value="25">
+      <div class="pile" id="pile" aria-hidden="true"></div>
+      <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:end">
+        <div><div class="big" id="buy">$80</div><div style="color:var(--ink2);font-size:14px">what your $100 can now buy</div></div>
+        <div style="font:13px var(--mono);color:var(--ink3)" id="printTxt"></div>
+      </div>
+      <p class="note" style="margin-top:12px">Green = dollars that existed. Orange = new ones. Simplified: same stuff, more dollars.</p>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <span class="lbl">US dollars in existence · M2, trillions</span>
+      <div class="rows" id="m2"></div>
+      <p class="note" style="margin-top:10px">Approximate figures, Federal Reserve data.</p>
+    </div>
+    <div class="card" style="background:transparent">
+      <h3>The fair other side</h3>
+      <p style="margin-top:8px">Most economists say a little inflation (about 2% a year) is healthy, because it encourages spending and investing instead of hoarding, and that the Fed's 2020 actions helped prevent a deeper crisis. The real debate is about <b>how much</b> is too much — and who ends up paying for it.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.fig{position:relative;min-height:300px;margin-top:10px;touch-action:pan-y;cursor:crosshair}.fig>svg{position:absolute;inset:0;width:100%;height:100%;color:var(--ink3)}
+.readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-top:12px}
+.readout div{background:var(--raised);padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.readout b{font:600 18px var(--sans);white-space:nowrap}
+.flip{perspective:900px;background:none;border:0;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit;min-height:150px}
+.flip .in{position:relative;height:100%;min-height:150px;transition:transform .6s;transform-style:preserve-3d}
+.flip[aria-pressed=true] .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--border);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:8px}
+.flip .f{background:var(--surface)}.flip .f svg{width:40px;height:40px}
+.flip .f b{font-size:16px}.flip .f span{font:11px var(--mono);color:var(--ink3);margin-top:auto}
+.flip .b{background:var(--accent-dim);border-color:var(--accent);transform:rotateY(180deg);color:var(--ink);font-size:14.5px}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.feat{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="bitcoin">
+  <span class="eyebrow"><span class="dot"></span>Chapter 4</span>
+  <h2>Bitcoin: money <em>nobody</em> can print more of</h2>
+  <p>Bitcoin was created in 2009 by an anonymous person (or group) called Satoshi Nakamoto, right after the 2008 financial crisis. The big idea: <b>what if money had rules no government, bank or company could change?</b></p>
+  <div class="card">
+    <span class="lbl">Drag across the chart · bitcoin supply over time</span>
+    <div class="fig" id="figS"><svg id="supply" role="img" aria-label="Bitcoin supply rising quickly then flattening toward 21 million around 2140"></svg></div>
+    <div class="readout">
+      <div><span class="lbl">Year</span><b id="rY">—</b></div>
+      <div><span class="lbl">Bitcoin in existence</span><b id="rS">—</b></div>
+      <div><span class="lbl">New BTC per block</span><b id="rR">—</b></div>
+    </div>
+    <p class="note" style="margin-top:10px">New bitcoin gets cut in half about every four years ("the halving"). The last one was April 2024. The final fraction is expected around 2140. Compare that with the dollar chart above, which keeps climbing.</p>
+  </div>
+  <h3>Tap each card to flip it</h3>
+  <div class="feat" id="feat"></div>
+  <p>Think of it like digital gold, but easier to send and impossible to counterfeit. That's why many people call it "better money": it's built to be good at <b>saving</b>.</p>
+</section>
+
+<style>
+.sim{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.simfig{position:relative;min-height:260px}.simfig>svg{position:absolute;inset:0;width:100%;height:100%}
+.evs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-content:start}
+.ev{font:500 12.5px var(--sans);text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:var(--raised);color:var(--ink);cursor:pointer;min-height:56px;display:flex;flex-direction:column;gap:2px}
+.ev small{font:11px var(--mono);color:var(--ink3)}
+.ev.up:hover{border-color:var(--ok)}.ev.dn:hover{border-color:var(--bad)}
+.ev.up b{color:var(--ok)}.ev.dn b{color:var(--bad)}
+.gauge{display:flex;align-items:center;gap:10px;margin-top:10px;font:12px var(--mono);color:var(--ink3)}
+.gauge .meter{flex:1;height:10px;border-radius:99px;background:linear-gradient(90deg,var(--bad),#3a3a42,var(--ok));position:relative}
+.gauge .meter i{position:absolute;top:-4px;width:4px;height:18px;border-radius:2px;background:#fff;transition:left .4s}
+.simlog{font:12px var(--mono);color:var(--ink2);min-height:1.6em;margin-top:8px}
+@media(max-width:760px){.sim{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="price">
+  <span class="eyebrow"><span class="dot"></span>Chapter 5</span>
+  <h2>Why the price goes up — and crashes down</h2>
+  <div class="g2">
+    <p>Think concert tickets. There are only so many seats. When a huge artist announces a tour, everyone wants tickets and resale prices explode. When the hype fades, prices drop.</p>
+    <p>Bitcoin works the same way: <b>supply is fixed, so price depends almost entirely on demand.</b> It has dropped more than 70% several times (like 2018 and 2022) before recovering, and can move 10% in a day. That's why this site's <a href="/">weekly signal</a> is about buying when it's cheap and being patient when it's expensive.</p>
+  </div>
+  <div class="card">
+    <span class="lbl">Price simulator · supply stays fixed, you change the demand</span>
+    <div class="sim" style="margin-top:12px">
+      <div>
+        <div class="simfig"><svg id="sim" role="img" aria-label="Simulated price chart reacting to the news events you choose"></svg></div>
+        <div class="gauge"><span>Fear</span><div class="meter"><i id="gI" style="left:50%"></i></div><span>Greed</span></div>
+        <div class="simlog" id="simlog" aria-live="polite">Tap an event to see how the price reacts.</div>
+      </div>
+      <div class="evs" id="evs"></div>
+    </div>
+    <p class="note" style="margin-top:12px">A made-up simulation for learning, not a prediction. Real prices react to many things at once.</p>
+  </div>
+</section>
+
+<style>
+.fut .card{color:var(--ink2);font-size:14.5px;display:flex;flex-direction:column;gap:6px}.fut b{color:var(--ink);font-size:16px}.fut svg{width:40px;height:40px}
+.risk{border-color:var(--bad);background:rgba(248,113,113,.06)}
+.risks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+.rk{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--ink);font:600 14px var(--sans);text-align:left;cursor:pointer;min-height:64px}
+.rk[aria-expanded=true]{border-color:var(--bad)}
+.rkbody{margin-top:12px;color:var(--ink2);min-height:3em}
+@media(max-width:760px){.risks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="future">
+  <span class="eyebrow"><span class="dot"></span>Chapter 6</span>
+  <h2>Why Bitcoin could be a big deal in <em>your</em> lifetime</h2>
+  <p>You're growing up in the first generation where scarce, digital, global money exists. Here's why many people think that matters:</p>
+  <div class="g3 fut">
+    <div class="card"><svg viewBox="0 0 40 40"><rect x="6" y="16" width="28" height="18" rx="4" fill="none" stroke="#ee6833" stroke-width="3"/><path d="M12 16v-4a8 8 0 0 1 16 0v4" fill="none" stroke="#b4b4b4" stroke-width="3"/></svg><b>Saving that works</b>Money that can't be inflated away could reward saving again, instead of forcing everyone to gamble just to keep up.</div>
+    <div class="card"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="none" stroke="#ee6833" stroke-width="3"/><path d="M6 20h28M20 6c6 6 6 22 0 28M20 6c-6 6-6 22 0 28" fill="none" stroke="#b4b4b4" stroke-width="2"/></svg><b>Freedom & fairness</b>Billions of people lack a bank account or live where governments wreck their currency. Bitcoin only needs a phone.</div>
+    <div class="card"><svg viewBox="0 0 40 40"><path d="M22 4L8 22h11l-3 14 16-20H21z" fill="none" stroke="#ee6833" stroke-width="3" stroke-linejoin="round"/></svg><b>Built for the internet</b>Money that moves as fast as a text, to anyone, any time — for the online world you already live in.</div>
+    <div class="card"><svg viewBox="0 0 40 40"><path d="M6 34h28M10 34V22M18 34V16M26 34V10M34 34V6" stroke="#ee6833" stroke-width="3" stroke-linecap="round"/></svg><b>Growing acceptance</b>Big investment firms now offer bitcoin funds, some companies hold it, and El Salvador made it legal tender in 2021.</div>
+    <div class="card"><svg viewBox="0 0 40 40"><path d="M20 6v28M8 12h24M8 12l-4 10h8zM32 12l-4 10h8z" fill="none" stroke="#ee6833" stroke-width="3" stroke-linejoin="round"/></svg><b>Same rules for all</b>Everyone plays by the same code — no special deals for insiders who get new money first.</div>
+    <div class="card"><svg viewBox="0 0 40 40"><circle cx="14" cy="20" r="8" fill="none" stroke="#ee6833" stroke-width="3"/><path d="M22 20h14M30 20v6M35 20v4" stroke="#b4b4b4" stroke-width="3" stroke-linecap="round"/></svg><b>A skill worth having</b>Understanding money, keys and security is useful whatever happens to Bitcoin's price.</div>
+  </div>
+  <div class="card risk">
+    <h3>Be smart about it — tap each risk</h3>
+    <div class="risks" id="risks"></div>
+    <p class="rkbody" id="rkbody" aria-live="polite"></p>
+  </div>
+</section>
+
+<style>
+.qz{display:flex;flex-direction:column;gap:12px}
+.qbar{display:flex;gap:6px}.qbar i{flex:1;height:5px;border-radius:9px;background:var(--raised)}.qbar i.done{background:var(--accent)}
+.qq{font:600 20px/1.3 var(--sans);letter-spacing:-.02em}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;font:500 15px var(--sans);color:var(--ink);background:var(--raised);border:1px solid var(--border);border-radius:12px;padding:12px 14px;min-height:48px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.right{border-color:var(--ok);background:rgba(52,211,153,.12)}.opt.wrong{border-color:var(--bad);background:rgba(248,113,113,.12)}
+.qexp{color:var(--ink2);min-height:1.5em}
+.score{font:600 clamp(48px,9vw,72px)/1 var(--sans);color:var(--accent);letter-spacing:-.03em}
+</style>
+<section id="quiz">
+  <span class="eyebrow"><span class="dot"></span>Final check</span>
+  <h2>Can you explain it to a friend?</h2>
+  <div class="card qz" id="qz" aria-live="polite"></div>
+</section>
+
+<style>
+.lock{display:grid;grid-template-columns:72px minmax(0,1fr);gap:18px;align-items:center}
+.lock svg{width:72px;height:72px}
+.lvl{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.streak{font:12px var(--mono);color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:4px 10px}
+.qbar.sm i{height:4px}
+.learn{border-left:3px solid var(--accent);background:var(--raised);border-radius:0 12px 12px 0;padding:12px 14px;color:var(--ink2);font-size:15px}
+.learn b{color:var(--ink)}
+.miss{display:grid;gap:8px;margin-top:6px}
+.miss div{background:var(--raised);border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-size:14.5px;color:var(--ink2)}
+.miss b{color:var(--ink);display:block;margin-bottom:2px}
+.badge{width:96px;height:96px}
+#adv.locked .qz-adv{display:none}#adv:not(.locked) .lock{display:none}
+</style>
+<section id="adv" class="locked">
+  <span class="eyebrow"><span class="dot"></span>Level 2 · Advanced</span>
+  <h2>The <em>advanced</em> quiz: 20 harder questions</h2>
+  <p>This one goes deeper — mining, keys, halvings, history and money math. Don't worry about getting them wrong: every answer comes with a short lesson.</p>
+  <div class="card lock">
+    <svg viewBox="0 0 72 72" aria-hidden="true"><rect x="14" y="32" width="44" height="32" rx="8" fill="#161616" stroke="#ee6833" stroke-width="3"/><path d="M24 32v-8a12 12 0 0 1 24 0v8" fill="none" stroke="#85858c" stroke-width="4"/><circle cx="36" cy="46" r="4" fill="#ee6833"/><path d="M36 50v6" stroke="#ee6833" stroke-width="3" stroke-linecap="round"/></svg>
+    <div><h3>Locked</h3><p style="margin-top:4px">Finish the 5-question quiz above to unlock Level 2.</p></div>
+  </div>
+  <div class="card qz qz-adv" id="qz2" aria-live="polite"></div>
+</section>
+
+<style>
+.foot{margin-top:72px;padding-top:20px;border-top:1px solid var(--border);font-size:12px;color:var(--ink3);display:flex;flex-direction:column;gap:16px}
+.foot .legal{border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.foot .legal h3{font-size:13px}.foot .legal p{color:var(--ink2);font-size:12.5px;line-height:1.6;max-width:none}
+.foot .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+</style>
+<footer class="foot">
+  <div class="legal">
+    <h3>Disclaimer: not financial advice</h3>
+    <p>This page is for informational and educational purposes only. Nothing here is financial, investment, tax or legal advice, or a recommendation to buy or sell Bitcoin or any other asset. Bitcoin is highly volatile, and you can lose some or all of the money you put in. If you're under 18, involve a parent or guardian.</p>
+  </div>
+  <div class="row"><a class="brand" href="/" style="font-size:13px"><i>₿</i>BTC Buy Strategy</a><span>Buy when it's cheap. Be patient when it's expensive.</span></div>
+</footer>
+
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// progress bar
+const prog=$('prog');addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+
+// coin rain
+const coin=$('coin');
+coin.addEventListener('click',e=>{coin.classList.remove('flip');void coin.offsetWidth;coin.classList.add('flip');if(RM)return;
+ const r=coin.getBoundingClientRect();for(let i=0;i<18;i++){const s=document.createElement('span');s.className='sat';s.textContent=i%3?'₿':'sat';
+ s.style.left=(r.left+Math.random()*r.width)+'px';s.style.top=(r.top+r.height*.3+Math.random()*40)+'px';s.style.animationDelay=(Math.random()*.4)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),2000)}});
+
+// money picker
+const ico={
+shells:'<svg viewBox="0 0 64 64"><path d="M32 8C18 8 10 24 12 40c1 8 8 14 20 14s19-6 20-14C54 24 46 8 32 8z" fill="#f4f3ef"/><path d="M32 10v42M22 14l4 38M42 14l-4 38M14 28l14 24M50 28L36 52" stroke="#b4a48a" stroke-width="2"/><circle cx="32" cy="54" r="4" fill="#d9c9ad"/></svg>',
+gold:'<svg viewBox="0 0 64 64"><ellipse cx="32" cy="48" rx="22" ry="7" fill="#a8740a"/><rect x="10" y="38" width="44" height="10" fill="#d4a017"/><ellipse cx="32" cy="38" rx="22" ry="7" fill="#f5c542"/><rect x="10" y="26" width="44" height="12" fill="#d4a017"/><ellipse cx="32" cy="26" rx="22" ry="7" fill="#ffd95e"/><ellipse cx="32" cy="26" rx="12" ry="3.5" fill="none" stroke="#a8740a" stroke-width="2"/></svg>',
+paper:'<svg viewBox="0 0 64 64"><rect x="8" y="16" width="48" height="32" rx="3" fill="#e9e2cf"/><rect x="12" y="20" width="40" height="24" rx="2" fill="none" stroke="#8a7a55" stroke-width="1.5"/><circle cx="32" cy="32" r="7" fill="#f5c542" stroke="#8a7a55"/><text x="32" y="36" text-anchor="middle" font-size="9" font-family="Geist" font-weight="700" fill="#8a7a55">AU</text></svg>',
+dollar:'<svg viewBox="0 0 64 64"><rect x="10" y="22" width="44" height="26" rx="3" fill="#1d6b3c" transform="rotate(-8 32 35)"/><rect x="8" y="18" width="48" height="28" rx="3" fill="#2f9e5b"/><rect x="12" y="22" width="40" height="20" rx="2" fill="none" stroke="#bff0cf" stroke-width="1.5"/><text x="32" y="38" text-anchor="middle" font-size="16" font-family="Geist" font-weight="700" fill="#e9fff1">$</text></svg>',
+btc:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="#ee6833"/><circle cx="32" cy="32" r="24" fill="none" stroke="#ffb08a" stroke-width="2"/><text x="32" y="42" text-anchor="middle" font-size="28" font-family="Geist" font-weight="700" fill="#fff">₿</text></svg>'};
+const kinds=[
+{k:'shells',n:'Shells',era:'Thousands of years ago',s:2,t:'Shells and beads were pretty and easy to carry. The problem: people could find or make more, so they slowly lost value.'},
+{k:'gold',n:'Gold',era:'5,000 years ago → 1900s',s:8,t:'Gold is rare and hard to dig up, so new supply grows slowly. It held value for thousands of years — but it\'s heavy and hard to send far.'},
+{k:'paper',n:'Paper',era:'1600s → 1971',s:7,t:'Paper notes were receipts for gold sitting in a vault. Easy to carry, and as scarce as the gold behind them — as long as banks played fair.'},
+{k:'dollar',n:'Dollars',era:'1971 → today',s:3,t:'In 1971 the US cut the dollar\'s link to gold. Now it\'s backed by trust in the government, which can create more whenever it decides to.'},
+{k:'btc',n:'Bitcoin',era:'2009 → today',s:10,t:'Digital money with a hard cap of 21 million coins, enforced by code that runs everywhere. Easy to send like a text, hard to inflate like gold.'}];
+let pick=0;
+const renderPick=()=>{$('picker').innerHTML=kinds.map((m,i)=>`<button class="pick" type="button" data-i="${i}" aria-pressed="${i===pick}">${ico[m.k]}${m.n}</button>`).join('');
+ const m=kinds[pick];$('detail').innerHTML=`<div class="art">${ico[m.k]}</div><div><span class="lbl">${m.era}</span><h3 style="margin:4px 0 8px">${m.n}</h3><p>${m.t}</p><div style="margin-top:12px"><span class="lbl">Hard to make more of?</span><div class="meter"><i style="width:${m.s*10}%"></i></div><span class="note">${m.s}/10</span></div></div>`};
+$('picker').addEventListener('click',e=>{const b=e.target.closest('.pick');if(!b)return;pick=+b.dataset.i;renderPick()});
+renderPick();
+
+// pizza
+const pz=$('pizza'),pzS=$('pzS');
+const slicePath=f=>{if(f>=.999)return '<circle cx="100" cy="100" r="86" fill="url(#pzg)"/>';const a=f*2*Math.PI,x=100+86*Math.sin(a),y=100-86*Math.cos(a);return `<path d="M100 100 L100 14 A86 86 0 ${f>.5?1:0} 1 ${x.toFixed(1)} ${y.toFixed(1)} Z" fill="url(#pzg)"/>`};
+const pep=[[70,60],[125,55],[140,105],[95,95],[60,120],[110,140],[80,155],[150,75],[120,90]];
+const drawPz=()=>{const y=+pzS.value,f=1/Math.pow(1.03,y);
+ pz.innerHTML=`<defs><radialGradient id="pzg" cx="45%" cy="40%"><stop offset="0" stop-color="#ffd27a"/><stop offset=".85" stop-color="#f0a83a"/><stop offset="1" stop-color="#c27a1e"/></radialGradient><clipPath id="pzc">${slicePath(f).replace('fill="url(#pzg)"','')}</clipPath></defs>
+ <circle cx="100" cy="100" r="92" fill="none" stroke="#232328" stroke-width="2" stroke-dasharray="5 6"/>${slicePath(f)}
+ <g clip-path="url(#pzc)">${pep.map(([a,b])=>`<circle cx="${a}" cy="${b}" r="9" fill="#c0392b"/>`).join('')}<circle cx="100" cy="100" r="86" fill="none" stroke="#a5651a" stroke-width="10"/></g>`;
+ $('pzYrs').innerHTML=`${y}<small>${y===1?'year':'years'}</small>`;
+ $('pzTxt').innerHTML=`Your $100 now buys <b>${Math.round(f*100)}%</b> of the pizza it used to. It would take <b>$${Math.round(100/f)}</b> to buy the whole thing.`;
+ $('tags').innerHTML=[['Slice',3],['Movie ticket',12],['Sneakers',100]].map(([n,p])=>`<span class="tag">${n} <b>$${(p/f).toFixed(p<20?2:0)}</b></span>`).join('')};
+pzS.addEventListener('input',drawPz);drawPz();
+
+// printer
+const s=$('print'),bills=$('bills'),pc=$('printCard');let last=+s.value,tm;
+const upd=fire=>{const p=+s.value,buy=100/(1+p/100);$('buy').textContent='$'+buy.toFixed(0);
+ $('printTxt').textContent=p?`+${p}% dollars · same stuff`:'No new money printed';$('ctr').textContent='+'+p+'%';
+ let h='';for(let i=0;i<20;i++)h+='<i></i>';for(let i=0;i<Math.round(p/5);i++)h+='<i class="new"></i>';$('pile').innerHTML=h;
+ if(fire&&p>last&&!RM){$('printer').classList.add('on');clearTimeout(tm);tm=setTimeout(()=>$('printer').classList.remove('on'),700);
+  for(let i=0;i<3;i++){const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','bill');
+  g.style.setProperty('--dx',(Math.random()*160-80)+'px');g.style.setProperty('--dy',(-60-Math.random()*50)+'px');g.style.setProperty('--r',(Math.random()*90-45)+'deg');g.style.animationDelay=(i*.08)+'s';
+  g.innerHTML='<rect x="150" y="70" width="40" height="20" rx="2" fill="#2f9e5b"/><text x="170" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#e9fff1" font-family="Geist">$</text>';bills.appendChild(g);setTimeout(()=>g.remove(),1200)}}
+ last=p};
+s.addEventListener('input',()=>upd(true));upd(false);
+
+// M2 bars animate in view
+const m2=[['1990',3.3],['2000',4.9],['2010',8.8],['2019',15.4],['2020',19.2],['2022',21.7],['2025',22.0]];
+$('m2').innerHTML=m2.map(([y,v])=>`<div class="pr${y==='2020'?' hot':''}"><span>${y}</span><div class="bar" data-w="${v/22.5*100}"></div><span>$${v}T</span></div>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.bar').forEach(b=>b.style.width=b.dataset.w+'%');io.unobserve(e.target)}}),{threshold:.3});
+io.observe($('m2'));
+
+// supply chart with scrubber
+const sv=$('supply'),fig=$('figS');
+const supAt=y=>21*(1-Math.pow(.5,Math.max(0,y-2009)/4));
+const rewAt=y=>50/Math.pow(2,Math.floor(Math.max(0,y-2009)/4));
+let hy=new Date().getFullYear(),geo=null;
+const drawS=()=>{const W=sv.clientWidth,H=sv.clientHeight;if(!W)return;const L=40,R=12,T=16,B=28;
+ const x=y=>L+(y-2009)/(2140-2009)*(W-L-R),yy=v=>T+(1-v/21)*(H-T-B);geo={L,R,W,x};
+ let d='';for(let y=2009;y<=2140;y++)d+=(y>2009?'L':'M')+x(y).toFixed(1)+','+yy(supAt(y)).toFixed(1);
+ const yrs=W<480?[2009,2060,2140]:[2009,2024,2040,2060,2100,2140];
+ const halv=[];for(let y=2012;y<=2036;y+=4)halv.push(y);
+ const f='font-family="Geist Mono, monospace" font-size="11" fill="currentColor"';
+ sv.innerHTML=`${[0,10,20].map(v=>`<line x1="${L}" x2="${W-R}" y1="${yy(v)}" y2="${yy(v)}" stroke="#232328"/><text x="${L-8}" y="${yy(v)+4}" text-anchor="end" ${f}>${v}M</text>`).join('')}
+ ${halv.map(y=>`<line x1="${x(y)}" x2="${x(y)}" y1="${yy(21)}" y2="${yy(0)}" stroke="#232328" stroke-dasharray="2 4"/>`).join('')}
+ <line x1="${L}" x2="${W-R}" y1="${yy(21)}" y2="${yy(21)}" stroke="#ee6833" stroke-opacity=".6" stroke-dasharray="4 4"/>
+ <text x="${W-R}" y="${yy(21)-6}" text-anchor="end" ${f} fill="#ee6833">21M CAP</text>
+ ${yrs.map(y=>`<text x="${x(y)}" y="${H-8}" text-anchor="middle" ${f}>${y}</text>`).join('')}
+ <path d="${d} L${x(2140)},${yy(0)} L${x(2009)},${yy(0)}Z" fill="#ee6833" opacity=".14"/>
+ <path d="${d}" fill="none" stroke="#ee6833" stroke-width="2.5"/>
+ <line x1="${x(hy)}" x2="${x(hy)}" y1="${T}" y2="${yy(0)}" stroke="#fff" stroke-opacity=".5"/>
+ <circle cx="${x(hy)}" cy="${yy(supAt(hy))}" r="6" fill="#ee6833" stroke="#0e0e0e" stroke-width="2"/>`;
+ $('rY').textContent=hy;$('rS').textContent=supAt(hy).toFixed(2)+'M';const rw=rewAt(hy);$('rR').textContent=(rw>=1?rw:rw.toPrecision(3))+' BTC'};
+const scrub=e=>{if(!geo)return;const r=fig.getBoundingClientRect(),px=e.clientX-r.left;hy=Math.round(2009+(px-geo.L)/(geo.W-geo.L-geo.R)*131);hy=Math.min(2140,Math.max(2009,hy));drawS()};
+fig.addEventListener('pointermove',scrub);fig.addEventListener('pointerdown',scrub);
+const ro=new ResizeObserver(drawS);ro.observe(sv);
+
+// flip cards
+const feats=[
+['Fixed supply','<path d="M20 6v28M8 34h24" stroke="#ee6833" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="14" r="8" fill="none" stroke="#b4b4b4" stroke-width="3"/>','Only 21 million will ever exist. No one can vote to make more — the rule runs on thousands of computers around the world.'],
+['No boss','<circle cx="10" cy="10" r="4" fill="#ee6833"/><circle cx="30" cy="10" r="4" fill="#ee6833"/><circle cx="10" cy="30" r="4" fill="#ee6833"/><circle cx="30" cy="30" r="4" fill="#ee6833"/><circle cx="20" cy="20" r="4" fill="#b4b4b4"/><path d="M10 10L30 30M30 10L10 30M10 10h20M10 30h20" stroke="#b4b4b4" stroke-width="1.5"/>','No Bitcoin company or CEO. A global network keeps a shared record (the blockchain) of who owns what.'],
+['Hold it yourself','<circle cx="14" cy="20" r="8" fill="none" stroke="#ee6833" stroke-width="3"/><path d="M22 20h14M30 20v6M35 20v4" stroke="#b4b4b4" stroke-width="3" stroke-linecap="round"/>','With a wallet and a secret key, it\'s yours. No bank can approve, freeze or limit it. (So guard that key!)'],
+['Works everywhere','<circle cx="20" cy="20" r="14" fill="none" stroke="#ee6833" stroke-width="3"/><path d="M6 20h28M20 6c6 6 6 22 0 28M20 6c-6 6-6 22 0 28" fill="none" stroke="#b4b4b4" stroke-width="2"/>','Send it to anyone on Earth, any time, without asking permission — same rules for a teen in Ohio or a farmer in Kenya.'],
+['Splits tiny','<circle cx="20" cy="20" r="14" fill="none" stroke="#ee6833" stroke-width="3"/><path d="M20 6v28M6 20h28M10 10l20 20M30 10L10 30" stroke="#b4b4b4" stroke-width="1.5"/>','1 bitcoin = 100,000,000 "sats." You don\'t need a whole one — a few dollars buys plenty of sats.'],
+['Transparent','<path d="M4 20s6-11 16-11 16 11 16 11-6 11-16 11S4 20 4 20z" fill="none" stroke="#b4b4b4" stroke-width="3"/><circle cx="20" cy="20" r="5" fill="#ee6833"/>','Anyone can read the rules and check every transaction. The motto: don\'t trust — verify.']];
+$('feat').innerHTML=feats.map(([t,g,b])=>`<button class="flip" type="button" aria-pressed="false"><div class="in"><div class="f"><svg viewBox="0 0 40 40">${g}</svg><b>${t}</b><span>Tap to flip ↻</span></div><div class="b">${b}</div></div></button>`).join('');
+$('feat').addEventListener('click',e=>{const b=e.target.closest('.flip');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')});
+
+// price simulator
+const evs=[
+['up','▲ Big company buys','Demand jumps',.22,.25,'A big company bought bitcoin. More buyers, same supply → price up.'],
+['dn','▼ Scary headline','Fear spreads',-.15,-.25,'A scary headline. Some holders panic-sell → price down.'],
+['up','▲ Halving','New supply ÷ 2',.12,.1,'Halving! New coins are cut in half. Less fresh supply → upward pressure (often slowly).'],
+['dn','▼ Traders forced out','Borrowed money',-.22,-.2,'Traders who borrowed get forced to sell, so the drop snowballs.'],
+['up','▲ Hype everywhere','Everyone wants in',.3,.4,'Hype! Everyone wants in. Price overshoots… watch out for the drop after.'],
+['dn','▼ Hype fades','Bubble pops',-.35,-.4,'The hype fades. Late buyers sell and the price crashes back.'],
+['up','▲ Dollars printed','Search for scarcity',.1,.1,'More dollars printed. Some savers look for something scarce.'],
+['dn','▼ New strict law','Uncertainty',-.12,-.15,'A country announces strict rules. Uncertainty → selling.']];
+$('evs').innerHTML=evs.map((e,i)=>`<button class="ev ${e[0]}" type="button" data-i="${i}"><b>${e[1]}</b><small>${e[2]}</small></button>`).join('')+'<button class="ev" type="button" id="simReset" style="grid-column:1/-1;align-items:center;justify-content:center"><b style="color:var(--ink2)">↺ Reset</b></button>';
+let ser,mood,pend;const reset=()=>{ser=[];let p=100;for(let i=0;i<30;i++){p*=1+(Math.random()-.47)*.04;ser.push(p)}mood=0;pend=[];$('gI').style.left='50%';$('simlog').textContent='Tap an event to see how the price reacts.';drawSim()};
+const simsv=$('sim');
+const drawSim=()=>{const W=simsv.clientWidth,H=simsv.clientHeight;if(!W)return;const L=8,R=56,T=12,B=12;
+ const mn=Math.min(...ser)*.95,mx=Math.max(...ser)*1.05,n=ser.length;
+ const x=i=>L+i/(n-1)*(W-L-R),y=v=>T+(1-(v-mn)/(mx-mn))*(H-T-B);
+ const d=ser.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+','+y(v).toFixed(1)).join('');
+ const lp=ser[n-1],chg=(lp/ser[0]-1)*100,col=chg>=0?'#34d399':'#f87171';
+ simsv.innerHTML=`${[.25,.5,.75].map(f=>`<line x1="${L}" x2="${W-R}" y1="${T+f*(H-T-B)}" y2="${T+f*(H-T-B)}" stroke="#232328"/>`).join('')}
+ <path d="${d}L${x(n-1)},${H-B}L${x(0)},${H-B}Z" fill="${col}" opacity=".1"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round"/>
+ <circle cx="${x(n-1)}" cy="${y(lp)}" r="5" fill="${col}"/>
+ <text x="${W-4}" y="${Math.max(24,Math.min(H-8,y(lp)+4))}" text-anchor="end" font-family="Geist Mono, monospace" font-size="12" fill="${col}">${chg>=0?'+':''}${chg.toFixed(0)}%</text>`};
+let busy=false;
+const step=()=>{let p=ser[ser.length-1];const push=pend.length?pend.shift():0;p*=1+push+(Math.random()-.5)*.03+mood*.01;mood*=.9;ser.push(Math.max(5,p));if(ser.length>60)ser.shift();drawSim();
+ $('gI').style.left=(50+Math.max(-48,Math.min(48,mood*90)))+'%';if(pend.length)setTimeout(step,RM?0:90);else busy=false};
+$('evs').addEventListener('click',e=>{const b=e.target.closest('.ev');if(!b)return;if(b.id==='simReset'){reset();return}
+ const ev=evs[+b.dataset.i];mood=Math.max(-.55,Math.min(.55,mood+ev[4]));const k=6;for(let i=0;i<k;i++)pend.push(ev[3]/k*(1+(Math.random()-.5)*.6));
+ if(ev[1].includes('Hype everywhere'))for(let i=0;i<3;i++)pend.push(-.03);
+ $('simlog').textContent=ev[5];if(!busy){busy=true;step()}});
+reset();const ro2=new ResizeObserver(drawSim);ro2.observe(simsv);
+
+// risks
+const risks=[['Volatile','Prices can fall 50–80% and stay down for years. Never put in money you\'ll need soon.'],
+['Lost keys','Lose your keys, lose your coins. There\'s no "forgot password" button and no customer support to call.'],
+['Scams','No real person or giveaway will "double your bitcoin." Ignore DMs offering deals, and never share your secret words.'],
+['Critics','Not everyone agrees. Critics point to energy use, possible government crackdowns, or doubt it\'ll ever be everyday money.'],
+['Under 18?','Most exchanges require an adult. Talk to a parent first and learn together.']];
+$('risks').innerHTML=risks.map((r,i)=>`<button class="rk" type="button" data-i="${i}" aria-expanded="${i===0}">${r[0]}</button>`).join('');
+const showRisk=i=>{$('risks').querySelectorAll('.rk').forEach((b,j)=>b.setAttribute('aria-expanded',j===i));$('rkbody').textContent=risks[i][1]};
+$('risks').addEventListener('click',e=>{const b=e.target.closest('.rk');if(b)showRisk(+b.dataset.i)});showRisk(0);
+
+// quiz
+const qs=[
+['What makes something good money for saving?',['It\'s shiny','It\'s hard to make more of','The government likes it','It\'s digital'],1,'Scarcity is the key. If anyone can make more, it loses value.'],
+['What is inflation?',['Prices going down','Your bank paying interest','Each dollar buying less over time','Bitcoin\'s price rising'],2,'Inflation means prices rise, so each dollar buys less.'],
+['How many bitcoin will ever exist?',['21 million','100 million','Unlimited','Whatever the government decides'],0,'The cap is 21 million, built into the code.'],
+['Why does bitcoin\'s price swing so much?',['Supply changes every day','Supply is fixed, so price follows demand','Banks set it','It doesn\'t swing'],1,'Supply is fixed, so changes in demand move the price a lot.'],
+['Someone DMs you: "Send me 0.01 BTC and I\'ll send back 0.02!" You…',['Send it fast','Send half','Ignore it — it\'s a scam','Ask for 0.03'],2,'Always a scam. Nobody doubles your bitcoin.']];
+let qi=0,sc=0;const qz=$('qz');
+const renderQ=()=>{const bar=`<div class="qbar">${qs.map((_,i)=>`<i class="${i<qi?'done':''}"></i>`).join('')}</div>`;
+ if(qi>=qs.length){qz.innerHTML=bar+`<span class="lbl">Your score</span><div class="score">${sc}/${qs.length}</div><p>${sc===qs.length?'Perfect. You could teach this.':sc>=3?'Nice! Scroll back up to review the ones you missed.':'Good start — reread a chapter or two and try again.'}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="qr">Try again</button><button class="btn" type="button" id="qup" style="background:var(--accent);border-color:var(--accent)">Unlock Level 2 →</button></div>`;$('qr').onclick=()=>{qi=0;sc=0;renderQ()};$('qup').onclick=unlockAdv;unlockAdv(false);return}
+ const q=qs[qi];qz.innerHTML=bar+`<span class="lbl">Question ${qi+1} of ${qs.length}</span><div class="qq">${q[0]}</div><div class="opts">${q[1].map((o,i)=>`<button class="opt" type="button" data-i="${i}">${o}</button>`).join('')}</div><p class="qexp" id="qexp"></p>`};
+qz.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const q=qs[qi],i=+b.dataset.i;
+ qz.querySelectorAll('.opt').forEach((o,j)=>{o.disabled=true;if(j===q[2])o.classList.add('right')});
+ if(i===q[2])sc++;else b.classList.add('wrong');
+ $('qexp').innerHTML=(i===q[2]?'<b style="color:var(--ok)">Correct.</b> ':'<b style="color:var(--bad)">Not quite.</b> ')+q[3];
+ setTimeout(()=>{qi++;renderQ()},1700)});
+
+// advanced quiz (unlocked after quiz 1)
+const AQ=[
+['About how often is a new Bitcoin block added?',['Every second','About every 10 minutes','About every hour','Once a day'],1,'Bitcoin aims for <b>one block about every 10 minutes</b>. Each block is like a new page in a shared ledger.'],
+['What do miners actually do?',['Dig for physical coins','Run computers that compete to add the next block','Print bitcoin for the government','Decide the price'],1,'Miners use powerful computers to solve a puzzle (<b>proof of work</b>). The winner adds the next block and earns new bitcoin plus fees.'],
+['If more miners join and blocks start coming too fast, what happens?',['Bitcoin speeds up forever','The difficulty adjusts so blocks go back to ~10 minutes','More bitcoin gets created','The network shuts down'],1,'About every <b>2,016 blocks (~2 weeks)</b>, the puzzle gets harder or easier automatically. More miners never means more coins.'],
+['How often does the halving happen?',['Every 21,000 blocks','Every 210,000 blocks (about 4 years)','Every year','Whenever miners vote'],1,'The halving happens every <b>210,000 blocks</b>, roughly every four years, cutting the new-coin reward in half.'],
+['After the April 2024 halving, how much new bitcoin does a miner earn per block?',['50 BTC','6.25 BTC','3.125 BTC','1 BTC'],2,'It started at 50, then 25, 12.5, 6.25, and in 2024 it became <b>3.125 BTC</b>. The next halving (around 2028) cuts it to 1.5625.'],
+['What is the smallest unit of bitcoin called?',['A bit','A satoshi (sat)','A nakamoto','A penny'],1,'One <b>satoshi</b> = 0.00000001 BTC. There are 100 million sats in one bitcoin.'],
+['What does your private key do?',['Shows your balance publicly','Proves you own your bitcoin and lets you spend it','Speeds up transactions','Connects you to a bank'],1,'Your <b>private key</b> is the secret that controls your coins. Whoever has it can spend them.'],
+['A wallet gives you 12 or 24 "seed words." What should you do with them?',['Post them so friends can help','Store them in a screenshot','Write them down offline and never share them','Email them to support'],2,'The seed phrase can rebuild your whole wallet. <b>Anyone who sees it can take everything</b>, so keep it offline and private.'],
+['"Not your keys, not your coins" means…',['Keys are optional','If an exchange holds your keys, you\'re trusting them with your coins','You can\'t lose bitcoin','Only miners own bitcoin'],1,'When bitcoin sits on an exchange, the exchange controls the keys. If it fails or freezes accounts, you may lose access.'],
+['Who checks that every transaction follows Bitcoin\'s rules?',['A Bitcoin CEO','The US government','Thousands of independent computers called nodes','Only the biggest miners'],2,'Anyone can run a <b>node</b>. Nodes check every block and reject anything that breaks the rules, like creating extra coins.'],
+['What is the Lightning Network?',['A new cryptocurrency','A faster, cheaper payment layer built on top of Bitcoin','A mining machine','A weather app'],1,'<b>Lightning</b> lets people send small bitcoin payments almost instantly for tiny fees, then settles back to the main chain.'],
+['What could someone with over 50% of mining power do?',['Create unlimited bitcoin','Steal anyone\'s coins without keys','Disrupt or reverse their own recent transactions','Change the 21M cap'],2,'A <b>51% attack</b> could block or reverse recent transactions, but nodes would still reject extra coins, and keys still protect everyone\'s funds. It would also be enormously expensive.'],
+['The very first Bitcoin block (2009) included a newspaper headline about…',['A new iPhone','Banks getting a second bailout','The moon landing','A sports trophy'],1,'Satoshi embedded a UK headline about the government being on the brink of a <b>second bank bailout</b> — a hint at why Bitcoin was made.'],
+['On "Bitcoin Pizza Day" (May 22, 2010), how much bitcoin did someone pay for two pizzas?',['1 BTC','100 BTC','10,000 BTC','1 million BTC'],2,'Laszlo Hanyecz paid <b>10,000 BTC</b> for two pizzas — the first known real-world purchase. Today that would be worth hundreds of millions of dollars.'],
+['In what year did the US stop letting the dollar be swapped for gold?',['1913','1945','1971','2008'],2,'In <b>1971</b> President Nixon ended the dollar\'s gold link. Since then the dollar is backed by trust, not metal.'],
+['When was the Federal Reserve created?',['1776','1913','1971','2009'],1,'Congress created the Federal Reserve in <b>1913</b> to manage the money supply and banking system.'],
+['Your savings account pays 1% interest, but inflation is 4%. What happens to your buying power?',['Grows 5%','Grows 1%','Shrinks about 3%','Stays the same'],2,'What matters is the <b>real return</b>: 1% − 4% ≈ <b>−3%</b>. Your balance grows, but it buys less.'],
+['At 3% inflation a year, about how long until prices double? (Hint: rule of 72)',['About 7 years','About 12 years','About 24 years','About 72 years'],2,'Rule of 72: divide 72 by the rate. 72 ÷ 3 = <b>24 years</b>. Prices double; your cash buys half.'],
+['If bitcoin is $50,000 and about 20 million coins exist, the total value (market cap) is about…',['$50 million','$1 billion','$1 trillion','$21 trillion'],2,'Market cap = price × supply. $50,000 × 20,000,000 = <b>$1 trillion</b>.'],
+['"Dollar-cost averaging" means…',['Buying all at once at the top','Buying the same dollar amount on a regular schedule','Only buying with borrowed money','Selling every time it dips'],1,'Buying a fixed amount regularly (say $10 every week) <b>smooths out the ups and downs</b>, so you don\'t have to guess the perfect moment.']];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const adv=$('adv'),qz2=$('qz2');let A,ai,as,streak,best,missed;
+const startAdv=()=>{A=AQ.map(q=>{const o=shuf(q[1].map((t,i)=>({t,c:i===q[2]})));return {q:q[0],o,e:q[3]}});ai=0;as=0;streak=0;best=0;missed=[];renderA()};
+function unlockAdv(scroll=true){if(adv.classList.contains('locked')){adv.classList.remove('locked');startAdv()}if(scroll)adv.scrollIntoView({behavior:RM?'auto':'smooth'})}
+const renderA=()=>{const bar=`<div class="qbar sm">${A.map((_,i)=>`<i class="${i<ai?'done':''}"></i>`).join('')}</div>`;
+ if(ai>=A.length){const pct=as/A.length,rank=pct===1?'Satoshi level':pct>=.8?'Bitcoin expert':pct>=.6?'Solid stacker':pct>=.4?'Getting there':'Keep learning';
+  qz2.innerHTML=bar+`<div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><svg class="badge" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44" fill="#0e0e0e" stroke="#ee6833" stroke-width="3"/><circle cx="48" cy="48" r="34" fill="#ee6833" opacity="${.3+pct*.7}"/><text x="48" y="60" text-anchor="middle" font-family="Geist" font-weight="700" font-size="34" fill="#fff">₿</text></svg>
+  <div><span class="lbl">Level 2 score · best streak ${best}</span><div class="score">${as}/${A.length}</div><h3>${rank}</h3></div></div>
+  ${missed.length?`<p><b>Review what you missed:</b></p><div class="miss">${missed.map(m=>`<div><b>${m.q}</b>Answer: ${m.a}. ${m.e}</div>`).join('')}</div>`:'<p>Perfect score. You could explain Bitcoin to anyone.</p>'}
+  <button class="btn" type="button" id="ar" style="width:fit-content">Retake Level 2 (shuffled)</button>`;$('ar').onclick=startAdv;return}
+ const q=A[ai];qz2.innerHTML=bar+`<div class="lvl"><span class="lbl">Question ${ai+1} of ${A.length} · score ${as}</span>${streak>1?`<span class="streak">${streak} in a row</span>`:''}</div><div class="qq">${q.q}</div><div class="opts">${q.o.map((o,i)=>`<button class="opt" type="button" data-i="${i}">${o.t}</button>`).join('')}</div><div id="alearn"></div>`};
+qz2.addEventListener('click',e=>{if(e.target.id==='anext'){ai++;renderA();qz2.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});return}
+ const b=e.target.closest('.opt');if(!b||b.disabled)return;const q=A[ai],o=q.o[+b.dataset.i];
+ qz2.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(q.o[j].c)x.classList.add('right')});
+ if(o.c){as++;streak++;best=Math.max(best,streak)}else{b.classList.add('wrong');streak=0;missed.push({q:q.q,a:q.o.find(x=>x.c).t,e:q.e.replace(/<[^>]+>/g,'')})}
+ $('alearn').innerHTML=`<div class="learn">${o.c?'<b style="color:var(--ok)">Correct!</b> ':'<b style="color:var(--bad)">Not quite.</b> '}${q.e}</div><button class="btn" type="button" id="anext" style="margin-top:10px;width:fit-content">${ai===A.length-1?'See my results':'Next question'} →</button>`;$('anext').focus({preventScroll:true})});
+renderQ();
+}
+</script>
+<script src="/assets/bbs.js"></script>
+<script src="/assets/common.js?v=3"></script>
+<script src="/assets/nav.js?v=2"></script>
+</body>
+</html>

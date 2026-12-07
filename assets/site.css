@@ -176,7 +176,7 @@ table.grid tr.avg td{color:var(--accent);font-weight:600}
 .sitenav .ddm a{border:0;background:none;border-radius:9px;padding:9px 12px;font-size:14px;color:var(--ink)}
 .sitenav .ddm a:hover,.sitenav .ddm a:focus-visible{background:var(--surface);color:var(--ink)}
 .sitenav .ddm a[aria-current="page"]{background:var(--accent-dim);color:var(--accent)}
-@media (max-width:420px){.sitenav .ddb{padding:6px 10px;font-size:12.5px}.sitenav .ddcur{display:none}}
+@media (max-width:420px){.sitenav .ddb,.sitenav>a{padding:6px 10px;font-size:12.5px}.sitenav .ddcur{display:none}}
 /* "How to buy with this" plan sections */
 .plan-now{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--accent);background:var(--accent-dim);border-radius:var(--r);padding:16px 18px}
 .plan-now .tag{flex:none;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--accent);border-radius:999px;padding:4px 10px;margin-top:2px}
