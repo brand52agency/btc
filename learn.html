@@ -48,6 +48,10 @@ section{padding-top:80px;display:flex;flex-direction:column;gap:20px;scroll-marg
 /* banners (assets/learn/) */
 .banner{display:block;width:100%;height:auto;aspect-ratio:1376/768;border-radius:20px;border:1px solid var(--border);background:var(--surface)}
 .hero>.hero-art{grid-column:1/-1;margin-top:8px}
+.jobs .jobart{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin:-6px 0 10px;background:#0b0d10}
+.flip .f.art{padding-right:44%;overflow:hidden}
+.flip .f.art img{position:absolute;right:0;top:0;height:100%;width:auto;aspect-ratio:1;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%);pointer-events:none}
+.flip .f.art b,.flip .f.art span{position:relative}.flip .f.art b{margin-top:48px}
 </style>
 </head>
 <body>
@@ -175,9 +179,9 @@ nav.top .brand i{font:600 12px var(--mono)}
   </div>
   <h3>Good money does three jobs</h3>
   <div class="g3 jobs">
-    <div class="card"><svg viewBox="0 0 44 44"><circle cx="15" cy="22" r="11" fill="none" stroke="#ee6833" stroke-width="3"/><circle cx="29" cy="22" r="11" fill="none" stroke="#b4b4b4" stroke-width="3"/></svg><b>Trade it</b>Swap it for stuff easily. <span class="lbl">Medium of exchange</span></div>
-    <div class="card"><svg viewBox="0 0 44 44"><rect x="6" y="14" width="32" height="24" rx="5" fill="none" stroke="#ee6833" stroke-width="3"/><path d="M14 14v-4a8 8 0 0 1 16 0v4" fill="none" stroke="#b4b4b4" stroke-width="3"/><circle cx="22" cy="26" r="3" fill="#ee6833"/></svg><b>Save it</b>It keeps its value, so work today pays for things years from now. <span class="lbl">Store of value</span></div>
-    <div class="card"><svg viewBox="0 0 44 44"><path d="M6 32h32M10 32V20M18 32V12M26 32V18M34 32V8" stroke="#ee6833" stroke-width="3" stroke-linecap="round"/></svg><b>Measure with it</b>Everyone prices things in it, like "$20". <span class="lbl">Unit of account</span></div>
+    <div class="card"><img class="jobart" src="/assets/learn/card-trade-640.webp" srcset="/assets/learn/card-trade-320.webp 320w, /assets/learn/card-trade-640.webp 640w" sizes="(max-width:760px) 90vw, 330px" width="640" height="640" loading="lazy" decoding="async" alt="Two hands passing a Bitcoin coin back and forth"><b>Trade it</b>Swap it for stuff easily. <span class="lbl">Medium of exchange</span></div>
+    <div class="card"><img class="jobart" src="/assets/learn/card-save-640.webp" srcset="/assets/learn/card-save-320.webp 320w, /assets/learn/card-save-640.webp 640w" sizes="(max-width:760px) 90vw, 330px" width="640" height="640" loading="lazy" decoding="async" alt="An hourglass inside a glowing shield"><b>Save it</b>It keeps its value, so work today pays for things years from now. <span class="lbl">Store of value</span></div>
+    <div class="card"><img class="jobart" src="/assets/learn/card-measure-640.webp" srcset="/assets/learn/card-measure-320.webp 320w, /assets/learn/card-measure-640.webp 640w" sizes="(max-width:760px) 90vw, 330px" width="640" height="640" loading="lazy" decoding="async" alt="A balance scale and a ruler"><b>Measure with it</b>Everyone prices things in it, like "$20". <span class="lbl">Unit of account</span></div>
   </div>
   <h3>Tap through the history of money</h3>
   <div class="picker" id="picker" role="group" aria-label="Kinds of money"></div>
@@ -535,13 +539,13 @@ const ro=new ResizeObserver(drawS);ro.observe(sv);
 
 // flip cards
 const feats=[
-['Fixed supply','<path d="M20 6v28M8 34h24" stroke="#ee6833" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="14" r="8" fill="none" stroke="#b4b4b4" stroke-width="3"/>','Only 21 million will ever exist. No one can vote to make more — the rule runs on thousands of computers around the world.'],
+['Fixed supply','<path d="M20 6v28M8 34h24" stroke="#ee6833" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="14" r="8" fill="none" stroke="#b4b4b4" stroke-width="3"/>','Only 21 million will ever exist. No one can vote to make more — the rule runs on thousands of computers around the world.','supply'],
 ['No boss','<circle cx="10" cy="10" r="4" fill="#ee6833"/><circle cx="30" cy="10" r="4" fill="#ee6833"/><circle cx="10" cy="30" r="4" fill="#ee6833"/><circle cx="30" cy="30" r="4" fill="#ee6833"/><circle cx="20" cy="20" r="4" fill="#b4b4b4"/><path d="M10 10L30 30M30 10L10 30M10 10h20M10 30h20" stroke="#b4b4b4" stroke-width="1.5"/>','No Bitcoin company or CEO. A global network keeps a shared record (the blockchain) of who owns what.'],
-['Hold it yourself','<circle cx="14" cy="20" r="8" fill="none" stroke="#ee6833" stroke-width="3"/><path d="M22 20h14M30 20v6M35 20v4" stroke="#b4b4b4" stroke-width="3" stroke-linecap="round"/>','With a wallet and a secret key, it\'s yours. No bank can approve, freeze or limit it. (So guard that key!)'],
-['Works everywhere','<circle cx="20" cy="20" r="14" fill="none" stroke="#ee6833" stroke-width="3"/><path d="M6 20h28M20 6c6 6 6 22 0 28M20 6c-6 6-6 22 0 28" fill="none" stroke="#b4b4b4" stroke-width="2"/>','Send it to anyone on Earth, any time, without asking permission — same rules for a teen in Ohio or a farmer in Kenya.'],
+['Hold it yourself','<circle cx="14" cy="20" r="8" fill="none" stroke="#ee6833" stroke-width="3"/><path d="M22 20h14M30 20v6M35 20v4" stroke="#b4b4b4" stroke-width="3" stroke-linecap="round"/>','With a wallet and a secret key, it\'s yours. No bank can approve, freeze or limit it. (So guard that key!)','key'],
+['Works everywhere','<circle cx="20" cy="20" r="14" fill="none" stroke="#ee6833" stroke-width="3"/><path d="M6 20h28M20 6c6 6 6 22 0 28M20 6c-6 6-6 22 0 28" fill="none" stroke="#b4b4b4" stroke-width="2"/>','Send it to anyone on Earth, any time, without asking permission — same rules for a teen in Ohio or a farmer in Kenya.','send'],
 ['Splits tiny','<circle cx="20" cy="20" r="14" fill="none" stroke="#ee6833" stroke-width="3"/><path d="M20 6v28M6 20h28M10 10l20 20M30 10L10 30" stroke="#b4b4b4" stroke-width="1.5"/>','1 bitcoin = 100,000,000 "sats." You don\'t need a whole one — a few dollars buys plenty of sats.'],
 ['Transparent','<path d="M4 20s6-11 16-11 16 11 16 11-6 11-16 11S4 20 4 20z" fill="none" stroke="#b4b4b4" stroke-width="3"/><circle cx="20" cy="20" r="5" fill="#ee6833"/>','Anyone can read the rules and check every transaction. The motto: don\'t trust — verify.']];
-$('feat').innerHTML=feats.map(([t,g,b])=>`<button class="flip" type="button" aria-pressed="false"><div class="in"><div class="f"><svg viewBox="0 0 40 40">${g}</svg><b>${t}</b><span>Tap to flip ↻</span></div><div class="b">${b}</div></div></button>`).join('');
+$('feat').innerHTML=feats.map(([t,g,b,a])=>`<button class="flip" type="button" aria-pressed="false"><div class="in"><div class="f${a?' art':''}">${a?`<img src="/assets/learn/card-${a}-320.webp" srcset="/assets/learn/card-${a}-320.webp 320w, /assets/learn/card-${a}-640.webp 640w" sizes="160px" width="320" height="320" loading="lazy" alt="">`:`<svg viewBox="0 0 40 40">${g}</svg>`}<b>${t}</b><span>Tap to flip ↻</span></div><div class="b">${b}</div></div></button>`).join('');
 $('feat').addEventListener('click',e=>{const b=e.target.closest('.flip');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')});
 
 // price simulator
