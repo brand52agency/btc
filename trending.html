@@ -16,34 +16,18 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/assets/site.css?v=4">
 <style>
-.mf{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.mf{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .mf button{font:12.5px var(--mono);color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:7px 13px;cursor:pointer}
 .mf button[aria-pressed="true"]{color:var(--ink);border-color:var(--accent);background:var(--accent-dim)}
-.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;grid-auto-flow:dense}
-.mcard{padding:0;overflow:hidden;display:flex;flex-direction:column;margin:0}
-.mthumb{position:relative;display:block;width:100%;aspect-ratio:16/10;padding:0;border:0;background:#000;cursor:pointer;overflow:hidden;color:#fff}
-.mthumb .bg{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;filter:blur(18px) brightness(.45);transform:scale(1.1)}
-.mthumb .fg{position:relative;width:100%;height:100%;object-fit:contain;display:block;transition:transform .25s}
-.mthumb:hover .fg,.mthumb:focus-visible .fg{transform:scale(1.03)}
-.mthumb .noimg{position:absolute;inset:0;display:grid;place-items:center;font:13px var(--mono);color:var(--ink3)}
-.mthumb .play{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:var(--accent);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.5);transition:transform .15s}
-.mthumb:hover .play,.mthumb:focus-visible .play{transform:scale(1.1)}
-.mthumb .tag{position:absolute;font:500 11px var(--mono);letter-spacing:.04em;background:rgba(0,0,0,.72);border-radius:6px;padding:3px 7px}
-.mthumb .tag.k{left:8px;top:8px;text-transform:uppercase}
-.mthumb .tag.d{right:8px;bottom:8px}
-.mbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
-.mbody .note{font-size:14.5px;line-height:1.45;color:var(--ink);margin:0}
-.mbody .meta{margin-top:auto;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font:12px var(--mono);color:var(--ink3)}
-.mbody .meta a{color:var(--ink2);text-decoration:none;margin-left:auto}
-.mbody .meta a:hover{color:var(--accent)}
-.mcard.open{grid-column:1/-1}
-.membed{padding:14px 14px 4px;min-height:200px}
-.membed .twitter-tweet{margin:0 auto!important}
-.membed .wait{text-align:center;color:var(--ink3);font:13px var(--mono);padding:60px 0}
-.mclose{align-self:center;margin:4px auto 0;font:12.5px var(--mono);color:var(--ink2);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:6px 14px;cursor:pointer}
-.mclose:hover{color:var(--ink);border-color:var(--ink3)}
-.mnote{font-size:12.5px;margin-top:12px}
-@media (max-width:560px){.mgrid{grid-template-columns:1fr 1fr;gap:10px}.mbody{padding:10px 10px 12px}.mbody .note{font-size:13px}.mbody .meta{font-size:11px}.mbody .meta a{margin-left:0}.mthumb .play{width:44px;height:44px;margin:-22px 0 0 -22px}}
+.mgrid{columns:2 340px;column-gap:16px}
+.mitem{break-inside:avoid;margin:0 0 16px;padding:14px 14px 4px}
+.mitem .meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font:12px var(--mono);color:var(--ink3);margin-bottom:6px}
+.mitem .kind{border-radius:999px;padding:2px 9px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);border:1px solid var(--border);background:var(--raised)}
+.mitem .note{font-size:14px;color:var(--ink2);margin-bottom:4px}
+.mitem .twitter-tweet{margin:8px auto 10px!important}
+.mitem .fallback{display:block;margin:10px 0 12px;padding:14px;border:1px dashed var(--border);border-radius:12px;color:var(--ink2);font:13px var(--mono);text-decoration:none}
+.mitem .fallback:hover{color:var(--accent);border-color:var(--accent)}
+.mnote{font-size:12.5px;margin-top:4px}
 </style>
 </head><body>
 <div class="wrap">
@@ -56,11 +40,14 @@
 <header class="hero">
   <span class="eyebrow"><span class="dot"></span>Trending on X</span>
   <h1>Bitcoin <em>GIFs &amp; videos</em></h1>
-  <p class="lede">The Bitcoin clips, GIFs and memes people are sharing on X right now. Hand-picked, newest first. Tap a clip to play it right here, or open the post on X.</p>
+  <p class="lede">The Bitcoin clips, GIFs and memes people are sharing on X right now. Hand-picked, newest first. Press play right here or open the post on X.</p>
 </header>
 
 <section style="padding-top:28px">
   <div class="mf" role="group" aria-label="Filter" id="mf">
+    <button type="button" data-k="all" aria-pressed="true">All</button>
+    <button type="button" data-k="video" aria-pressed="false">Videos</button>
+    <button type="button" data-k="gif" aria-pressed="false">GIFs</button>
   </div>
   <div class="mgrid" id="mgrid"><p>Loading…</p></div>
   <p class="mnote" id="mnote"></p>
@@ -78,74 +65,25 @@
   const day=d=>d?new Date(d+"T12:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"}):"";
   const mk=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
   const okUrl=u=>/^https:\/\/(x|twitter)\.com\/[A-Za-z0-9_]+\/status\/\d+/.test(u||"");
-  const okImg=u=>/^https:\/\/pbs\.twimg\.com\//.test(u||"");
-  const LABEL={video:"Video",gif:"GIF",image:"Image"}, PLURAL={video:"Videos",gif:"GIFs",image:"Images"};
-  const mmss=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
-  const PLAY='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg>';
-  const ZOOM='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>';
-
-  // X's embed script is only loaded the first time someone plays a clip.
-  let wP=null;
-  const widgets=()=>wP||(wP=new Promise((res,rej)=>{
-    window.twttr=window.twttr||{_e:[],ready(f){this._e.push(f)}};
-    const s=document.createElement("script"); s.src="https://platform.twitter.com/widgets.js"; s.async=true; s.charset="utf-8";
-    s.onerror=()=>{wP=null;rej()}; document.body.appendChild(s); twttr.ready(t=>res(t));
-  }));
-
-  function thumb(i){
-    const b=mk("button","mthumb"); b.type="button";
-    const who=i.url.split("/")[3];
-    b.setAttribute("aria-label",(i.kind==="image"?"Show ":"Play ")+(LABEL[i.kind]||"clip").toLowerCase()+" from @"+who+(i.note?": "+i.note:""));
-    if(okImg(i.thumb)){
-      const src=i.thumb+(i.thumb.includes("?")?"&":"?")+"name=small";
-      const bg=mk("img","bg"); bg.src=src; bg.alt=""; bg.loading="lazy"; bg.referrerPolicy="no-referrer";
-      const fg=mk("img","fg"); fg.src=src; fg.alt=""; fg.loading="lazy"; fg.referrerPolicy="no-referrer";
-      fg.onerror=()=>{bg.remove(); fg.replaceWith(mk("span","noimg","@"+who));};
-      b.append(bg,fg);
-    } else b.append(mk("span","noimg","@"+who));
-    const pl=mk("span","play"); pl.innerHTML=i.kind==="image"?ZOOM:PLAY; b.append(pl);
-    b.append(mk("span","tag k",LABEL[i.kind]||"Clip"));
-    if(i.dur) b.append(mk("span","tag d",mmss(i.dur)));
-    return b;
-  }
-
-  function open(card,i){
-    if(card.classList.contains("open")) return;
-    const id=i.url.match(/status\/(\d+)/)[1], t=card.querySelector(".mthumb");
-    const box=mk("div","membed"), wait=mk("p","wait","Loading from X…"); box.append(wait);
-    const close=mk("button","mclose","Close ✕"); close.type="button";
-    t.replaceWith(box); card.classList.add("open");
-    card.querySelector(".mbody").prepend(close);
-    close.onclick=()=>{ box.replaceWith(thumb(i)); close.remove(); card.classList.remove("open"); wire(card,i); card.querySelector(".mthumb").focus({preventScroll:true}); };
-    requestAnimationFrame(()=>card.scrollIntoView({block:"start",behavior:"smooth"}));
-    widgets().then(tw=>tw.widgets.createTweet(id,box,{theme:"dark",dnt:true,conversation:"none",align:"center"}))
-      .then(el=>{ if(el) wait.remove(); else throw 0; })
-      .catch(()=>{ wait.textContent=""; const a=mk("a",null,"Couldn't load the player. Watch it on X ↗"); a.href=i.url; a.target="_blank"; a.rel="noopener"; a.style.color="var(--accent)"; wait.append(a); });
-  }
-  const wire=(card,i)=>card.querySelector(".mthumb").addEventListener("click",()=>open(card,i));
-
-  function filters(){
-    const kinds=[...new Set(M.items.map(i=>i.kind))].filter(k=>PLURAL[k]), f=$("mf"); f.textContent="";
-    if(kinds.length<2){ f.hidden=true; return; }
-    ["all",...kinds].forEach(k=>{ const b=mk("button",null,k==="all"?"All":PLURAL[k]); b.type="button"; b.dataset.k=k; b.setAttribute("aria-pressed",k===K); f.append(b); });
-  }
   function render(){
     const g=$("mgrid"); g.textContent="";
     const items=M.items.filter(i=>okUrl(i.url)&&(K==="all"||i.kind===K));
     if(!items.length){ g.appendChild(mk("p",null,"Nothing here yet.")); return; }
     items.forEach(i=>{
-      const c=mk("article","card mcard"), body=mk("div","mbody"), m=mk("div","meta"), who=i.url.split("/")[3];
-      c.append(thumb(i));
-      if(i.note) body.append(mk("p","note",i.note));
-      m.append(mk("span",null,"@"+who)); if(i.date) m.append(mk("span",null,day(i.date)));
-      const a=mk("a",null,"On X ↗"); a.href=i.url; a.target="_blank"; a.rel="noopener"; m.append(a);
-      body.append(m); c.append(body); g.appendChild(c); wire(c,i);
+      const c=mk("article","card mitem"), m=mk("div","meta"), who=i.url.split("/")[3];
+      m.append(mk("span","kind",i.kind==="gif"?"GIF":"Video"),mk("span",null,"@"+who)); if(i.date) m.append(mk("span",null,day(i.date)));
+      c.append(m); if(i.note) c.append(mk("p","note",i.note));
+      const q=document.createElement("blockquote"); q.className="twitter-tweet"; q.dataset.theme="dark"; q.dataset.dnt="true"; q.dataset.conversation="none";
+      const a=mk("a","fallback","View this post on X ↗"); a.href=i.url.replace("//x.com","//twitter.com"); a.target="_blank"; a.rel="noopener"; q.append(a); c.append(q);
+      g.appendChild(c);
     });
+    if(window.twttr&&twttr.widgets) twttr.widgets.load(g);
   }
   $("mf").addEventListener("click",e=>{const b=e.target.closest("button[data-k]"); if(!b||!M) return; K=b.dataset.k;
     $("mf").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b)); render();});
-  fetch("/data/media.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{ M=d; d.items.sort((a,b)=>(b.date||"").localeCompare(a.date||"")); filters(); render();
-    $("mnote").textContent="Hand-picked from X. Last updated "+day(d.updated)+". View counts were noted when each post was added. Clips play in X's own player.";
+  fetch("/data/media.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{ M=d; d.items.sort((a,b)=>(b.date||"").localeCompare(a.date||"")); render();
+    $("mnote").textContent="Hand-picked from X. Last updated "+day(d.updated)+". View counts were noted when each post was added.";
+    const s=document.createElement("script"); s.src="https://platform.twitter.com/widgets.js"; s.async=true; s.charset="utf-8"; document.body.appendChild(s);
   }).catch(()=>{ $("mgrid").textContent="Couldn't load the list right now."; });
 })();
 </script>
