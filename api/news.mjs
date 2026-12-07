@@ -3,7 +3,7 @@
 // GET /api/news                 -> the latest saved briefing (from Upstash Redis), or 404 if none yet.
 // GET with the Vercel cron header -> builds a fresh briefing with Claude, saves it, returns it.
 //
-// The cron in vercel.json calls this once a day. Vercel sends "Authorization: Bearer <CRON_SECRET>"
+// The cron in vercel.json calls this every other day (odd dates, 13:00 UTC). Vercel sends "Authorization: Bearer <CRON_SECRET>"
 // when the CRON_SECRET env var is set, so only the cron (or someone with the secret) can trigger
 // a refresh. Needs ANTHROPIC_API_KEY. Without it the page falls back to data/news.json.
 import Anthropic from "@anthropic-ai/sdk";
