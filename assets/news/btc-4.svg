@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300"><defs>
+ <radialGradient id="bg" cx="35%" cy="30%" r="90%"><stop offset="0" stop-color="#2b1606"/><stop offset="1" stop-color="#080503"/></radialGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset=".5" stop-color="#f7931a"/><stop offset="1" stop-color="#b8620a"/></linearGradient>
+ <linearGradient id="gold2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9a63a"/><stop offset="1" stop-color="#d9760c"/></linearGradient>
+ <radialGradient id="glow" r=".5"><stop offset="0" stop-color="#f7931a" stop-opacity=".45"/><stop offset="1" stop-color="#f7931a" stop-opacity="0"/></radialGradient>
+</defs><rect width="400" height="300" fill="url(#bg)"/><circle cx="200" cy="160" r="160" fill="url(#glow)" opacity=".7"/><g transform="translate(130 175)" opacity="0.9">
+  <circle r="55.12" fill="#000" opacity=".35" transform="translate(2.08 5.2)"/>
+  <circle r="52" fill="url(#gold)"/>
+  <circle r="44.72" fill="none" stroke="#fff3c4" stroke-opacity=".55" stroke-width="1.56"/>
+  <circle r="41.6" fill="url(#gold2)"/>
+  <g transform="rotate(-20)" fill="#fff">
+    <rect x="-11.440000000000001" y="-32.24" width="4.68" height="9.36" rx="1.04"/><rect x="1.04" y="-32.24" width="4.68" height="9.36" rx="1.04"/>
+    <rect x="-11.440000000000001" y="22.880000000000003" width="4.68" height="9.36" rx="1.04"/><rect x="1.04" y="22.880000000000003" width="4.68" height="9.36" rx="1.04"/>
+    <path d="M-17.68 -23.92h22.880000000000003c10.4 0 16.64 5.720000000000001 16.64 13.52c0 5.720000000000001 -3.12 9.88 -7.800000000000001 11.440000000000001c6.24 1.56 10.92 6.24 10.92 13.0c0 8.84 -6.76 14.040000000000001 -18.72 14.040000000000001h-23.92v-7.28h5.2v-37.44h-5.2z M-4.16 -16.64v13.0h8.32c4.68 0 7.28 -2.6 7.28 -6.5s-2.6 -6.5 -7.28 -6.5z M-4.16 3.12v14.040000000000001h9.88c5.2 0 8.32 -2.6 8.32 -7.0200000000000005s-3.12 -7.0200000000000005 -8.32 -7.0200000000000005z" fill-rule="evenodd"/>
+  </g></g><g transform="translate(270 170)" opacity="0.9">
+  <circle r="55.12" fill="#000" opacity=".35" transform="translate(2.08 5.2)"/>
+  <circle r="52" fill="url(#gold)"/>
+  <circle r="44.72" fill="none" stroke="#fff3c4" stroke-opacity=".55" stroke-width="1.56"/>
+  <circle r="41.6" fill="url(#gold2)"/>
+  <g transform="rotate(-8)" fill="#fff">
+    <rect x="-11.440000000000001" y="-32.24" width="4.68" height="9.36" rx="1.04"/><rect x="1.04" y="-32.24" width="4.68" height="9.36" rx="1.04"/>
+    <rect x="-11.440000000000001" y="22.880000000000003" width="4.68" height="9.36" rx="1.04"/><rect x="1.04" y="22.880000000000003" width="4.68" height="9.36" rx="1.04"/>
+    <path d="M-17.68 -23.92h22.880000000000003c10.4 0 16.64 5.720000000000001 16.64 13.52c0 5.720000000000001 -3.12 9.88 -7.800000000000001 11.440000000000001c6.24 1.56 10.92 6.24 10.92 13.0c0 8.84 -6.76 14.040000000000001 -18.72 14.040000000000001h-23.92v-7.28h5.2v-37.44h-5.2z M-4.16 -16.64v13.0h8.32c4.68 0 7.28 -2.6 7.28 -6.5s-2.6 -6.5 -7.28 -6.5z M-4.16 3.12v14.040000000000001h9.88c5.2 0 8.32 -2.6 8.32 -7.0200000000000005s-3.12 -7.0200000000000005 -8.32 -7.0200000000000005z" fill-rule="evenodd"/>
+  </g></g><g transform="translate(200 135)" opacity="1">
+  <circle r="69.96" fill="#000" opacity=".35" transform="translate(2.64 6.6000000000000005)"/>
+  <circle r="66" fill="url(#gold)"/>
+  <circle r="56.76" fill="none" stroke="#fff3c4" stroke-opacity=".55" stroke-width="1.98"/>
+  <circle r="52.800000000000004" fill="url(#gold2)"/>
+  <g transform="rotate(-14)" fill="#fff">
+    <rect x="-14.520000000000001" y="-40.92" width="5.94" height="11.88" rx="1.32"/><rect x="1.32" y="-40.92" width="5.94" height="11.88" rx="1.32"/>
+    <rect x="-14.520000000000001" y="29.040000000000003" width="5.94" height="11.88" rx="1.32"/><rect x="1.32" y="29.040000000000003" width="5.94" height="11.88" rx="1.32"/>
+    <path d="M-22.44 -30.360000000000003h29.040000000000003c13.200000000000001 0 21.12 7.260000000000001 21.12 17.16c0 7.260000000000001 -3.96 12.540000000000001 -9.9 14.520000000000001c7.92 1.98 13.860000000000001 7.92 13.860000000000001 16.5c0 11.22 -8.58 17.82 -23.76 17.82h-30.360000000000003v-9.24h6.6000000000000005v-47.52h-6.6000000000000005z M-5.28 -21.12v16.5h10.56c5.94 0 9.24 -3.3000000000000003 9.24 -8.25s-3.3000000000000003 -8.25 -9.24 -8.25z M-5.28 3.96v17.82h12.540000000000001c6.6000000000000005 0 10.56 -3.3000000000000003 10.56 -8.91s-3.96 -8.91 -10.56 -8.91z" fill-rule="evenodd"/>
+  </g></g></svg>
