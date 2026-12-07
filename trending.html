@@ -29,6 +29,20 @@
 .mitem .fallback{display:block;margin:10px 0 12px;padding:14px;border:1px dashed #cfd9de;border-radius:12px;color:#536471;font:500 13px var(--sans);text-decoration:none}
 .mitem .fallback:hover{color:var(--accent);border-color:var(--accent)}
 .mnote{font-size:12.5px;margin-top:4px}
+.xp{max-width:550px;margin:10px auto 12px;padding:12px 16px 10px;border:1px solid #cfd9de;border-radius:12px;background:#fff;color:#0f1419;font:15px/1.4 var(--sans)}
+.xp .xh{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.xp .xh img{width:40px;height:40px;border-radius:50%;flex-shrink:0;background:#eff3f4}
+.xp .xn{min-width:0;flex:1;line-height:1.25}
+.xp .xn b{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xp .xn span{color:#536471;font-size:14px}
+.xp .xh svg{width:22px;height:22px;flex-shrink:0}
+.xp .xt{white-space:pre-line;overflow-wrap:anywhere;margin:0 0 10px;color:#0f1419;font-size:16px;line-height:1.4}
+.xp .xv{position:relative;border:1px solid #cfd9de;border-radius:14px;overflow:hidden;background:#f7f9f9}
+.xp video{display:block;width:100%;height:auto}
+.xp .xg{position:absolute;left:10px;bottom:10px;padding:1px 6px;border-radius:4px;background:rgba(0,0,0,.72);color:#fff;font:700 12px var(--sans)}
+.xp .xf{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;color:#536471;font-size:14px}
+.xp .xf a{color:#1d9bf0;font-weight:600;text-decoration:none}
+.xp .xf a:hover{text-decoration:underline}
 </style>
 </head><body>
 <div class="wrap">
@@ -41,7 +55,7 @@
 <header class="hero">
   <span class="eyebrow"><span class="dot"></span>Trending on X</span>
   <h1>Trending Bitcoin <em>Posts</em></h1>
-  <p class="lede">The Bitcoin clips, GIFs and memes people are sharing on X right now. Hand-picked, newest first. Press play right here or open the post on X.</p>
+  <p class="lede">The Bitcoin clips, GIFs and memes people are sharing on X right now. Hand-picked, newest first. GIFs play on their own; press play on videos or open any post on X.</p>
 </header>
 
 <section style="padding-top:28px">
@@ -66,7 +80,28 @@
   const day=d=>d?new Date(d+"T12:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"}):"";
   const mk=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
   const okUrl=u=>/^https:\/\/(x|twitter)\.com\/[A-Za-z0-9_]+\/status\/\d+/.test(u||"");
+  // GIF posts: X's embed makes people press play, so we show the post ourselves with the GIF
+  // (a silent MP4, as X stores it) looping on its own. Files come from scripts/gif-media.mjs.
+  const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
+    if(e.isIntersecting&&!RM) v.play().catch(()=>{}); else v.pause();}),{rootMargin:"200px 0px"}):null;
+  const XLOGO='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0f1419" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
+  function xpost(i){
+    const x=i.x, link=i.url, b=mk("div","xp"), h=mk("div","xh"), av=mk("img"), n=mk("div","xn");
+    av.src=x.avatar; av.alt=""; av.loading="lazy"; av.width=40; av.height=40;
+    n.append(mk("b",null,x.name),mk("span",null,"@"+x.handle)); h.append(av,n); h.insertAdjacentHTML("beforeend",XLOGO); b.append(h);
+    if(x.text) b.append(mk("p","xt",x.text));
+    const vw=mk("div","xv"), v=document.createElement("video");
+    v.muted=true; v.loop=true; v.playsInline=true; v.preload="metadata"; v.poster=x.poster; v.src=x.mp4;
+    v.setAttribute("muted",""); v.setAttribute("playsinline",""); v.setAttribute("aria-label","GIF from @"+x.handle);
+    if(x.w&&x.h) v.style.aspectRatio=x.w+"/"+x.h;
+    if(RM) v.controls=true; else if(io) io.observe(v); else { v.autoplay=true; }
+    vw.append(v,mk("span","xg","GIF")); b.append(vw);
+    const f=mk("div","xf"), a=mk("a",null,"View on X ↗"); a.href=link; a.target="_blank"; a.rel="noopener";
+    f.append(mk("span",null,day(i.date)),a); b.append(f); return b;
+  }
   function render(){
+    if(io) io.disconnect();
     const g=$("mgrid"); g.textContent="";
     const items=M.items.filter(i=>okUrl(i.url)&&(K==="all"||i.kind===K));
     if(!items.length){ g.appendChild(mk("p",null,"Nothing here yet.")); return; }
@@ -74,6 +109,7 @@
       const c=mk("article","card mitem"), m=mk("div","meta"), who=i.url.split("/")[3];
       m.append(mk("span","kind",i.kind==="gif"?"GIF":"Video"),mk("span","who","@"+who)); if(i.date) m.append(mk("span",null,day(i.date)));
       c.append(m); if(i.note) c.append(mk("p","note",i.note));
+      if(i.x&&i.x.mp4){ c.append(xpost(i)); g.appendChild(c); return; }
       const q=document.createElement("blockquote"); q.className="twitter-tweet"; q.dataset.theme="light"; q.dataset.dnt="true"; q.dataset.conversation="none";
       const a=mk("a","fallback","View this post on X ↗"); a.href=i.url.replace("//x.com","//twitter.com"); a.target="_blank"; a.rel="noopener"; q.append(a); c.append(q);
       g.appendChild(c);

@@ -275,115 +275,305 @@
       "url": "https://x.com/SwitchMetaX/status/2122768863544959016",
       "date": "2026-11-17",
       "kind": "gif",
-      "note": "How did Bitcoin get \"hacked\" today? (asking Grok). 188K views."
+      "note": "How did Bitcoin get \"hacked\" today? (asking Grok). 188K views.",
+      "x": {
+        "name": "Switch",
+        "handle": "SwitchMetaX",
+        "text": "Hey @grok\n\nHow did BITCOIN get HACKED today?!?!?!\n\nI thought Blockchain was secure.",
+        "avatar": "/assets/x/av-SwitchMetaX.jpg",
+        "mp4": "/assets/x/2122768863544959016.mp4",
+        "poster": "/assets/x/2122768863544959016.jpg",
+        "w": 480,
+        "h": 200
+      }
     },
     {
       "url": "https://x.com/paoloardoino/status/2121617783171543396",
       "date": "2026-11-14",
       "kind": "gif",
-      "note": "#Bitcoin, from Tether CEO Paolo Ardoino. 97K views."
+      "note": "#Bitcoin, from Tether CEO Paolo Ardoino. 97K views.",
+      "x": {
+        "name": "Paolo Ardoino 🤖",
+        "handle": "paoloardoino",
+        "text": "#Bitcoin",
+        "avatar": "/assets/x/av-paoloardoino.jpg",
+        "mp4": "/assets/x/2121617783171543396.mp4",
+        "poster": "/assets/x/2121617783171543396.jpg",
+        "w": 480,
+        "h": 454
+      }
     },
     {
       "url": "https://x.com/IOHK_Charles/status/2128613352079544522",
       "date": "2026-12-03",
       "kind": "gif",
-      "note": "Now let them explain how to protect Satoshi's coins. 64K views."
+      "note": "Now let them explain how to protect Satoshi's coins. 64K views.",
+      "x": {
+        "name": "Charles Hoskinson",
+        "handle": "IOHK_Charles",
+        "text": "Now let them explain how to protect Satoshi's coins. ...",
+        "avatar": "/assets/x/av-IOHK_Charles.jpg",
+        "mp4": "/assets/x/2128613352079544522.mp4",
+        "poster": "/assets/x/2128613352079544522.jpg",
+        "w": 372,
+        "h": 384
+      }
     },
     {
       "url": "https://x.com/SantiagoAuFund/status/2127840583859179993",
       "date": "2026-12-01",
       "kind": "gif",
-      "note": "Bitcoin doesn't fix this, neither does gold. 57K views."
+      "note": "Bitcoin doesn't fix this, neither does gold. 57K views.",
+      "x": {
+        "name": "Santiago Capital",
+        "handle": "SantiagoAuFund",
+        "text": "Bitcoin doesn't fix this\nNeither does gold\nNeither does the USD\nNeither does any other currency\nWe have an exponential system\nIt will continue to grow or it will crash\nUnderstanding this is important\nConstantly (& wrongly) predicting collapse is harmful\nPrepare for it all & enjoy",
+        "avatar": "/assets/x/av-SantiagoAuFund.jpg",
+        "mp4": "/assets/x/2127840583859179993.mp4",
+        "poster": "/assets/x/2127840583859179993.jpg",
+        "w": 424,
+        "h": 480
+      }
     },
     {
       "url": "https://x.com/venture_charts/status/2128781085718761505",
       "date": "2026-12-04",
       "kind": "gif",
-      "note": "Saylor is $20B+ underwater on his BTC. 47K views."
+      "note": "Saylor is $20B+ underwater on his BTC. 47K views.",
+      "x": {
+        "name": "venture",
+        "handle": "venture_charts",
+        "text": "Michael Saylor is currently more than $20 billion dollars underwater on his bitcoin:native position\n\nBuying after a price increase into a level where supply exceeds demand over and over\n\nI have consistently repeated that the risks in this sector are extremely high into 2027 and",
+        "avatar": "/assets/x/av-venture_charts.jpg",
+        "mp4": "/assets/x/2128781085718761505.mp4",
+        "poster": "/assets/x/2128781085718761505.jpg",
+        "w": 480,
+        "h": 432
+      }
     },
     {
       "url": "https://x.com/LynAldenContact/status/2128649195791806546",
       "date": "2026-12-04",
       "kind": "gif",
-      "note": "Happy to see Bitcoin get post-quantum signature options. 44K views."
+      "note": "Happy to see Bitcoin get post-quantum signature options. 44K views.",
+      "x": {
+        "name": "Lyn Alden",
+        "handle": "LynAldenContact",
+        "text": "Happy to see bitcoin eventually get post-quantum signature options. That’s about ongoing functionality.\n\nFreezing legacy UTXOs seems rather fiat to me. That’s about price control, and sets a weak precedent of collective governance. A long delay can mitigate it, but still.",
+        "avatar": "/assets/x/av-LynAldenContact.jpg",
+        "mp4": "/assets/x/2128649195791806546.mp4",
+        "poster": "/assets/x/2128649195791806546.jpg",
+        "w": 460,
+        "h": 250
+      }
     },
     {
       "url": "https://x.com/guardbits/status/2129546369652187601",
       "date": "2026-12-06",
       "kind": "gif",
-      "note": "Imagine Elon acquires Strategy. 35K views."
+      "note": "Imagine Elon acquires Strategy. 35K views.",
+      "x": {
+        "name": "💤",
+        "handle": "guardbits",
+        "text": "Imagine @elonmusk acquires @Strategy not for the 852,500 Bitcoin, but for what may be one of the most overlooked technological assets in the entire artificial intelligence industry... Mosaic. With SpaceX now encompassing xAI, Grok, Starlink and X, the acquisition of Strategy",
+        "avatar": "/assets/x/av-guardbits.jpg",
+        "mp4": "/assets/x/2129546369652187601.mp4",
+        "poster": "/assets/x/2129546369652187601.jpg",
+        "w": 480,
+        "h": 476
+      }
     },
     {
       "url": "https://x.com/adam3us/status/2128423494383730905",
       "date": "2026-12-03",
       "kind": "gif",
-      "note": "\"Bitcoin doesn't have leadership, this is Sparta!\" 34K views."
+      "note": "\"Bitcoin doesn't have leadership, this is Sparta!\" 34K views.",
+      "x": {
+        "name": "Adam Back",
+        "handle": "adam3us",
+        "text": "bitcoin doesn't have leadership, this is sparta!",
+        "avatar": "/assets/x/av-adam3us.jpg",
+        "mp4": "/assets/x/2128423494383730905.mp4",
+        "poster": "/assets/x/2128423494383730905.jpg",
+        "w": 260,
+        "h": 108
+      }
     },
     {
       "url": "https://x.com/paoloardoino/status/2129575605578440792",
       "date": "2026-12-06",
       "kind": "gif",
-      "note": "Bitcoin, from Paolo Ardoino. 27K views."
+      "note": "Bitcoin, from Paolo Ardoino. 27K views.",
+      "x": {
+        "name": "Paolo Ardoino 🤖",
+        "handle": "paoloardoino",
+        "text": "Bitcoin",
+        "avatar": "/assets/x/av-paoloardoino.jpg",
+        "mp4": "/assets/x/2129575605578440792.mp4",
+        "poster": "/assets/x/2129575605578440792.jpg",
+        "w": 192,
+        "h": 144
+      }
     },
     {
       "url": "https://x.com/IOHK_Charles/status/2129687168054702429",
       "date": "2026-12-06",
       "kind": "gif",
-      "note": "The central tension in the quantum migration debate. 27K views."
+      "note": "The central tension in the quantum migration debate. 27K views.",
+      "x": {
+        "name": "Charles Hoskinson",
+        "handle": "IOHK_Charles",
+        "text": "",
+        "avatar": "/assets/x/av-IOHK_Charles.jpg",
+        "mp4": "/assets/x/2129687168054702429.mp4",
+        "poster": "/assets/x/2129687168054702429.jpg",
+        "w": 480,
+        "h": 270
+      }
     },
     {
       "url": "https://x.com/Observant3121/status/2128939187139408116",
       "date": "2026-12-04",
       "kind": "gif",
-      "note": "Checking the BTC price when my wife says \"Let's sing the 12 days of Christmas!\" 25K views."
+      "note": "Checking the BTC price when my wife says \"Let's sing the 12 days of Christmas!\" 25K views.",
+      "x": {
+        "name": "Marcus 7 🙏",
+        "handle": "Observant3121",
+        "text": "In the car looking at the Bitcoin price and my wife says \"Let's sing the 12 days of Christmas!\"",
+        "avatar": "/assets/x/av-Observant3121.jpg",
+        "mp4": "/assets/x/2128939187139408116.mp4",
+        "poster": "/assets/x/2128939187139408116.jpg",
+        "w": 296,
+        "h": 254
+      }
     },
     {
       "url": "https://x.com/johnkim77/status/2128578201882378548",
       "date": "2026-12-03",
       "kind": "gif",
-      "note": "Bitcoin devs need a test bed for \"SHRINCS\" 24K views."
+      "note": "Bitcoin devs need a test bed for \"SHRINCS\" 24K views.",
+      "x": {
+        "name": "John Kim 🇰🇷",
+        "handle": "johnkim77",
+        "text": "Bitcoin devs: We need a f***ing  test bed with real world value to see if \"SHRINCS\" will work before we go to zero!!!!\n\nLitecoin:",
+        "avatar": "/assets/x/av-johnkim77.jpg",
+        "mp4": "/assets/x/2128578201882378548.mp4",
+        "poster": "/assets/x/2128578201882378548.jpg",
+        "w": 300,
+        "h": 400
+      }
     },
     {
       "url": "https://x.com/Jake__Wujastyk/status/2128984976062570921",
       "date": "2026-12-04",
       "kind": "gif",
-      "note": "#Bitcoin. 23K views."
+      "note": "#Bitcoin. 23K views.",
+      "x": {
+        "name": "Jake Wujastyk",
+        "handle": "Jake__Wujastyk",
+        "text": "#Bitcoin",
+        "avatar": "/assets/x/av-Jake__Wujastyk.jpg",
+        "mp4": "/assets/x/2128984976062570921.mp4",
+        "poster": "/assets/x/2128984976062570921.jpg",
+        "w": 480,
+        "h": 270
+      }
     },
     {
       "url": "https://x.com/TheFlowHorse/status/2129201332389138777",
       "date": "2026-12-05",
       "kind": "gif",
-      "note": "Market darlings have corrected too. 22K views."
+      "note": "Market darlings have corrected too. 22K views.",
+      "x": {
+        "name": "Ryan Rossi | Horse",
+        "handle": "TheFlowHorse",
+        "text": "Micron and a ton of the other darlings of this equity bull market have experienced corrections of more than 50% from their highs. Bitcoin still hasn't experienced a drawdown comparable to those of prior cycles.\n\nI think the best thing a lot of people can do right now is just log",
+        "avatar": "/assets/x/av-TheFlowHorse.jpg",
+        "mp4": "/assets/x/2129201332389138777.mp4",
+        "poster": "/assets/x/2129201332389138777.jpg",
+        "w": 480,
+        "h": 320
+      }
     },
     {
       "url": "https://x.com/BitcoinIsaiah/status/2128941351001792533",
       "date": "2026-12-04",
       "kind": "gif",
-      "note": "\"Bitcoin just liquidated the president of the United States\" 20K views."
+      "note": "\"Bitcoin just liquidated the president of the United States\" 20K views.",
+      "x": {
+        "name": "₿ Isaiah ⚡️",
+        "handle": "BitcoinIsaiah",
+        "text": "Bitcoin just liquidated the president of the United States",
+        "avatar": "/assets/x/av-BitcoinIsaiah.jpg",
+        "mp4": "/assets/x/2128941351001792533.mp4",
+        "poster": "/assets/x/2128941351001792533.jpg",
+        "w": 480,
+        "h": 480
+      }
     },
     {
       "url": "https://x.com/JoshMandell6/status/2121634102126449142",
       "date": "2026-11-14",
       "kind": "gif",
-      "note": "\"Bitcoin follows a plower law\" 16K views."
+      "note": "\"Bitcoin follows a plower law\" 16K views.",
+      "x": {
+        "name": "Josh Man",
+        "handle": "JoshMandell6",
+        "text": "Bitcoin follows a plower law",
+        "avatar": "/assets/x/av-JoshMandell6.jpg",
+        "mp4": "/assets/x/2121634102126449142.mp4",
+        "poster": "/assets/x/2121634102126449142.jpg",
+        "w": 480,
+        "h": 270
+      }
     },
     {
       "url": "https://x.com/Counselor_Ayo/status/2118995266694959274",
       "date": "2026-11-07",
       "kind": "gif",
-      "note": "Bitcoin's security isn't something to take for granted. 12K views."
+      "note": "Bitcoin's security isn't something to take for granted. 12K views.",
+      "x": {
+        "name": "Counselor",
+        "handle": "Counselor_Ayo",
+        "text": "Bitcoin's security is something we shouldn't take for granted, especially as technology continues to advance.\n\nOne issue that deserves more attention is the possibility of quantum computers becoming powerful enough to challenge the cryptography protecting Bitcoin.\n\nA recent study",
+        "avatar": "/assets/x/av-Counselor_Ayo.jpg",
+        "mp4": "/assets/x/2118995266694959274.mp4",
+        "poster": "/assets/x/2118995266694959274.jpg",
+        "w": 508,
+        "h": 336
+      }
     },
     {
       "url": "https://x.com/0xPliny/status/2129729622543647209",
       "date": "2026-12-07",
       "kind": "gif",
-      "note": "Lil Pump explains native post-quantum signatures. 9.3K views."
+      "note": "Lil Pump explains native post-quantum signatures. 9.3K views.",
+      "x": {
+        "name": "pliny🐇",
+        "handle": "0xPliny",
+        "text": "Lil Pump. If you can say ‘implementation of native post-quantum signatures on Bitcoin to mitigate elliptic curve cryptography vulnerabilities’ one full time without starting and stopping or f***ing up… I’ll send $50k to whatever charity you want.",
+        "avatar": "/assets/x/av-0xPliny.png",
+        "mp4": "/assets/x/2129729622543647209.mp4",
+        "poster": "/assets/x/2129729622543647209.jpg",
+        "w": 480,
+        "h": 424
+      }
     },
     {
       "url": "https://x.com/Ashonchain__/status/2128971396621672504",
       "date": "2026-12-04",
       "kind": "gif",
-      "note": "\"We're going to look like clowns at family Christmas dinners\" 9.1K views."
+      "note": "\"We're going to look like clowns at family Christmas dinners\" 9.1K views.",
+      "x": {
+        "name": "Ashonchain",
+        "handle": "Ashonchain__",
+        "text": "On va encore passer pour des clowns aux repas de familles à Noël \nMerci Bitcoin",
+        "avatar": "/assets/x/av-Ashonchain__.jpg",
+        "mp4": "/assets/x/2128971396621672504.mp4",
+        "poster": "/assets/x/2128971396621672504.jpg",
+        "w": 480,
+        "h": 400
+      }
     }
   ]
 }
