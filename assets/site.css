@@ -2,7 +2,7 @@
 :root{
   color-scheme:dark;
   --bg:#050505; --surface:#0e0e0e; --raised:#161616; --border:#232328;
-  --ink:#ffffff; --ink2:#9c9c9c; --ink3:#6b6b72;
+  --ink:#ffffff; --ink2:#b4b4b4; --ink3:#85858c;
   --accent:#ee6833; --accent-dim:rgba(238,104,51,.14);
   --ok:#34d399; --ok-bg:rgba(52,211,153,.12); --bad:#f87171; --bad-bg:rgba(248,113,113,.12);
   --sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
