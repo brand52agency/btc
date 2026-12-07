@@ -7,6 +7,7 @@
 // when the CRON_SECRET env var is set, so only the cron (or someone with the secret) can trigger
 // a refresh. Needs ANTHROPIC_API_KEY. Without it the page falls back to data/news.json.
 import Anthropic from "@anthropic-ai/sdk";
+import { previewImage } from "./_og.mjs";
 
 const env = suffix => Object.entries(process.env).find(([k, v]) => k.endsWith(suffix) && v)?.[1];
 const R_URL = env("KV_REST_API_URL") || env("UPSTASH_REDIS_REST_URL");
@@ -118,6 +119,10 @@ ${prev?.items?.length ? `The previous briefing, for continuity (keep an item whi
   const text = msg.content.filter(b => b.type === "text").map(b => b.text).join("");
   const b = parseBriefing(text), seen = new Map((prev?.items || []).map(i => [i.url, i.added || prev.updated]));
   b.items.forEach(i => { i.added = seen.get(i.url) || today; });     // when each story first appeared, for the "New" badge
+  // Preview image for each story: reuse the one found last time, otherwise read the article's og:image.
+  // Sites that block us just get no image (the page shows a flag tile instead).
+  const prevImg = new Map((prev?.items || []).filter(i => i.img).map(i => [i.url, i.img]));
+  await Promise.all(b.items.map(async i => { const img = prevImg.get(i.url) || await previewImage(i.url, 8000); if (img) i.img = img; }));
   b.items.sort((x, y) => y.date.localeCompare(x.date));
   return { updated: today, auto: true, window: "Past 2 months", ...b };
 }

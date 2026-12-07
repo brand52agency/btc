@@ -27,7 +27,13 @@
 .npulse p{font-size:15px;color:var(--ink)}
 @media (max-width:640px){.npulse{flex-direction:column}}
 .nlist{display:grid;gap:12px}
-.nitem{padding:18px 20px}
+.nitem{padding:18px 20px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;align-items:start}
+.nitem .pic{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--raised);border:1px solid var(--border)}
+.nitem .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.nitem .pic.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:radial-gradient(120% 90% at 30% 20%,color-mix(in srgb,var(--c) 38%,#111) 0%,#0b0b0b 75%)}
+.nitem .pic .flag{font-size:44px;line-height:1;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+.nitem .pic .pl{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#fff;opacity:.85;text-align:center;padding:0 10px}
+@media (max-width:640px){.nitem{grid-template-columns:1fr;gap:14px}.nitem .pic{aspect-ratio:16/9}.nitem .pic .flag{font-size:40px}}
 .nitem .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font:12px var(--mono);color:var(--ink3);margin-bottom:8px}
 .nitem .tag{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:color-mix(in srgb,var(--c) 18%,transparent);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
 .nitem .tag i{width:7px;height:7px;border-radius:50%;background:var(--c)}
@@ -92,6 +98,16 @@
     return t.toLocaleDateString("en-US",{month:"short",day:"numeric",...(y?{year:"numeric"}:{}),timeZone:"UTC"}); };
   const mk=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
   const isNew=i=>N.auto&&i.added&&(Date.parse(N.updated)-Date.parse(i.added))<=2*864e5;
+  // Story picture: the publisher's preview image, or a flag tile in the category's color when there
+  // isn't one (or it fails to load).
+  const FLAG={"United States":"🇺🇸","Germany":"🇩🇪","Switzerland":"🇨🇭","Denmark":"🇩🇰","United Kingdom":"🇬🇧","Czech Republic":"🇨🇿","Kazakhstan":"🇰🇿","Kyrgyzstan":"🇰🇬","Pakistan":"🇵🇰","El Salvador":"🇸🇻","Bhutan":"🇧🇹","Brazil":"🇧🇷","South Korea":"🇰🇷","Japan":"🇯🇵","Luxembourg":"🇱🇺","UAE":"🇦🇪","United Arab Emirates":"🇦🇪","Norway":"🇳🇴","Malawi":"🇲🇼","Russia":"🇷🇺","Israel":"🇮🇱","Jordan":"🇯🇴","China":"🇨🇳","Hong Kong":"🇭🇰","India":"🇮🇳","Singapore":"🇸🇬","Canada":"🇨🇦","Australia":"🇦🇺","France":"🇫🇷","Italy":"🇮🇹","Spain":"🇪🇸","Netherlands":"🇳🇱","Argentina":"🇦🇷","Mexico":"🇲🇽","Nigeria":"🇳🇬","Kenya":"🇰🇪","South Africa":"🇿🇦","Turkey":"🇹🇷","Vietnam":"🇻🇳","Thailand":"🇹🇭","Philippines":"🇵🇭","Indonesia":"🇮🇩","Taiwan":"🇹🇼","Ukraine":"🇺🇦","Poland":"🇵🇱","Saudi Arabia":"🇸🇦","Qatar":"🇶🇦","Bahrain":"🇧🇭","Europe":"🇪🇺","European Union":"🇪🇺"};
+  function tile(i,cc){ const p=mk("div","pic tile"); p.style.setProperty("--c",cc); p.setAttribute("aria-hidden","true");
+    p.append(mk("span","flag",FLAG[i.place]||(/global|world/i.test(i.place||"")?"🌍":"₿")),mk("span","pl",i.place||"Global")); return p; }
+  function pic(i,cc){
+    if(!/^https:\/\//.test(i.img||"")) return tile(i,cc);
+    const p=mk("div","pic"), im=mk("img"); im.src=i.img; im.alt=""; im.loading="lazy"; im.decoding="async"; im.referrerPolicy="no-referrer";
+    im.onerror=()=>p.replaceWith(tile(i,cc)); p.append(im); return p;
+  }
   function render(){
     const list=$("nlist"); list.textContent="";
     const items=N.items.filter(i=>F==="all"||i.category===F);
@@ -104,8 +120,10 @@
       m.append(t,sg); if(i.place) m.append(mk("span",null,i.place)); if(i.date||i.when) m.append(mk("span",null,i.date?day(i.date):i.when));
       top.append(m);
       const w=mk("div","why"); w.append(mk("b",null,"Why it matters"),i.why);
-      a.append(top,mk("h3",null,i.headline)); if(i.what) a.append(mk("p","what",i.what)); a.append(w);
-      if(/^https?:\/\//.test(i.url)){ const l=mk("a","src","Read at "+(i.source||new URL(i.url).hostname)+" ↗"); l.href=i.url; l.target="_blank"; l.rel="noopener nofollow"; a.append(l); }
+      const body=mk("div","nbody");
+      body.append(top,mk("h3",null,i.headline)); if(i.what) body.append(mk("p","what",i.what)); body.append(w);
+      if(/^https?:\/\//.test(i.url)){ const l=mk("a","src","Read at "+(i.source||new URL(i.url).hostname)+" ↗"); l.href=i.url; l.target="_blank"; l.rel="noopener nofollow"; body.append(l); }
+      a.append(pic(i,cc),body);
       list.appendChild(a);
     });
   }
@@ -115,7 +133,7 @@
     [["Steps forward",up],["Setbacks",dn]].forEach(([l,v])=>{const sp=mk("span");sp.append(mk("b",null,String(v)),l);ty.appendChild(sp)});
     $("npulse-t").textContent=d.pulse||""; $("npulse").hidden=false;
     if(d.highlight){ $("nhl-t").textContent=d.highlight; $("nhl-l").textContent=d.auto&&d.updated===new Date().toISOString().slice(0,10)?"New today":"Latest"; $("nhl").hidden=false; }
-    $("nnote").textContent=(d.auto?"New stories are added every other day (last update "+day(d.updated)+"); those summaries are written with AI from the linked reports.":"Hand-picked "+day(d.updated)+" from the linked reports.")+" Covers 2025–2026, newest first. Check the source for details. Not financial advice.";
+    $("nnote").textContent=(d.auto?"New stories are added every other day (last update "+day(d.updated)+"); those summaries are written with AI from the linked reports.":"Hand-picked "+day(d.updated)+" from the linked reports.")+" Covers 2025–2026, newest first. Images come from the linked publishers. Check the source for details. Not financial advice.";
     render();
   }
   $("nf").addEventListener("click",e=>{const b=e.target.closest("button[data-c]"); if(!b||!N) return; F=b.dataset.c;
@@ -124,7 +142,7 @@
   // One feed: the latest briefing (daily, from api/news or the saved copy) plus the hand-picked
   // top adoption stories, newest first. A story in both keeps the briefing's fuller version.
   const latest=fetch("/api/news").then(r=>r.ok?r.json():null).catch(()=>null)
-    .then(d=>ok(d)?d:fetch("/data/news.json").then(r=>r.json())).catch(()=>null);
+    .then(d=>ok(d)?d:fetch("/data/news.json",{cache:"no-cache"}).then(r=>r.json())).catch(()=>null);
   const top=fetch("/data/top-news.json",{cache:"no-cache"}).then(r=>r.json()).catch(()=>null);
   Promise.all([latest,top]).then(([L,T])=>{
     if(!ok(L)&&!ok(T)) throw 0;
