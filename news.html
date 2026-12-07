@@ -115,7 +115,7 @@
     [["Steps forward",up],["Setbacks",dn]].forEach(([l,v])=>{const sp=mk("span");sp.append(mk("b",null,String(v)),l);ty.appendChild(sp)});
     $("npulse-t").textContent=d.pulse||""; $("npulse").hidden=false;
     if(d.highlight){ $("nhl-t").textContent=d.highlight; $("nhl-l").textContent=d.auto&&d.updated===new Date().toISOString().slice(0,10)?"New today":"Latest"; $("nhl").hidden=false; }
-    $("nnote").textContent=(d.auto?"New stories are added daily (last update "+day(d.updated)+"); those summaries are written with AI from the linked reports.":"Hand-picked "+day(d.updated)+" from the linked reports.")+" Covers 2025–2026, newest first. Check the source for details. Not financial advice.";
+    $("nnote").textContent=(d.auto?"New stories are added every other day (last update "+day(d.updated)+"); those summaries are written with AI from the linked reports.":"Hand-picked "+day(d.updated)+" from the linked reports.")+" Covers 2025–2026, newest first. Check the source for details. Not financial advice.";
     render();
   }
   $("nf").addEventListener("click",e=>{const b=e.target.closest("button[data-c]"); if(!b||!N) return; F=b.dataset.c;
