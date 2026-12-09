@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "items": [
     {
       "url": "https://x.com/stonkspark/status/2128790913493184966",
@@ -574,6 +574,90 @@
         "w": 480,
         "h": 400
       }
+    },
+    {
+      "url": "https://x.com/BitcoinMagazine/status/2130317708982194412",
+      "date": "2026-12-08",
+      "kind": "video",
+      "note": "Bitcoin developers publish a design to upgrade its cryptography against AI and quantum threats. 43K views."
+    },
+    {
+      "url": "https://x.com/cryptoguideusa/status/2130442946990182770",
+      "date": "2026-12-08",
+      "kind": "video",
+      "note": "Explainer: the SEC's proposal letting stock brokers hold your bitcoin, and what Chairman Atkins says about SIPC."
+    },
+    {
+      "url": "https://x.com/carlmoon/status/2130198954629275716",
+      "date": "2026-12-08",
+      "kind": "video",
+      "note": "Fidelity adds 7,340 BTC (about $340M) while retail panics. 47K views."
+    },
+    {
+      "url": "https://x.com/AltcoinDaily/status/2130425724314309000",
+      "date": "2026-12-08",
+      "kind": "video",
+      "note": "Robinhood says Bitcoin's post-quantum upgrade may need to come sooner than 2031. 22K views."
+    },
+    {
+      "url": "https://x.com/cryptosymbiiote/status/2130095719503523841",
+      "date": "2026-12-08",
+      "kind": "video",
+      "note": "Chart: is this mirroring the 2019–2021 recovery? 78K views."
+    },
+    {
+      "url": "https://x.com/DocumentingBTC/status/2129920653033636035",
+      "date": "2026-12-07",
+      "kind": "video",
+      "note": "Elon Musk: Bitcoin has \"plenty of time\" to become quantum-proof. \"There is no need to panic.\" 78K views."
+    },
+    {
+      "url": "https://x.com/pete_rizzo_/status/2130010947829874778",
+      "date": "2026-12-07",
+      "kind": "video",
+      "note": "Pieter Wuille's plan to give every coin a quantum-safe emergency backup. 52K views."
+    },
+    {
+      "url": "https://x.com/pete_rizzo_/status/2129925053563216252",
+      "date": "2026-12-07",
+      "kind": "video",
+      "note": "Strive buys 758 BTC during the quantum scare. 22K views."
+    },
+    {
+      "url": "https://x.com/BitcoinNews/status/2129963769233113592",
+      "date": "2026-12-07",
+      "kind": "video",
+      "note": "Anthony Scaramucci on $4B of liquidations behind the drop, and why he's still long-term bullish. 56K views."
+    },
+    {
+      "url": "https://x.com/AdamBLiv/status/2130054968023359555",
+      "date": "2026-12-07",
+      "kind": "video",
+      "note": "Adam Livingston: why he's never been more bullish on Bitcoin (14 min). 19K views."
+    },
+    {
+      "url": "https://x.com/pete_rizzo_/status/2129691120447742417",
+      "date": "2026-12-06",
+      "kind": "video",
+      "note": "Influencer Clavicular tells millions of followers Bitcoin is the only crypto he buys. 35K views."
+    },
+    {
+      "url": "https://x.com/sherlock_hodles/status/2129192406809546810",
+      "date": "2026-12-05",
+      "kind": "video",
+      "note": "Bitcoin getting the post-quantum upgrade (meme). 894K views."
+    },
+    {
+      "url": "https://x.com/natbrunell/status/2128861511204389335",
+      "date": "2026-12-04",
+      "kind": "video",
+      "note": "Natalie Brunell with Cem Karsan: why he says the worst isn't over yet, and his Bitcoin outlook. 407K views."
+    },
+    {
+      "url": "https://x.com/natbrunell/status/2127783519938109817",
+      "date": "2026-12-01",
+      "kind": "video",
+      "note": "Natalie Brunell with Luke Gromen on \"the mother of all financial crises\" and how he'd invest now. 241K views."
     }
   ]
 }
